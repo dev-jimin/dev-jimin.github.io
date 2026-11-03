@@ -1,446 +1,209 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>Roy&#039;s _log</title><link rel="manifest" href="/manifest.json"><meta name="application-name" content="Roy&#039;s _log"><meta name="msapplication-TileImage" content="/img/favicon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Roy&#039;s _log"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta property="og:type" content="blog"><meta property="og:title" content="Roy&#039;s _log"><meta property="og:url" content="https://jie88min.gitlab.io/"><meta property="og:site_name" content="Roy&#039;s _log"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://jie88min.gitlab.io/img/og_image.png"><meta property="article:author" content="Roy"><meta property="article:tag" content="iOS Dev."><meta property="twitter:card" content="summary"><meta property="twitter:image" content="/img/og_image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://jie88min.gitlab.io"},"headline":"Roy's _log","image":["https://jie88min.gitlab.io/img/og_image.png"],"author":{"@type":"Person","name":"Roy"},"description":""}</script><link rel="icon" href="/img/favicon.svg"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.0/css/all.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/github.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link rel="stylesheet" href="/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><!--!--><!--!--><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/css/justifiedGallery.min.css"><script src="https://www.googletagmanager.com/gtag/js?id=G-HM0KCMJ2ZV" async></script><script>window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-    
-        gtag('config', 'G-HM0KCMJ2ZV');</script><!--!--><script src="https://cdn.jsdelivr.net/npm/pace-js@1.0.2/pace.min.js"></script><!--!--><!--!--><meta name="generator" content="Hexo 5.2.0"></head><body class="is-2-column"><nav class="navbar navbar-main"><div class="container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/"><img src="/img/logo.svg" alt="Roy&#039;s _log" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item is-active" href="/">Home</a><a class="navbar-item" href="/archives">Archives</a><a class="navbar-item" href="/categories">Categories</a><a class="navbar-item" href="/tags">Tags</a><a class="navbar-item" href="/about">About</a></div><div class="navbar-end"><a class="navbar-item search" title="검색" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-8-widescreen"><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2021-03-24T04:36:13.000Z" title="2021-03-24T04:36:13.000Z">2021-03-24</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2021-03-31T08:53:01.406Z" title="2021-03-31T08:53:01.406Z">2021-03-31</time>&nbsp;업데이트 됨</span><span class="level-item">5분안에 읽기 (약 788 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2021/03/24/use-swiftlint/">SwiftLint 사용하기</a></h1><div class="content"><h4 id="SwiftLint"><a href="#SwiftLint" class="headerlink" title="SwiftLint"></a>SwiftLint</h4><p>Realm에서 제공하는 Swift 전용 Lint이다. </p>
-<p><code>Lint</code>란 소스 코드를 분석하여 오류, 스타일 오류, 의심 스러운 구조등을 찾아 표시해주는 도구를 가리킨다.</p>
-<p>SwiftLint는 스위프트 스타일 및 컨벤션을 강제하기 위한 도구로 사용되며, <a target="_blank" rel="noopener" href="https://github.com/raywenderlich/swift-style-guide">Ray Wenderlich 스위프트 스타일 가이드</a>에 대략적인 기반을 두고 있다.</p>
-<p><br><br></p>
-<h4 id="설치-방법"><a href="#설치-방법" class="headerlink" title="설치 방법"></a>설치 방법</h4><p>CocoaPods을 이용한 설치 방법을 다루고자 한다.</p>
-<p>Podfile에 ‘SwiftLint’를 추가해주고 <strong>pod install</strong> 명령어를 실행한다.</p>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pod &#x27;<span class="type">SwiftLint&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<p><br><br></p>
-<h4 id="SwiftLint-적용"><a href="#SwiftLint-적용" class="headerlink" title="SwiftLint 적용"></a>SwiftLint 적용</h4><ol>
-<li><p>파일 네비게이터에서 <strong>app target</strong> &gt; <strong>Build Phases</strong> 선택</p>
-</li>
-<li><p><strong>+</strong>(add a new build phase) &gt; <strong>New Run Script Phase</strong> 선택</p>
-</li>
-<li><p>새로 생성된 <strong>Run Script</strong>에 아래 스크립트 추가</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;<span class="variable">$&#123;PODS_ROOT&#125;</span>/SwiftLint/swiftlint&quot;</span></span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>Cmd + B</strong>를 눌러 빌드를 돌리면 Warning과 Error가 쏟아진다.</p>
-</li>
-</ol>
-<p>autocorrect 기능을 사용할 수 있지만, 결국 한번 더 검수하는 과정이 필요하기 때문에 사용하지 않았다.</p>
-<p><br><br></p>
-<h4 id="예외-처리"><a href="#예외-처리" class="headerlink" title="예외 처리"></a>예외 처리</h4><p>프로젝트 디렉토리에서 <code>.swiftlint.yml</code>파일을 생성해준다.</p>
-<p>SwiftLint에 제외 대상을 유연하게 설정 할 수 있다. </p>
-<p>내가 설정한 코드는 다음과 같다.</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br></pre></td><td class="code"><pre><span class="line">disabled_rules: # rule identifiers to exclude from running</span><br><span class="line">  - identifier_name</span><br><span class="line">  - nesting</span><br><span class="line">  - function_parameter_count</span><br><span class="line">  - trailing_whitespace</span><br><span class="line">opt_in_rules: # some rules are only opt-in</span><br><span class="line">  - control_statement</span><br><span class="line">  - empty_count</span><br><span class="line">  - trailing_newline</span><br><span class="line">  - colon</span><br><span class="line">  - comma</span><br><span class="line">included: # paths to include during linting. `--path` is ignored if present.</span><br><span class="line">  - 프로젝트명</span><br><span class="line">excluded: # paths to ignore during linting. Takes precedence over `included`.</span><br><span class="line">  - Pods</span><br><span class="line">  - Project/R.generated.swift</span><br><span class="line">  - 프로젝트명Tests</span><br><span class="line">  - 프로젝트명UITests</span><br><span class="line"></span><br><span class="line"><span class="meta">#</span><span class="bash"> configurable rules can be customized from this configuration file</span></span><br><span class="line"><span class="meta">#</span><span class="bash"> binary rules can <span class="built_in">set</span> their severity level</span></span><br><span class="line">force_cast: warning # implicitly. Give warning only for force casting</span><br><span class="line"></span><br><span class="line">force_try:</span><br><span class="line">  severity: warning # explicitly. Give warning only for force try</span><br><span class="line"></span><br><span class="line">type_body_length:</span><br><span class="line">  - 800 # warning</span><br><span class="line">  - 1500 # error</span><br><span class="line"></span><br><span class="line"><span class="meta">#</span><span class="bash"> or they can <span class="built_in">set</span> both explicitly</span></span><br><span class="line">file_length:</span><br><span class="line">  warning: 800</span><br><span class="line">  error: 1500</span><br><span class="line"></span><br><span class="line">large_tuple: # warn user when using 3 values in tuple, give error if there are 4</span><br><span class="line">   - 3</span><br><span class="line">   - 4</span><br><span class="line"></span><br><span class="line">line_length:</span><br><span class="line">  warning: 200</span><br><span class="line"></span><br><span class="line"><span class="meta">#</span><span class="bash"> naming rules can <span class="built_in">set</span> warnings/errors <span class="keyword">for</span> min_length and max_length</span></span><br><span class="line"><span class="meta">#</span><span class="bash"> additionally they can <span class="built_in">set</span> excluded names</span></span><br><span class="line">type_name:</span><br><span class="line">  min_length: 4 # only warning</span><br><span class="line">  max_length: # warning and error</span><br><span class="line">    warning: 30</span><br><span class="line">    error: 35</span><br><span class="line">  excluded: iPhone # excluded via string</span><br><span class="line">  allowed_symbols: &quot;_&quot;</span><br><span class="line">reporter: &quot;xcode&quot;</span><br></pre></td></tr></table></figure>
-
-<p><br><br></p>
-<h4 id="적용하기"><a href="#적용하기" class="headerlink" title="적용하기"></a>적용하기</h4><p>나의 프로젝트에 <code>swiftlint</code>를 처음 적용시켰을 때 Error, Warning 갯수는 합쳐서 3,000개가 넘었다..</p>
-<p>(그동안 잘못된 코드가 얼마나 많았다는 건지..ㅎ)</p>
-<p><code>autocorrect</code>기능을 사용하지 않기로 한 이상 모든 코드를 한 줄 한 줄 수정할 수 밖에 없어서 작업 시간이 꽤나 오래 걸렸다.</p>
-<p>작업하며 가장 많았던 오류는 바로 옵셔널 체이닝이었는데, </p>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> <span class="keyword">let</span> <span class="number">_</span> = dataList &#123;</span><br><span class="line">    ...</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><code>dataList != nil</code>을 사용하도록 권고 하였다.</p>
-<br>
-
-<p>그 다음으로 빈 데이터 체크.</p>
-<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> dataList.<span class="built_in">count</span> &gt; <span class="number">0</span> &#123;</span><br><span class="line">    ...</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>이 코드도 왜이렇게 많던지ㅋㅋㅋ <code>!dataList.isEmpty</code>로 모두 바꿔주었다.</p>
-<p>그 외, <code>force_cast</code>, <code>cyclomatic_complexity</code>, <code>function_body_length</code>등 많은 이슈가 있었다.</p>
-<p><br><br></p>
-<h4 id="마치며"><a href="#마치며" class="headerlink" title="마치며"></a>마치며</h4><p>주니어 및 시니어때 부터 협업을 위해 어느정도 코딩 스타일에 대한 <code>통일성을 유지</code>시키는 습관을 들일 수 있도록 하는게 중요할 것 같다고 생각한다.</p>
-<p>잘못된 코딩 습관으로 인해 나만 알아볼 수 있는 코드가 되는 것을 <code>방지</code>하자.</p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2021-03-24T03:24:21.000Z" title="2021-03-24T03:24:21.000Z">2021-03-24</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2021-03-24T03:28:35.836Z" title="2021-03-24T03:28:35.836Z">2021-03-24</time>&nbsp;업데이트 됨</span><span class="level-item">몇 초안에 읽기 (약 46 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2021/03/24/Todo/">Todo</a></h1><div class="content"><p>SwiftLint</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/realm/SwiftLint">https://github.com/realm/SwiftLint</a></p>
-<p>SwiftUI</p>
-<p><a target="_blank" rel="noopener" href="https://developer.apple.com/tutorials/swiftui">https://developer.apple.com/tutorials/swiftui</a></p>
-<p>RxSwift</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/ReactiveX/RxSwift">https://github.com/ReactiveX/RxSwift</a></p>
-<p>RIBs</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/uber/RIBs">https://github.com/uber/RIBs</a></p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2021-03-17T02:59:37.181Z" title="2021-03-17T02:59:37.181Z">2021-03-17</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2021-03-17T05:03:44.370Z" title="2021-03-17T05:03:44.370Z">2021-03-17</time>&nbsp;업데이트 됨</span><span class="level-item"><a class="link-muted" href="/categories/etc/">etc</a></span><span class="level-item">4분안에 읽기 (약 585 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2021/03/17/get-start-with-hexo/">Hexo를 이용한 깃블로그 만들기</a></h1><div class="content"><p>나만의 기술 블로그를 만들기 위해 여러 블로그 프레임워크를 찾던 중 <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>프레임워크가 가장 눈에 띄었다.</p>
-<p>오늘은 Hexo를 이용한 GitHub blog 만들기에 대하여 포스팅 하고자 한다.</p>
-<br>
-
-<h4 id="Hexo-설치"><a href="#Hexo-설치" class="headerlink" title="Hexo 설치"></a>Hexo 설치</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ npm install hexo-cli -g</span><br></pre></td></tr></table></figure>
-
-<p>hexo 프레임 워크를 전역 설치한 후 원하는 디렉토리로 이동하여 블로그 모듈을 설치 해준다.</p>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$ hexo init &#x27;폴더명&#x27;</span><br><span class="line">$ cd &#x27;폴더명&#x27;</span><br><span class="line">$ npm install</span><br></pre></td></tr></table></figure>
-
-<p>모듈 설치 후 <code>hexo server</code>명령어를 통해 로컬 서버를 바로 구동시킬 수 있다.</p>
-<p><code>http://localhost:4000</code>로 접속 해보자.</p>
-<br>
-
-<br>
-
-<h4 id="테마-적용"><a href="#테마-적용" class="headerlink" title="테마 적용"></a>테마 적용</h4><p><a target="_blank" rel="noopener" href="https://hexo.io/themes/">hexi.io/themes</a>에서 원하는 테마를 다운로드 하고 압축을 풀어 hexo 폴더 내 <code>themes</code>안에 넣어준다.</p>
-<p>자세한 설정은 해당 테마 설치 document에 명시되어 있으며, 설정이 완료되면 <code>hexo server</code>명령어로 서버를 재 구동 시켜준다.</p>
-<br>
-
-<p>패키지 에러가 발생한다면 해당 테마에서 필요로 하는 패키지를 모두 설치해주면 된다.</p>
-<br>
-
-<br>
-
-<h4 id="첫-포스팅-하기"><a href="#첫-포스팅-하기" class="headerlink" title="첫 포스팅 하기"></a>첫 포스팅 하기</h4><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new post &#x27;파일명&#x27;</span><br></pre></td></tr></table></figure>
-
-<p>새로운 포스팅을 하기 위해 .md 파일을 생성해 준다.</p>
-<p>마크다운 문법은 <a target="_blank" rel="noopener" href="https://heropy.blog/2017/09/30/markdown/">MarkDown 사용법 총정리</a> 페이지를 참고!</p>
-<br>
-
-<br>
-
-<h4 id="깃허브-저장소-생성"><a href="#깃허브-저장소-생성" class="headerlink" title="깃허브 저장소 생성"></a>깃허브 저장소 생성</h4><p>헥소 블로그는 두개의 저장소를 사용하게 되는데, </p>
-<p>하나는 사용자가 보게될 배포 페이지용 다른 하나는 실제 소스를 저장할 저장소 이다.</p>
-<p>쉽게 말해 <code>프론트/백엔드</code>로 구분된다.</p>
-<br>
-
-<p>깃허브로 이동하여 저장소 이름을 <code>사용자계정.github.io</code> 로 생성 해준다.</p>
-<p>생성 할 때 <code>README.md</code>파일도 같이 생성 해준다.</p>
-<br>
-
-<p>저장소를 생성하고 <code>https://사용자계정.github.io</code>로 접속하면 페이지가 정상적으로 출력되는것을 확인할 수 있다.</p>
-<br>
-
-<br>
-
-<h4 id="Hexo-Git-연동"><a href="#Hexo-Git-연동" class="headerlink" title="Hexo-Git 연동"></a>Hexo-Git 연동</h4><p>hexo폴더 내 <code>_config.yml</code>파일을 수정해준다.</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">deploy:</span><br><span class="line">  type: git</span><br><span class="line">  repo: https:&#x2F;&#x2F;github.com&#x2F;사용자계정&#x2F;사용자계정.github.io.git</span><br><span class="line">  branch: master</span><br></pre></td></tr></table></figure>
-
-<p>깃허브 페이지로 배포하기 위해 배포 플러그인을 설치해 준다.</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ npm install --save hexo-deployer-git</span><br></pre></td></tr></table></figure>
-
-<br>
-
-<br>
-
-<h4 id="배포하기"><a href="#배포하기" class="headerlink" title="배포하기"></a>배포하기</h4><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>또는</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy --generate</span><br></pre></td></tr></table></figure>
-
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2021-01-15T07:06:29.000Z" title="2021-01-15T07:06:29.000Z">2021-01-15</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2021-01-15T07:56:36.400Z" title="2021-01-15T07:56:36.400Z">2021-01-15</time>&nbsp;업데이트 됨</span><span class="level-item"><a class="link-muted" href="/categories/android/">android</a></span><span class="level-item">3분안에 읽기 (약 440 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2021/01/15/android-q-media-store/">Android Q Media Store 사용</a></h1><div class="content"><p>Android Q 버전 부터 <strong>Media Store</strong>를 사용해야 외부 저장소 접근이 가능하다고 한다. </p>
-<p><a target="_blank" rel="noopener" href="https://developer.android.com/about/versions/11/privacy/storage">Android 11의 저장소 업데이트 </a></p>
-<p>설정 방법은 다음과 같다.</p>
-<h3 id="Scoped-Mode"><a href="#Scoped-Mode" class="headerlink" title="Scoped Mode"></a>Scoped Mode</h3><figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">application</span> <span class="attr">android:requestLegacyExternalStorage</span>=<span class="string">&quot;true&quot;</span>&gt;</span></span><br></pre></td></tr></table></figure>
-
-<p>Manifest.xml에 Android Q 이전 버전에서도 Media Store를 사용할 수 있도록 Scoped Mode 적용 여부 플래그를 추가 해준다.</p>
-<h3 id="Method"><a href="#Method" class="headerlink" title="Method"></a>Method</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">saveImage</span><span class="params">(String fileName, Bitmap image)</span> </span>&#123;</span><br><span class="line">  <span class="comment">// Q 이후</span></span><br><span class="line">  <span class="keyword">if</span> (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.Q) &#123;</span><br><span class="line">		ContentValues values = <span class="keyword">new</span> ContentValues();</span><br><span class="line">		values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);</span><br><span class="line">		values.put(MediaStore.Images.Media.MIME_TYPE, <span class="string">&quot;image/*&quot;</span>);</span><br><span class="line">    <span class="comment">// 파일을 write중이면 다른곳에서 데이터 요구 무시</span></span><br><span class="line">		values.put(MediaStore.Images.Media.IS_PENDING, <span class="number">1</span>);</span><br><span class="line">    </span><br><span class="line">    ContentResolver contentResolver = getContentResolver();</span><br><span class="line">    Uri collection = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);</span><br><span class="line">    Uri item = contentResolver.insert(collection, values);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">      ParcelFileDescriptor pdf = contentResolver.openFileDescriptor(item, <span class="string">&quot;w&quot;</span>, <span class="keyword">null</span>);</span><br><span class="line">      <span class="keyword">if</span> (pdf != <span class="keyword">null</span>) &#123;</span><br><span class="line">				InputStream inputStream = getImageInputStream(bitmap);</span><br><span class="line">				<span class="keyword">byte</span>[] strToByte = getBytes(inputStream);</span><br><span class="line">				FileOutputStream fos = <span class="keyword">new</span> FileOutputStream(pdf.getFileDescriptor());</span><br><span class="line">				fos.write(strToByte);</span><br><span class="line">				fos.close();</span><br><span class="line">				inputStream.close();</span><br><span class="line">				pdf.close();</span><br><span class="line">				contentResolver.update(item, values, <span class="keyword">null</span>, <span class="keyword">null</span>);</span><br><span class="line">      &#125;</span><br><span class="line">    &#125; <span class="keyword">catch</span> (FileNotFoundException e) &#123;</span><br><span class="line">      e.printStackTrace();</span><br><span class="line">    &#125; <span class="keyword">catch</span> (IOException e) &#123;</span><br><span class="line">      e.printStackTrace();</span><br><span class="line">    &#125;</span><br><span class="line">    values.clear();</span><br><span class="line">    <span class="comment">// 이미지를 저장한 후 다른곳에서 사용할 수 있도록 열어준다.</span></span><br><span class="line">    values.put(MediaStore.Images.Media.IS_PENDING, <span class="number">0</span>);</span><br><span class="line">    contentResolver.update(item, values, <span class="keyword">null</span>, <span class="keyword">null</span>);</span><br><span class="line">	&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    String ex_storage = Environment.getExternalStorageDirectory().getAbsolutePath();</span><br><span class="line">    String foler_name = <span class="string">&quot;/imageStore/&quot;</span>;</span><br><span class="line"></span><br><span class="line">    String string_path = ex_storage + foler_name;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        File file_path = <span class="keyword">new</span> File(string_path);</span><br><span class="line">        <span class="keyword">if</span>(!file_path.isDirectory())&#123;</span><br><span class="line">            file_path.mkdirs();</span><br><span class="line">        &#125;</span><br><span class="line">        FileOutputStream out = <span class="keyword">new</span> FileOutputStream(string_path + fileName);</span><br><span class="line">        bitmap.compress(Bitmap.CompressFormat.JPEG, <span class="number">100</span>, out);</span><br><span class="line">        out.close();</span><br><span class="line">    &#125; <span class="keyword">catch</span> (FileNotFoundException e) &#123;</span><br><span class="line">        e.printStackTrace();</span><br><span class="line">    &#125; <span class="keyword">catch</span> (IOException e) &#123;</span><br><span class="line">        e.printStackTrace();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    sendBroadcast(<span class="keyword">new</span> Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, Uri.parse(<span class="string">&quot;file://&quot;</span> + string_path + file_name)));</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> InputStream <span class="title">getImageInputStream</span><span class="params">(Bitmap bmp)</span> </span>&#123;</span><br><span class="line">    ByteArrayOutputStream bytes = <span class="keyword">new</span> ByteArrayOutputStream();</span><br><span class="line">    bmp.compress(Bitmap.CompressFormat.JPEG, <span class="number">100</span>, bytes);</span><br><span class="line">    <span class="keyword">byte</span>[] bitmapData = bytes.toByteArray();</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">new</span> ByteArrayInputStream(bitmapData);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span> <span class="keyword">byte</span>[] getBytes(InputStream inputStream) <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">    ByteArrayOutputStream byteBuffer = <span class="keyword">new</span> ByteArrayOutputStream();</span><br><span class="line">    <span class="keyword">int</span> bufferSize = <span class="number">1024</span>;</span><br><span class="line">    <span class="keyword">byte</span>[] buffer = <span class="keyword">new</span> <span class="keyword">byte</span>[bufferSize];</span><br><span class="line">    <span class="keyword">int</span> len = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> ((len = inputStream.read(buffer)) != -<span class="number">1</span>) &#123;</span><br><span class="line">        byteBuffer.write(buffer,<span class="number">0</span>,len);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> byteBuffer.toByteArray();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-
-
-
-
-<p>[참고] <a target="_blank" rel="noopener" href="https://hjiee.tistory.com/entry/Android-MediaStore%EB%A1%9C-%ED%99%94%EB%A9%B4-%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7-%EC%A0%80%EC%9E%A5%ED%95%98%EA%B8%B0-Android-Q">https://hjiee.tistory.com/</a></p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2020-12-18T05:06:14.000Z" title="2020-12-18T05:06:14.000Z">2020-12-18</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2020-12-18T05:56:41.809Z" title="2020-12-18T05:56:41.809Z">2020-12-18</time>&nbsp;업데이트 됨</span><span class="level-item"><a class="link-muted" href="/categories/swift/">swift</a></span><span class="level-item">2분안에 읽기 (약 250 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2020/12/18/20201218-swift-uibarbuttonitem/">[Swift] UIBarButtonItem을 이용한 ToolBar 구현</a></h1><div class="content"><p><code>UIBarButtonItem</code>을 사용하여 아이콘 버튼으로 이루어진 Bottom Tool Bar를 구현 하고자 한다.</p>
-<h3 id="아이콘-버튼-생성"><a href="#아이콘-버튼-생성" class="headerlink" title="아이콘 버튼 생성"></a>아이콘 버튼 생성</h3><figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> button = <span class="type">UIButton</span>(type: .custom)</span><br><span class="line">button.frame = <span class="type">CGRect</span>(x: <span class="number">0</span>, y: <span class="number">0</span>, width: <span class="number">45</span>, height: <span class="number">44</span>)</span><br><span class="line">button.setImage(<span class="type">UIImage</span>(named: <span class="string">&quot;image-name&quot;</span>), <span class="keyword">for</span>: .normal)</span><br><span class="line">button.tag = <span class="type">ToolBarButtonType</span>.<span class="type">Back</span>.rawValue</span><br><span class="line">button.addTarget(<span class="keyword">self</span>, action: #selector(touchedToolBarButton(<span class="number">_</span>:)), <span class="keyword">for</span>: .touchUpInside)</span><br></pre></td></tr></table></figure>
-
-<p>버튼을 생성하고 <code>이미지</code>와 <code>touchUpInside Event</code>를 추가 해주었다.</p>
-<p>버튼에 <code>Tag</code>를 적용 시켜 어떤 버튼이 눌렸는지 구분해주면 좋다.</p>
-<blockquote>
-<p>버튼에 UIView를 사용하여, Badge를 추가 하거나, Title을 설정해 텍스트도 노출 시킬 수 있으니 활용 해보자.</p>
-</blockquote>
-<h3 id="터치-이벤트-구현"><a href="#터치-이벤트-구현" class="headerlink" title="터치 이벤트 구현"></a>터치 이벤트 구현</h3><figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@objc</span> <span class="function"><span class="keyword">func</span> <span class="title">touchedToolBarButton</span><span class="params">(<span class="number">_</span> sender: UIButton)</span></span> &#123;</span><br><span class="line">  <span class="keyword">guard</span> <span class="keyword">let</span> buttonType = <span class="type">ToolBarButtonType</span>.<span class="keyword">init</span>(rawValue: sender.tag) <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">return</span></span><br><span class="line">  &#125;</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">switch</span> buttonType &#123;</span><br><span class="line">    <span class="keyword">case</span> .<span class="type">Back</span>:</span><br><span class="line">    <span class="comment">/*</span></span><br><span class="line"><span class="comment">    이벤트 내용</span></span><br><span class="line"><span class="comment">    */</span></span><br><span class="line">    <span class="keyword">default</span>:</span><br><span class="line">        <span class="keyword">break</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-
-
-<h3 id="UIBarButtonItem-생성"><a href="#UIBarButtonItem-생성" class="headerlink" title="UIBarButtonItem 생성"></a>UIBarButtonItem 생성</h3><figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> buttonItem = <span class="type">UIBarButtonItem</span>(customView: button)</span><br></pre></td></tr></table></figure>
-
-<p>UIBarButtonItem을 생성 할 때 CustomView를 사용하여 생성해 준다.</p>
-<p>미리 생성해둔 아이콘 버튼을 사용한다.</p>
-<h3 id="적용"><a href="#적용" class="headerlink" title="적용"></a>적용</h3><figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">override</span> <span class="function"><span class="keyword">func</span> <span class="title">viewWillAppear</span><span class="params">(<span class="number">_</span> animated: Bool)</span></span> &#123;</span><br><span class="line">    <span class="keyword">super</span>.viewWillAppear(animated)</span><br><span class="line">  </span><br><span class="line">    <span class="keyword">let</span> buttonItems: [<span class="type">UIBarButtonItem</span>] = [buttonItem1, buttonItem2 ... buttonItem5]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">self</span>.setToolbarItems(buttonItems, animated: <span class="literal">false</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<img src="https://user-images.githubusercontent.com/36505314/102579287-8bda0b80-413f-11eb-8821-345399381f38.png">
-
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2020-11-23T01:54:02.000Z" title="2020-11-23T01:54:02.000Z">2020-11-23</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2020-11-23T06:48:24.905Z" title="2020-11-23T06:48:24.905Z">2020-11-23</time>&nbsp;업데이트 됨</span><span class="level-item"><a class="link-muted" href="/categories/algorithm/">algorithm</a></span><span class="level-item">8분안에 읽기 (약 1242 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2020/11/23/2020-11-23/">실패율</a></h1><div class="content"><blockquote>
-<p>2019 KAKAO BLIND RECRUITMENT</p>
-</blockquote>
-<h3 id="문제-설명"><a href="#문제-설명" class="headerlink" title="문제 설명"></a>문제 설명</h3><p>슈퍼 게임 개발자 오렐리는 큰 고민에 빠졌다. 그녀가 만든 프랜즈 오천성이 대성공을 거뒀지만, 요즘 신규 사용자의 수가 급감한 것이다. 원인은 신규 사용자와 기존 사용자 사이에 스테이지 차이가 너무 큰 것이 문제였다.</p>
-<p>이 문제를 어떻게 할까 고민 한 그녀는 동적으로 게임 시간을 늘려서 난이도를 조절하기로 했다. 역시 슈퍼 개발자라 대부분의 로직은 쉽게 구현했지만, 실패율을 구하는 부분에서 위기에 빠지고 말았다. 오렐리를 위해 실패율을 구하는 코드를 완성하라.</p>
-<ul>
-<li>실패율은 다음과 같이 정의한다.<ul>
-<li>스테이지에 도달했으나 아직 클리어하지 못한 플레이어의 수 / 스테이지에 도달한 플레이어 수</li>
-</ul>
-</li>
-</ul>
-<p>전체 스테이지의 개수 N, 게임을 이용하는 사용자가 현재 멈춰있는 스테이지의 번호가 담긴 배열 stages가 매개변수로 주어질 때, 실패율이 높은 스테이지부터 내림차순으로 스테이지의 번호가 담겨있는 배열을 return 하도록 solution 함수를 완성하라.</p>
-<br>
-
-<h3 id="제한사항"><a href="#제한사항" class="headerlink" title="제한사항"></a>제한사항</h3><ul>
-<li>스테이지의 개수 N은 <code>1</code> 이상 <code>500</code> 이하의 자연수이다.</li>
-<li>stages의 길이는 <code>1</code> 이상 <code>200,000</code> 이하이다.</li>
-<li>stages에는 <code>1</code> 이상 <code>N + 1</code> 이하의 자연수가 담겨있다.<ul>
-<li>각 자연수는 사용자가 현재 도전 중인 스테이지의 번호를 나타낸다.</li>
-<li>단, <code>N + 1</code> 은 마지막 스테이지(N 번째 스테이지) 까지 클리어 한 사용자를 나타낸다.</li>
-</ul>
-</li>
-<li>만약 실패율이 같은 스테이지가 있다면 작은 번호의 스테이지가 먼저 오도록 하면 된다.<br>스테이지에 도달한 유저가 없는 경우 해당 스테이지의 실패율은 <code>0</code> 으로 정의한다.</li>
-</ul>
-<br>
-
-<h3 id="입출력-예"><a href="#입출력-예" class="headerlink" title="입출력 예"></a>입출력 예</h3><table>
-<thead>
-<tr>
-<th>N</th>
-<th>stages</th>
-<th>result</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>5</td>
-<td>[2,1,2,6,2,4,3,3]</td>
-<td>[3,4,2,1,5]</td>
-</tr>
-<tr>
-<td>4</td>
-<td>[4,4,4,4,4]</td>
-<td>[4,1,2,3]</td>
-</tr>
-</tbody></table>
-<br>
-
-<h3 id="입출력-예-설명"><a href="#입출력-예-설명" class="headerlink" title="입출력 예 설명"></a>입출력 예 설명</h3><p>입출력 예 #1<br>1번 스테이지에는 총 8명의 사용자가 도전했으며, 이 중 1명의 사용자가 아직 클리어하지 못했다. 따라서 1번 스테이지의 실패율은 다음과 같다.</p>
-<ul>
-<li>1 번 스테이지 실패율 : 1/8</li>
-</ul>
-<p>2번 스테이지에는 총 7명의 사용자가 도전했으며, 이 중 3명의 사용자가 아직 클리어하지 못했다. 따라서 2번 스테이지의 실패율은 다음과 같다.</p>
-<ul>
-<li>2 번 스테이지 실패율 : 3/7</li>
-</ul>
-<p>마찬가지로 나머지 스테이지의 실패율은 다음과 같다.</p>
-<ul>
-<li><p>3 번 스테이지 실패율 : 2/4</p>
-</li>
-<li><p>4번 스테이지 실패율 : 1/2</p>
-</li>
-<li><p>5번 스테이지 실패율 : 0/1</p>
-</li>
-</ul>
-<p>각 스테이지의 번호를 실패율의 내림차순으로 정렬하면 다음과 같다.</p>
-<ul>
-<li>[3,4,2,1,5]</li>
-</ul>
-<p>입출력 예 #2</p>
-<p>모든 사용자가 마지막 스테이지에 있으므로 4번 스테이지의 실패율은 1이며 나머지 스테이지의 실패율은 0이다.</p>
-<ul>
-<li>[4,1,2,3]</li>
-</ul>
-<p><br><br></p>
-<h4 id="내-풀이"><a href="#내-풀이" class="headerlink" title="내 풀이"></a>내 풀이</h4><figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">solution</span><span class="params">(<span class="number">_</span> N:Int, <span class="number">_</span> stages:[Int])</span></span> -&gt; [<span class="type">Int</span>] &#123;</span><br><span class="line">    <span class="keyword">var</span> rates: [(stage: <span class="type">Int</span>, rate: <span class="type">Float</span>)] = []</span><br><span class="line">    <span class="keyword">for</span> stage <span class="keyword">in</span> <span class="number">1</span>...<span class="type">N</span> &#123;</span><br><span class="line">        <span class="keyword">var</span> tryUser: <span class="type">Float</span> = <span class="number">0</span></span><br><span class="line">        <span class="keyword">var</span> totalUser: <span class="type">Float</span> = <span class="number">0</span></span><br><span class="line">        <span class="keyword">for</span> i <span class="keyword">in</span> stages &#123;</span><br><span class="line">            <span class="keyword">if</span> i == stage &#123;</span><br><span class="line">                tryUser += <span class="number">1</span></span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">if</span> i &gt;= stage &#123;</span><br><span class="line">                totalUser += <span class="number">1</span></span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        rates.append((stage, tryUser / totalUser))</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">let</span> result = rates</span><br><span class="line">        .sorted(by: &#123; (a, b) <span class="keyword">in</span> a.<span class="number">1</span> != b.<span class="number">1</span> ? a.<span class="number">1</span> &gt; b.<span class="number">1</span> : a.<span class="number">0</span> &lt; b.<span class="number">0</span> &#125;)</span><br><span class="line">        .<span class="built_in">map</span>( &#123; $<span class="number">0.0</span> &#125; )</span><br><span class="line">    <span class="keyword">return</span> result</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<ol>
-<li><code>1</code> 스테이지 부터 총 스테이지 <code>N </code> 까지 반복 한다.</li>
-<li>현재 스테이지와 동일한 사용자는 <code>tryUser</code> 에 +1 하고, 현재 스테이지보다 많이 진행 한 사용자는 <code>totalUser</code>에 +1 한다.</li>
-<li>현재 스테이지의 실패율을 구해, 배열에 담아둔다.</li>
-<li>실패율에 따라 내림차순으로 정렬한다.</li>
-</ol>
-<br>
-
-<blockquote>
-<p>실행 결과</p>
-</blockquote>
-<p>일부 테스트 케이스에서 <code>실패(시간 초과)</code>가 발생 하였다.</p>
-<br>
-
-<blockquote>
-<p>원인 분석</p>
-</blockquote>
-<p>최대의 경우의수를 구하면</p>
-<ul>
-<li>스테이지 수(N) = 500</li>
-<li>stages의 길이 = 200,000</li>
-</ul>
-<p>즉, 1억번의 반복문이 실행 되기 때문에 <strong>2중 반복문의 사용</strong>을 없애야 한다.</p>
-<br>
-
-<br>
-
-<h4 id="다른-풀이"><a href="#다른-풀이" class="headerlink" title="다른 풀이"></a>다른 풀이</h4><figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">solution</span><span class="params">(<span class="number">_</span> N:Int, <span class="number">_</span> stages:[Int])</span></span> -&gt; [<span class="type">Int</span>] &#123;</span><br><span class="line">    <span class="keyword">guard</span> <span class="type">N</span> &gt;= <span class="number">1</span> &amp;&amp; <span class="type">N</span> &lt;= <span class="number">500</span> <span class="keyword">else</span> &#123; <span class="keyword">return</span> [] &#125;</span><br><span class="line">    <span class="keyword">var</span> failures: [(stage: <span class="type">Int</span>, <span class="built_in">count</span>: <span class="type">Int</span>, fail: <span class="type">Float</span>)] = <span class="type">Array</span>(repeating: (<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>), <span class="built_in">count</span>: <span class="type">N</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="type">Array</span>(<span class="number">0</span>..&lt;stages.<span class="built_in">count</span>) &#123;</span><br><span class="line">        <span class="keyword">let</span> index = stages[i] - <span class="number">1</span></span><br><span class="line">        <span class="keyword">guard</span> index &gt;= <span class="number">0</span> <span class="keyword">else</span> &#123; <span class="keyword">continue</span> &#125;</span><br><span class="line">        <span class="keyword">guard</span> index &lt; <span class="type">N</span> <span class="keyword">else</span> &#123; <span class="keyword">continue</span> &#125;</span><br><span class="line">        failures[index] = (stages[i], failures[index].<span class="built_in">count</span> + <span class="number">1</span>, <span class="number">0</span>)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> usersCount = stages.<span class="built_in">count</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="type">Array</span>(<span class="number">0</span>..&lt;failures.<span class="built_in">count</span>) &#123;</span><br><span class="line">        <span class="keyword">var</span> fail = failures[i]</span><br><span class="line">        fail.stage = i + <span class="number">1</span></span><br><span class="line">        fail.fail = usersCount &gt; <span class="number">0</span> ? <span class="type">Float</span>(fail.<span class="built_in">count</span>) / <span class="type">Float</span>(usersCount) : <span class="number">0</span></span><br><span class="line">        failures[i] = fail</span><br><span class="line">        usersCount -= fail.<span class="built_in">count</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">let</span> sorted = failures</span><br><span class="line">        .sorted(by: &#123; (s1, s2) <span class="keyword">in</span> s1.fail == s2.fail ? s1.stage &lt; s2.stage : s1.fail &gt; s2.fail &#125;)</span><br><span class="line">        .<span class="built_in">map</span>(&#123; $<span class="number">0</span>.stage &#125;)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> sorted</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<ol>
-<li>실패율을 기록할 배열을 생성</li>
-<li>첫번 째 반복문에서 현재 스테이지에 도달한 사용자를 카운트 한다.</li>
-<li>두번 째 반복문에서 실패율(도달한 사용자 / 전체 사용자)을 계산해준다.</li>
-<li>실패율에 따라 내림차순으로 정렬한다.</li>
-</ol>
-<br>
-
-<blockquote>
-<p>실행 결과</p>
-</blockquote>
-<p>내 풀이보다 압도적인 실행 속도를 보여주었다.</p>
-<br>
-
-<blockquote>
-<p>분석</p>
-</blockquote>
-<p>가장 큰 원인이었던 2중 반복문을 분리 하여, 최대 경우의 수를 <code>500 + 200,000번</code>으로 줄였다.</p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2020-11-16T02:37:25.000Z" title="2020-11-16T02:37:25.000Z">2020-11-16</time>&nbsp;게시 됨</span><span class="level-item"><time dateTime="2020-11-17T08:22:25.942Z" title="2020-11-17T08:22:25.942Z">2020-11-17</time>&nbsp;업데이트 됨</span><span class="level-item"><a class="link-muted" href="/categories/algorithm/">algorithm</a></span><span class="level-item">11분안에 읽기 (약 1630 단어)</span></div></div><h1 class="title is-3 is-size-4-mobile"><a class="link-muted" href="/2020/11/16/2020-11-16/">정렬 (Sort)</a></h1><div class="content"><p><code>정렬 알고리즘(sorting algorithm)</code>이란 원소들을 번호순이나 사전 순서와 같이 일정한 순서대로 열거하는 알고리즘이다. </p>
-<p>효율적인 정렬은 탐색이나 병합 알고리즘처럼 (정렬된 리스트에서 바르게 동작하는) 다른 알고리즘을 최적화하는 데 중요하다. </p>
-<hr>
-<h3 id="분류"><a href="#분류" class="headerlink" title="분류"></a>분류</h3><p>정렬 알고리즘은 다양한 기준으로 분류된다.</p>
-<ul>
-<li>원소들의 크기 비교에 따른 계산 복잡도</li>
-<li>원소들의 교환 횟수에 따른 계산 복잡도</li>
-<li>메모리 사용량</li>
-<li>안정성</li>
-<li>직렬과 병렬</li>
-</ul>
-<p>오늘 포스팅할 <code>정렬</code>은 알고리즘 문제에서 가장 자주 출제되는 알고리즘이다. </p>
-<hr>
-<h2 id="선택-정렬"><a href="#선택-정렬" class="headerlink" title="선택 정렬"></a>선택 정렬</h2><ul>
-<li>시간 복잡도 : O(n^2)</li>
-</ul>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">for i &#x3D; 0 to n:</span><br><span class="line">    a[i]부터 a[n - 1]까지 차례로 비교하여 가장 작은 값이 a[j]에 있다고 하자.</span><br><span class="line">    a[i]와 a[j]의 값을 서로 맞바꾼다.</span><br></pre></td></tr></table></figure>
-
-<img width="250" src="https://user-images.githubusercontent.com/36505314/99234863-73bd5680-2838-11eb-8c4b-e2d33467bcfa.png">
-
-
-
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">selectionSort</span><span class="params">(<span class="keyword">int</span>[] list)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> indexMin, temp;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; list.length - <span class="number">1</span>; i++) &#123;</span><br><span class="line">        indexMin = i;</span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">int</span> j = i + <span class="number">1</span>; j &lt; list.length; j++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (list[j] &lt; list[indexMin]) &#123;</span><br><span class="line">                indexMin = j;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        temp = list[indexMin];</span><br><span class="line">        list[indexMin] = list[i];</span><br><span class="line">        list[i] = temp;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="삽입-정렬"><a href="#삽입-정렬" class="headerlink" title="삽입 정렬"></a>삽입 정렬</h2><ul>
-<li>시간 복잡도 : O(n^2)</li>
-</ul>
-<p><code>삽입 정렬</code>(揷入整列, insertion sort)은 자료 배열의 모든 요소를 앞에서부터 차례대로 이미 정렬된 배열 부분과 비교하여, 자신의 위치를 찾아 삽입함으로써 정렬을 완성하는 알고리즘이다.</p>
-<p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Insertionsort-before.png"><img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Insertionsort-before.png" alt="Array prior to the insertion of x"></a></p>
-<p>각 반복에서 정렬되지 않은 나머지 부분 중 첫 번째 항목은 제거되어 정확한 위치에 삽입된다. 그러므로 다음과 같은 결과가 된다.</p>
-<p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Insertionsort-after.png"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Insertionsort-after.png" alt="Array after the insertion of x"></a></p>
-<p>배열이 길어질수록 효율이 떨어진다. 다만, 구현이 간단하다는 장점이 있다.</p>
-<ol>
-<li>자기 보다 <code>왼쪽에 작은 수</code>가 나올 때 까지 <code>오른쪽으로 밀어낸다</code>.</li>
-<li><code>왼쪽에 자기 보다 작은 수</code>가 나오면 삽입 한다.</li>
-<li>반복</li>
-</ol>
-<img width="305" src="https://user-images.githubusercontent.com/36505314/99234869-75871a00-2838-11eb-9a93-b1baa727522e.png">
-
-
-
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">insertionSort</span><span class="params">(<span class="keyword">int</span>[] arr)</span> </span>&#123;</span><br><span class="line">   <span class="keyword">for</span>(<span class="keyword">int</span> index = <span class="number">1</span> ; index &lt; arr.length ; index++)&#123;</span><br><span class="line">      <span class="keyword">int</span> temp = arr[index];</span><br><span class="line">      <span class="keyword">int</span> aux = index - <span class="number">1</span>;</span><br><span class="line"></span><br><span class="line">      <span class="keyword">while</span>( (aux &gt;= <span class="number">0</span>) &amp;&amp; ( arr[aux] &gt; temp ) ) &#123;</span><br><span class="line">         arr[aux+<span class="number">1</span>] = arr[aux];</span><br><span class="line">         aux--;</span><br><span class="line">      &#125;</span><br><span class="line">      arr[aux + <span class="number">1</span>] = temp;</span><br><span class="line">   &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="거품-정렬"><a href="#거품-정렬" class="headerlink" title="거품 정렬"></a>거품 정렬</h2><ul>
-<li>시간 복잡도 : O(n^2)</li>
-</ul>
-<p><code>거품 정렬</code>( - 整列, bubble sort, sinking sort)은 두 인접한 원소를 검사하여 정렬하는 방법이다. <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%EC%8B%9C%EA%B0%84_%EB%B3%B5%EC%9E%A1%EB%8F%84">시간 복잡도</a>가 O(n^2)로 상당히 느리지만, 코드가 단순하기 때문에 자주 사용된다. 원소의 이동이 거품이 수면으로 올라오는 듯한 모습을 보이기 때문에 지어진 이름이다. 양방향으로 번갈아 수행하면 <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%EC%B9%B5%ED%85%8C%EC%9D%BC_%EC%A0%95%EB%A0%AC">칵테일 정렬</a>이 된다.</p>
-<ol>
-<li><code>좌측 값이 자기 보다 크면 교환</code> 한다.</li>
-<li>반복</li>
-</ol>
-<img width="295" src="https://user-images.githubusercontent.com/36505314/99234879-77e97400-2838-11eb-8452-94541872eeea.png">
-
-
-
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">bubbleSort</span><span class="params">(<span class="keyword">int</span>[] arr)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> temp = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; arr.length; i++) &#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="keyword">int</span> j= <span class="number">1</span> ; j &lt; arr.length-i; j++) &#123;</span><br><span class="line">            <span class="keyword">if</span>(arr[j]&lt;arr[j-<span class="number">1</span>]) &#123;</span><br><span class="line">                temp = arr[j-<span class="number">1</span>];</span><br><span class="line">                arr[j-<span class="number">1</span>] = arr[j];</span><br><span class="line">                arr[j] = temp;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="셸-정렬"><a href="#셸-정렬" class="headerlink" title="셸 정렬"></a>셸 정렬</h2><ul>
-<li>시간 복잡도 <ul>
-<li>평균 : O(n^1.5)</li>
-<li>최악의 경우 : O(n^2)</li>
-</ul>
-</li>
-</ul>
-<p><code>셸 정렬</code>(shell sort)은 가장 오래된 <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%EC%A0%95%EB%A0%AC_%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98">정렬 알고리즘</a>의 하나이다. 이름은 <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/1959%EB%85%84">1959년</a> 이 방법을 발표한 창안자 <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EB%84%90%EB%93%9C_%EC%85%B8&action=edit&redlink=1">도널드 셸</a>의 이름을 따서 붙여졌다. 셸 정렬은 개념을 이해하고 구현하기는 쉬우나 시간복잡도 분석은 조금 복잡하다.</p>
-<ol>
-<li>자기 보다 <code>왼쪽에 작은 수</code>가 나올 때 까지 <code>간격 만큼 오른쪽</code>으로 밀어낸다.</li>
-<li>왼쪽 간격에 자기 보다 <code>작은 수가 나오면 삽입</code> 한다.</li>
-<li>간격을 줄인다.</li>
-<li>반복</li>
-</ol>
-<img width="639" src="https://user-images.githubusercontent.com/36505314/99234876-7750dd80-2838-11eb-9a6c-c5e154e70ca2.png">
-
-
-
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">shellSort</span><span class="params">(Integer[] arr)</span> </span>&#123; </span><br><span class="line">  <span class="keyword">int</span> interval = arr.length / <span class="number">2</span>; </span><br><span class="line">  <span class="keyword">while</span> (interval != <span class="number">0</span>) &#123; </span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; interval; i++) &#123; </span><br><span class="line">      <span class="keyword">for</span> (<span class="keyword">int</span> p = i + interval; p &lt; arr.length; p += interval) &#123; </span><br><span class="line">        <span class="keyword">int</span> key = arr[p]; </span><br><span class="line">        <span class="keyword">int</span> j = p - interval; </span><br><span class="line">        <span class="keyword">while</span> (j &gt;= <span class="number">0</span>) &#123; </span><br><span class="line">          <span class="keyword">if</span> (key &lt; arr[j]) &#123; </span><br><span class="line">            arr[j + interval] = arr[j]; </span><br><span class="line">          &#125; <span class="keyword">else</span> </span><br><span class="line">            <span class="keyword">break</span>; </span><br><span class="line">          j -= interval; </span><br><span class="line">        &#125; arr[j + interval] = key; </span><br><span class="line">      &#125; </span><br><span class="line">    &#125; </span><br><span class="line">    interval /= <span class="number">2</span>; </span><br><span class="line">  &#125; </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="퀵-정렬"><a href="#퀵-정렬" class="headerlink" title="퀵 정렬"></a>퀵 정렬</h2><ul>
-<li>시간 복잡도<ul>
-<li>평균 : O(n log n)</li>
-<li>최악의 경우 : O(n^2)</li>
-</ul>
-</li>
-</ul>
-<p>다른 원소와의 비교만으로 정렬을 수행하는 <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%EB%B9%84%EA%B5%90_%EC%A0%95%EB%A0%AC_%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98">비교 정렬</a>에 속한다.</p>
-<ol>
-<li><code>좌측 값이 &#39;축&#39;값 보다 크거나 같은 것</code>을 찾을 때 까지 비교 한다.</li>
-<li><code>우측 값이 &#39;축&#39;값 보다 작거나 같은 것</code>을 찾을 때 까지 비교 한다.</li>
-<li>좌측 값과 우측 값을 교환 한다.</li>
-<li>좌측 인덱스가 우측 인덱스보다 크면 배열을 분할 한다.</li>
-<li>재귀적으로 반복</li>
-</ol>
-<img width="475" src="https://user-images.githubusercontent.com/36505314/99234874-76b84700-2838-11eb-8375-f5cf6a356889.png">
-
-
-
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">quickSort</span><span class="params">(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> left, <span class="keyword">int</span> right)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> i, j, pivot, tmp;</span><br><span class="line">    <span class="keyword">if</span> (left &lt; right) &#123;</span><br><span class="line">        i = left;   j = right;</span><br><span class="line">        pivot = arr[(left+right)/<span class="number">2</span>];</span><br><span class="line">        <span class="comment">//분할 과정</span></span><br><span class="line">        <span class="keyword">while</span> (i &lt; j) &#123;</span><br><span class="line">            <span class="keyword">while</span> (arr[j] &gt; pivot) j--;</span><br><span class="line">            <span class="comment">// 이 부분에서 arr[j-1]에 접근해서 익셉션 발생가능함.</span></span><br><span class="line">            <span class="keyword">while</span> (i &lt; j &amp;&amp; arr[i] &lt; pivot) i++;</span><br><span class="line"></span><br><span class="line">            tmp = arr[i];</span><br><span class="line">            arr[i] = arr[j];</span><br><span class="line">            arr[j] = tmp;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">//정렬 과정</span></span><br><span class="line">        quickSort(arr, left, i - <span class="number">1</span>);</span><br><span class="line">        quickSort(arr, i + <span class="number">1</span>, right);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="병합-정렬"><a href="#병합-정렬" class="headerlink" title="병합 정렬"></a>병합 정렬</h2><ul>
-<li>시간 복잡도 : O(n log n)</li>
-</ul>
-<ol>
-<li><code>배열을 최소 단위 까지 분할</code> 한다.</li>
-<li>병합 시, 부분 배열의 각 앞에서 부터 순차 비교 후 <code>임시 배열에 삽입</code>한다.</li>
-<li><code>임시 배열을 원본 배열에 복사</code>한다.</li>
-<li>반복하여 병합</li>
-</ol>
-<img width="639" src="https://user-images.githubusercontent.com/36505314/99234870-761fb080-2838-11eb-8ccd-1b6137a40097.png">
-
-
-
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/// merge sort range : [low ~ high]</span></span><br><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">mergeSort</span><span class="params">(<span class="keyword">int</span> A[], <span class="keyword">int</span> low, <span class="keyword">int</span> high, <span class="keyword">int</span> B[])</span></span>&#123;</span><br><span class="line">    <span class="comment">// 1. base condition</span></span><br><span class="line">    <span class="keyword">if</span>(low &gt;= high) <span class="keyword">return</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 2. divide</span></span><br><span class="line">    <span class="keyword">int</span> mid = (low + high) / <span class="number">2</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 3. conquer</span></span><br><span class="line">    mergeSort(A, low, mid, B);</span><br><span class="line">    mergeSort(A, mid+<span class="number">1</span>, high, B);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 4. combine</span></span><br><span class="line">    <span class="keyword">int</span> i=low, j=mid+<span class="number">1</span>, k=low;</span><br><span class="line">    <span class="keyword">for</span>(;k&lt;=high;++k)&#123;</span><br><span class="line">        <span class="keyword">if</span>(j &gt; high ) B[k] = A[i++];</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span>(i &gt; mid) B[k] = A[j++];</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span>(A[i] &lt; A[j]) B[k] = A[i++];</span><br><span class="line">        <span class="keyword">else</span> B[k] = A[j++];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 5. copy</span></span><br><span class="line">    <span class="keyword">for</span>(i=low;i&lt;=high;++i) A[i] = B[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="힙-정렬"><a href="#힙-정렬" class="headerlink" title="힙 정렬"></a>힙 정렬</h2><ul>
-<li>시간 복잡도 : O(n log n)</li>
-</ul>
-<ol>
-<li><p>n개의 노드에 대한 <a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%EC%99%84%EC%A0%84_%EC%9D%B4%EC%A7%84_%ED%8A%B8%EB%A6%AC">완전 이진 트리</a>를 구성한다. 이때 루트 노드부터 부모노드, 왼쪽 자식노드, 오른쪽 자식노드 순으로 구성한다.</p>
-</li>
-<li><p>최대 힙을 구성한다. 최대 힙이란 부모노드가 자식노드보다 큰 트리를 말하는데, 단말 노드를 자식노드로 가진 부모노드부터 구성하며 아래부터 루트까지 올라오며 순차적으로 만들어 갈 수 있다.</p>
-</li>
-<li><p>가장 큰 수(루트에 위치)를 가장 작은 수와 교환한다.</p>
-</li>
-<li><p>2와 3을 반복한다.</p>
-</li>
-</ol>
-<p><code>예시</code></p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">class</span> <span class="title">Heap</span> </span>&#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">int</span>[] element; <span class="comment">//element[0] contains length</span></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keyword">int</span> ROOTLOC = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keyword">int</span> DEFAULT = <span class="number">10</span>;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">Heap</span><span class="params">(<span class="keyword">int</span> size)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span>(size&gt;DEFAULT) &#123;element = <span class="keyword">new</span> <span class="keyword">int</span>[size+<span class="number">1</span>]; element[<span class="number">0</span>] = <span class="number">0</span>;&#125;</span><br><span class="line">        <span class="keyword">else</span> &#123;element = <span class="keyword">new</span> <span class="keyword">int</span>[DEFAULT+<span class="number">1</span>]; element[<span class="number">0</span>] = <span class="number">0</span>;&#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">add</span><span class="params">(<span class="keyword">int</span> newnum)</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(element.length &lt;= element[<span class="number">0</span>] + <span class="number">1</span>) &#123;</span><br><span class="line">            <span class="keyword">int</span>[] elementTemp = <span class="keyword">new</span> <span class="keyword">int</span>[element[<span class="number">0</span>]*<span class="number">2</span>];</span><br><span class="line">            <span class="keyword">for</span>(<span class="keyword">int</span> x = <span class="number">0</span>; x &lt; element[<span class="number">0</span>]; x++) &#123;</span><br><span class="line">        	    elementTemp[x] = element[x];</span><br><span class="line">            &#125;</span><br><span class="line">            element = elementTemp;</span><br><span class="line">        &#125;</span><br><span class="line">        element[++element[<span class="number">0</span>]] = newnum;</span><br><span class="line">        upheap();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">extractRoot</span><span class="params">()</span> </span>&#123;</span><br><span class="line">        <span class="keyword">int</span> extracted = element[<span class="number">1</span>];</span><br><span class="line">        element[<span class="number">1</span>] = element[element[<span class="number">0</span>]--];</span><br><span class="line">        downheap();</span><br><span class="line">        <span class="keyword">return</span> extracted;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">upheap</span><span class="params">()</span> </span>&#123;</span><br><span class="line">        <span class="keyword">int</span> locmark = element[<span class="number">0</span>];</span><br><span class="line">        <span class="keyword">while</span>(locmark &gt;= <span class="number">1</span> &amp;&amp; element[locmark/<span class="number">2</span>] &gt; element[locmark]) &#123;</span><br><span class="line">            swap(locmark/<span class="number">2</span>, locmark);</span><br><span class="line">            locmark /= <span class="number">2</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">downheap</span><span class="params">()</span> </span>&#123;</span><br><span class="line">        <span class="keyword">int</span> locmark = <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">while</span>(locmark * <span class="number">2</span> &lt;= element[<span class="number">0</span>]) &#123;</span><br><span class="line">            <span class="keyword">if</span>(locmark * <span class="number">2</span> + <span class="number">1</span> &lt;= element[<span class="number">0</span>]) &#123;</span><br><span class="line">                <span class="keyword">int</span> small = smaller(locmark*<span class="number">2</span>, locmark*<span class="number">2</span>+<span class="number">1</span>);</span><br><span class="line">                swap(locmark,small);</span><br><span class="line">                locmark = small;</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                swap(locmark, locmark * <span class="number">2</span>);</span><br><span class="line">                locmark *= <span class="number">2</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">swap</span><span class="params">(<span class="keyword">int</span> a, <span class="keyword">int</span> b)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">int</span> temp = element[a];</span><br><span class="line">        element[a] = element[b];</span><br><span class="line">        element[b] = temp;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">smaller</span><span class="params">(<span class="keyword">int</span> a, <span class="keyword">int</span> b)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">return</span> element[a] &lt; element[b] ? a : b;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-
-
-
-
-<p>출처</p>
-<p><a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%EC%85%B8_%EC%A0%95%EB%A0%AC">https://ko.wikipedia.org/wiki/%EC%85%B8_%EC%A0%95%EB%A0%AC</a></p>
-<p><a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%ED%80%B5_%EC%A0%95%EB%A0%AC">https://ko.wikipedia.org/wiki/%ED%80%B5_%EC%A0%95%EB%A0%AC</a></p>
-<p><a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%ED%95%A9%EB%B3%91_%EC%A0%95%EB%A0%AC">https://ko.wikipedia.org/wiki/%ED%95%A9%EB%B3%91_%EC%A0%95%EB%A0%AC</a></p>
-<p><a target="_blank" rel="noopener" href="https://ko.wikipedia.org/wiki/%ED%9E%99_%EC%A0%95%EB%A0%AC">https://ko.wikipedia.org/wiki/%ED%9E%99_%EC%A0%95%EB%A0%AC</a></p>
-<p><a target="_blank" rel="noopener" href="https://endorphin0710.tistory.com/42">https://endorphin0710.tistory.com/42</a></p>
-</div></article></div></div><!--!--><div class="column column-right is-4-tablet is-4-desktop is-4-widescreen  order-3"><!--!--><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">카테고리</h3><ul class="menu-list"><li><a class="level is-mobile" href="/categories/algorithm/"><span class="level-start"><span class="level-item">algorithm</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/categories/android/"><span class="level-start"><span class="level-item">android</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/categories/etc/"><span class="level-start"><span class="level-item">etc</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/categories/swift/"><span class="level-start"><span class="level-item">swift</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li></ul></div></div></div><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">최근 글</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2021-03-24T04:36:13.000Z">2021-03-24</time></p><p class="title"><a href="/2021/03/24/use-swiftlint/">SwiftLint 사용하기</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2021-03-24T03:24:21.000Z">2021-03-24</time></p><p class="title"><a href="/2021/03/24/Todo/">Todo</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2021-03-17T02:59:37.181Z">2021-03-17</time></p><p class="title"><a href="/2021/03/17/get-start-with-hexo/">Hexo를 이용한 깃블로그 만들기</a></p><p class="categories"><a href="/categories/etc/">etc</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2021-01-15T07:06:29.000Z">2021-01-15</time></p><p class="title"><a href="/2021/01/15/android-q-media-store/">Android Q Media Store 사용</a></p><p class="categories"><a href="/categories/android/">android</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2020-12-18T05:06:14.000Z">2020-12-18</time></p><p class="title"><a href="/2020/12/18/20201218-swift-uibarbuttonitem/">[Swift] UIBarButtonItem을 이용한 ToolBar 구현</a></p><p class="categories"><a href="/categories/swift/">swift</a></p></div></article></div></div><div class="card widget" data-type="archives"><div class="card-content"><div class="menu"><h3 class="menu-label">아카이브</h3><ul class="menu-list"><li><a class="level is-mobile" href="/archives/2021/03/"><span class="level-start"><span class="level-item">3월 2021</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/archives/2021/01/"><span class="level-start"><span class="level-item">1월 2021</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/archives/2020/12/"><span class="level-start"><span class="level-item">12월 2020</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/archives/2020/11/"><span class="level-start"><span class="level-item">11월 2020</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li></ul></div></div></div><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">태그</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/tags/algorithm/"><span class="tag">algorithm</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/tags/android/"><span class="tag">android</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/blog/"><span class="tag">blog</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/git/"><span class="tag">git</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/hexo/"><span class="tag">hexo</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/iOS/"><span class="tag">iOS</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/ios/"><span class="tag">ios</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/java/"><span class="tag">java</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/swift/"><span class="tag">swift</span><span class="tag">2</span></a></div></div></div></div></div></div></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/"><img src="/img/logo.svg" alt="Roy&#039;s _log" height="28"></a><p class="is-size-7"><span>&copy; 2021 Roy</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a></p></div><div class="level-end"></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" async></script><script>moment.locale("ko");</script><script>var IcarusThemeSettings = {
-            article: {
-                highlight: {
-                    clipboard: true,
-                    fold: 'unfolded'
-                }
-            }
-        };</script><script src="/js/column.js"></script><script src="/js/animation.js"></script><a id="back-to-top" title="맨 위로" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script src="/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><script src="https://cdn.jsdelivr.net/npm/lightgallery@1.6.8/dist/js/lightgallery.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js" defer></script><script>window.addEventListener("load", () => {
-            if (typeof $.fn.lightGallery === 'function') {
-                $('.article').lightGallery({ selector: '.gallery-item' });
-            }
-            if (typeof $.fn.justifiedGallery === 'function') {
-                if ($('.justified-gallery > p > .gallery-item').length) {
-                    $('.justified-gallery > p > .gallery-item').unwrap();
-                }
-                $('.justified-gallery').justifiedGallery();
-            }
-        });</script><!--!--><!--!--><!--!--><!--!--><!--!--><script src="/js/main.js" defer></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="입력 하세요..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script src="/js/insight.js" defer></script><script>document.addEventListener('DOMContentLoaded', function () {
-            loadInsight({"contentUrl":"/content.json"}, {"hint":"입력 하세요...","untitled":"(제목 없음)","posts":"포스트","pages":"페이지","categories":"카테고리","tags":"태그"});
-        });</script></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김지민 · 이력서 | iOS Developer</title>
+  <meta name="description" content="약 6년간 글로벌 커머스 앱을 개발하고 운영한 iOS · Mobile 개발자 김지민의 이력서입니다.">
+  <meta property="og:title" content="김지민 · 이력서 | iOS Developer">
+  <meta property="og:description" content="약 6년간 글로벌 커머스 앱을 개발하고 운영한 iOS · Mobile 개발자 김지민의 이력서입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314263f'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">KIM JIMIN <span>/ iOS DEVELOPER</span></a>
+      <nav class="tabs"><a href="./" class="active" aria-current="page">이력서 Resume</a><a href="portfolio.html">포트폴리오 Portfolio</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-bar resume-bar"><div class="wrap"><b>RESUME</b> 이력서</div></div>
+    <!-- Hero -->
+    <section class="hero wrap">
+      <p class="eyebrow">PROFILE / SUMMARY</p>
+      <h1>김지민</h1>
+      <p class="role">iOS · Mobile Developer</p>
+      <p class="lead">
+        약 6년간 글로벌 커머스 앱을 개발하고 운영했습니다. Objective-C 기반 서비스를 Swift로 전환하고,
+        SwiftUI·Tuist 기반 신규 앱 개발부터 인증 기능과 양대 플랫폼 배포까지 경험했습니다.
+      </p>
+      <div class="stats cols3">
+        <div><strong>6년</strong><span>상용 모바일 개발</span></div>
+        <div><strong>98%+</strong><span>Swift 코드 비중</span></div>
+        <div><strong>3개</strong><span>신규 쇼핑 앱 출시 참여</span></div>
+              </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume" class="wrap">
+      <p class="eyebrow">WORK EXPERIENCE</p>
+      <h2>경력 · Experience</h2>
+
+      <div class="career">
+        <div class="career-row">
+          <div class="when">2019.05 – 2025.04</div>
+          <div><strong>큐텐테크놀로지</strong> · iOS &amp; Mobile Developer</div>
+        </div>
+        <div class="career-row muted">
+          <div class="when">2025.05 – 현재</div>
+          <div>육아로 인한 경력 휴식 및 개인 프로젝트 개발 병행</div>
+        </div>
+      </div>
+
+      <div class="core">
+        <h3>핵심 역량</h3>
+        <dl>
+          <dt>iOS 앱 개발</dt><dd>Swift · SwiftUI · UIKit · Objective-C</dd>
+          <dt>앱 구조 개선</dt><dd>Tuist · Clean Architecture · 모듈화</dd>
+          <dt>운영 및 배포</dt><dd>Flutter · iOS/Android 릴리즈 · SDK 대응</dd>
+          <dt>인증 및 보안</dt><dd>Face ID · Touch ID · Keychain</dd>
+        </dl>
+      </div>
+
+      <!-- Work 01 -->
+      <article class="card work">
+        <div class="work-head">
+          <span class="num">01</span>
+          <div>
+            <h3>신규 쇼핑 앱 개발 및 모듈화</h3>
+            <p class="meta">2024.03 – 2024.10 · iOS 개발 · 위메프 플러스 · 인팍쇼핑 · 위시플러스</p>
+          </div>
+        </div>
+        <p class="chips">
+          <span>Swift</span><span>SwiftUI</span><span>Tuist</span><span>Combine</span><span>async/await</span><span>Clean Architecture</span>
+        </p>
+        <h4>프로젝트 배경</h4>
+        <p>신규 커머스 서비스를 출시하면서 기존 앱의 동작을 유지하고, 여러 서비스에서 공통 기능을 재사용할 수 있는 구조가 필요했습니다.</p>
+        <h4>주요 수행 업무</h4>
+        <ul>
+          <li>Objective-C 기반 앱 런처를 SwiftUI로 재구현하고 초기 화면 구성을 개선했습니다.</li>
+          <li>기존 WebView의 생명주기와 Delegate 동작을 분석한 뒤, 신규 서비스용 WebView와 프로토타입을 구현했습니다.</li>
+          <li>Tuist 기반 모듈화와 Clean Architecture 적용에 참여하고, async/await 및 Combine을 활용한 비동기 처리와 상태 관리 구조를 구성했습니다.</li>
+          <li>기존 서비스의 주요 기능이 신규 앱에서도 동일하게 동작하는지 QA를 통해 검증했습니다.</li>
+        </ul>
+        <div class="result"><b>성과</b> 위메프 플러스·인팍쇼핑·위시플러스 출시 과정에 참여했습니다. 런처 전환, WebView 구현 및 전환 QA 등 핵심 작업을 수행하며 기존 기능과의 호환성을 확보했습니다.</div>
+        <p class="note"><b>포인트</b> 기존 앱 전체를 한 번에 교체하지 않고 런처와 WebView를 나누어 전환했습니다. 서비스 호환성을 확인하면서 신규 구조를 적용한 경험입니다.</p>
+      </article>
+
+      <!-- Work 02 -->
+      <article class="card work">
+        <div class="work-head">
+          <span class="num">02</span>
+          <div>
+            <h3>Objective-C에서 Swift로 전환</h3>
+            <p class="meta">2021.03 – 2023.08 · iOS 레거시 마이그레이션</p>
+          </div>
+        </div>
+        <p class="chips">
+          <span>Swift</span><span>Objective-C</span><span>UIKit</span><span>SnapKit</span><span>Auto Layout</span><span>REST API</span>
+        </p>
+        <h4>프로젝트 배경</h4>
+        <p>오랫동안 운영해 온 Objective-C 코드와 공통 로직이 누적되어 있었습니다. 기존 사용자 기능을 유지하면서 Swift 전환과 서버 API 변경에 대응해야 했습니다.</p>
+        <h4>주요 수행 업무</h4>
+        <ul>
+          <li>로그인, 통합검색, 이미지검색, 화면 이동, 이미지 로딩 등 주요 기능을 단계적으로 Swift로 전환했습니다.</li>
+          <li>XIB 기반 화면을 Auto Layout·SnapKit을 활용한 코드 UI로 변경했습니다.</li>
+          <li>이미지 검색 화면을 ViewController·SubView·Cell 단위로 분리해 순차적으로 전환했습니다.</li>
+          <li>MobileAPICommon, WebViewOptionManager, PriceUtil, BarManager 등 공통 코드를 개선하고 Swift로 옮겼습니다.</li>
+          <li>Objective-C와 Swift가 함께 사용되는 환경에서 기존 호출 관계를 유지하고, 테스트를 병행해 회귀 위험을 줄였습니다.</li>
+          <li>검색·카테고리·상품·콘텐츠 영역의 서버 API 변경과 운영 이슈에 대응했습니다.</li>
+        </ul>
+        <div class="result"><b>성과</b> Swift 코드 비중을 98% 이상으로 높였습니다. 운영 중인 서비스의 기능을 유지하면서 코드 구조와 유지보수성을 개선했습니다.</div>
+        <p class="note"><b>접근</b> 단순히 언어만 바꾸기보다 기능별 영향 범위를 확인하고, 화면과 공통 모듈을 단계적으로 전환하는 데 집중했습니다.</p>
+      </article>
+
+      <!-- Work 03 -->
+      <article class="card work">
+        <div class="work-head">
+          <span class="num">03</span>
+          <div>
+            <h3>생체인증 기반 사용자 인증</h3>
+            <p class="meta">2019.12 – 2024.02 · 인증 기능 개발</p>
+          </div>
+        </div>
+        <p class="chips">
+          <span>Swift</span><span>Objective-C</span><span>Face ID</span><span>Touch ID</span><span>Keychain</span>
+        </p>
+        <h4>배경</h4>
+        <p>반복 로그인 절차를 줄이면서, 자사 앱 사이에 인증 상태를 안전하게 연계할 필요가 있었습니다.</p>
+        <ul>
+          <li>Touch ID·Face ID 기반 생체인증 인터페이스를 구현하고 기존 로그인 시스템에 연동했습니다.</li>
+          <li>Keychain Access Group에 AES256으로 암호화한 로그인 토큰을 저장하고 자사 앱 간 공유하도록 구성했습니다.</li>
+          <li>인증 실패·취소·사용 불가 상황을 포함한 예외 흐름을 검증했습니다.</li>
+        </ul>
+        <div class="result"><b>성과</b> 반복 로그인 절차를 줄이고 자사 앱 사이에서 인증 상태를 연계할 수 있도록 했습니다.</div>
+      </article>
+
+      <!-- Work 04 -->
+      <article class="card work">
+        <div class="work-head">
+          <span class="num">04</span>
+          <div>
+            <h3>Flutter 앱 유지보수 및 릴리즈 운영</h3>
+            <p class="meta">2024.03 – 2024.10 · 크로스플랫폼 운영</p>
+          </div>
+        </div>
+        <p class="chips">
+          <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Xcode</span>
+        </p>
+        <h4>배경</h4>
+        <p>Flutter 기반 상용 앱을 iOS·Android에서 운영하며 SDK와 개발 환경 변화에 대응했습니다.</p>
+        <ul>
+          <li>Flutter 앱의 기능을 유지보수하고 iOS·Android 양쪽 플랫폼을 운영했습니다.</li>
+          <li>QA 이후 릴리즈 브랜치를 만들고 빌드 결과를 확인한 뒤 양대 스토어에 배포했습니다.</li>
+          <li>Xcode 업데이트로 발생한 iOS 빌드 오류와 Flutter·Firebase SDK 호환성 문제를 해결했습니다.</li>
+        </ul>
+        <div class="result"><b>성과</b> 두 플랫폼의 릴리즈 과정을 담당하며 개발 환경 변화에도 앱을 지속적으로 배포할 수 있도록 대응했습니다.</div>
+      </article>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="wrap">
+      <p class="eyebrow">SKILLS / BACKGROUND</p>
+      <h2>기술 · Skills</h2>
+      <dl class="skills">
+        <dt>iOS</dt><dd>Swift · Objective-C · SwiftUI · UIKit · Auto Layout · SnapKit</dd>
+        <dt>상태 관리 / 비동기</dt><dd>Combine · async/await</dd>
+        <dt>아키텍처</dt><dd>MVC · MVVM · Clean Architecture · Modular Architecture</dd>
+        <dt>인증 / 플랫폼</dt><dd>Keychain · Face ID · Touch ID · Firebase · Crashlytics</dd>
+        <dt>빌드 / 배포</dt><dd>Tuist · SPM · CocoaPods · Carthage · App Store Connect</dd>
+        <dt>크로스플랫폼</dt><dd>Flutter · Dart · Google Play Console</dd>
+        <dt>서버 / 운영</dt><dd>Spring · MariaDB · Ubuntu · Apache · Tomcat</dd>
+      </dl>
+
+      <div class="two">
+        <div class="card">
+          <h3>개인 프로젝트</h3>
+          <h4>던파OFF <small>2019.02 – 2023.09</small></h4>
+          <p>3인 팀에서 모바일 앱 개발과 운영을 맡았습니다. MAU 45만+ 서비스에서 트래픽과 DB 조회 성능 문제에 대응했습니다. <a href="portfolio.html#p1">자세히 →</a></p>
+          <h4>Maplay <small>2026.04 – 진행 중</small></h4>
+          <p>넥슨 Open API 기반 캐릭터 전투력 분석 서비스를 개발하고 있습니다. <a href="portfolio.html#p2">자세히 →</a></p>
+        </div>
+        <div class="card">
+          <h3>학력</h3>
+          <h4>신한대학교 컴퓨터공학과 · 학사 <small>2012.03 – 2018.02</small></h4>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap foot">
+      <div>
+        <strong>김지민 · KIM JIMIN</strong>
+        <p>iOS · Mobile Developer</p>
+      </div>
+      <div class="links">
+        <a href="mailto:jie77min@gmail.com">jie77min@gmail.com</a>
+        <a href="https://github.com/dev-jimin" target="_blank" rel="noopener">github.com/dev-jimin</a>
+        <a href="portfolio.html">포트폴리오 보기 →</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
