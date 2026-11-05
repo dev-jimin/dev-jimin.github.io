@@ -45,8 +45,9 @@
       <article class="project" id="p1">
         <p class="eyebrow">PROJECT / 01</p>
         <h3 class="project-title">던파OFF</h3>
-        <p class="sub">데이터 조회와 조건 비교를 제공한 멀티플랫폼 서비스</p>
-        <p class="tags"><span>2019.02 – 2023.09</span><span>Team Lead / Mobile Developer</span><span>서비스 종료</span></p>
+        <p class="sub">게임 '던전앤파이터' 캐릭터 정보 조회 서비스 · 웹 · iOS · Android</p>
+        <p class="tags"><span>2019.02 – 2023.09</span><span>Team Lead / Mobile Developer</span><span>재직 중 병행 개인 프로젝트</span><span>서비스 종료</span></p>
+        <p>온라인 게임 '던전앤파이터' 이용자가 자신의 캐릭터 정보와 순위를 조회하고, 조건을 바꿔 결과를 비교할 수 있는 서비스입니다. 큐텐테크놀로지 재직 중 3인 팀을 이끌며 웹·iOS·Android에서 운영했습니다.</p>
 
                 <div class="shots">
           <figure><img src="img/dnfoff-home.png" alt="던파OFF 홈 · 검색 화면" loading="lazy" width="246" height="438"><figcaption><b>01 홈 · 검색</b>조회 진입점과 콘텐츠 탐색</figcaption></figure>
@@ -71,7 +72,7 @@
             <span class="num">01</span>
             <h4>요청 집중 시 기존 데이터 유지</h4>
             <dl>
-              <dt>문제</dt><dd>이벤트 시점 요청 증가로 데이터 응답 지연</dd>
+              <dt>문제</dt><dd>게임 내 이벤트 시점에 요청이 몰려 데이터 응답 지연</dd>
               <dt>서버</dt><dd>부하 구간을 파악하고 서버 처리 용량 확장</dd>
               <dt>앱</dt><dd>캐시된 데이터를 유지하고 로딩 상태를 구분</dd>
               <dt>결과</dt><dd>응답을 기다리는 동안 기존 정보를 확인할 수 있게 구성</dd>
@@ -81,7 +82,7 @@
             <span class="num">02</span>
             <h4>조회 실패를 화면 상태로 구분</h4>
             <dl>
-              <dt>문제</dt><dd>랭킹 조회 지연·실패로 정상 결과 표시가 어려움</dd>
+              <dt>문제</dt><dd>캐릭터 순위 조회가 지연·실패해 정상 결과 표시가 어려움</dd>
               <dt>서버</dt><dd>조회 병목을 분석하고 DB 쿼리 튜닝</dd>
               <dt>앱</dt><dd>조회 실패를 오류 화면으로 알리고 재시도 제공</dd>
               <dt>결과</dt><dd>실패 원인에 대응하면서 앱에서 조회를 다시 이어가도록 처리</dd>
@@ -91,7 +92,7 @@
             <span class="num">03</span>
             <h4>외부 데이터 일시 실패에 대응</h4>
             <dl>
-              <dt>문제</dt><dd>외부 API 호출 제한이 데이터 제공에 영향</dd>
+              <dt>문제</dt><dd>외부 API 호출 횟수 제한이 데이터 제공에 영향</dd>
               <dt>서버</dt><dd>API 호출·데이터 처리 구조 조정</dd>
               <dt>앱</dt><dd>일시 실패 시 캐시와 오류 안내·재시도 흐름 활용</dd>
               <dt>결과</dt><dd>최신 조회 실패와 기존 데이터 표시를 나누어 대응</dd>
@@ -105,29 +106,29 @@
       <article class="project" id="p2">
         <p class="eyebrow">PROJECT / 02</p>
         <h3 class="project-title">Maplay</h3>
-        <p class="sub">외부 데이터를 수집하고 조건별 계산 결과를 비교하는 웹 서비스</p>
+        <p class="sub">메이플스토리 캐릭터 성능 분석 웹 서비스</p>
         <p class="tags"><span>2026.04 – 진행 중</span><span>개인 프로젝트</span><span>TypeScript · NestJS · Next.js</span></p>
-        <p>넥슨 Open API 기반 캐릭터 전투력 분석 서비스입니다. 계산 파이프라인과 데이터 수집 구조를 설계하고 개발하고 있습니다.</p>
+        <p>넥슨이 공개한 게임 데이터 API로 메이플스토리 캐릭터의 장비·능력치 정보를 가져와 전투 성능을 계산하고, 장비나 능력치를 바꾸면 결과가 어떻게 달라지는지 미리 비교해 보여주는 서비스입니다. 데이터 수집 구조와 계산 파이프라인을 혼자 설계·개발하고 있습니다.</p>
 
         <div class="stats small">
-          <div><strong>20여 개</strong><span>데이터 소스</span></div>
-          <div><strong>13개</strong><span>독립 Collector</span></div>
-          <div><strong>50개+</strong><span>DTO 기반 API 엔드포인트</span></div>
+          <div><strong>20여 종</strong><span>외부 API 데이터</span></div>
+          <div><strong>13개</strong><span>독립 수집 모듈(Collector)</span></div>
+          <div><strong>50개+</strong><span>타입(DTO)으로 정의한 API 응답</span></div>
         </div>
 
         <h3 class="eng-title">수집과 계산의 책임을 나눈 데이터 흐름</h3>
         <div class="flow">
           <div><b>외부 API</b><span>다양한 응답 구조</span></div>
           <i aria-hidden="true">→</i>
-          <div><b>Collector</b><span>소스별 수집·가공</span></div>
+          <div><b>수집 모듈</b><span>데이터별 수집·가공</span></div>
           <i aria-hidden="true">→</i>
           <div class="dark"><b>계산 로직</b><span>조건별 계산·비교</span></div>
         </div>
 
         <ul class="points">
-          <li><b>변경 범위를 줄이는 책임 분리</b>20여 개 소스의 수집 책임을 13개 Collector로 나누고 수집·가공·계산 단계를 구분했습니다.</li>
-          <li><b>일부 API 실패의 영향 분리</b>50개 이상의 엔드포인트를 DTO로 타입화하고, 일부 요청 실패가 전체 응답 실패로 이어지지 않도록 처리했습니다.</li>
-          <li><b>모듈 사이 공통 정의 관리</b>Backend·Frontend·Shared를 분리하고 공통 타입과 계산 로직을 공통 패키지에서 관리했습니다.</li>
+          <li><b>변경 범위를 줄이는 책임 분리</b>20여 종의 외부 API 데이터를 13개 수집 모듈로 나누고 수집·가공·계산 단계를 구분해, 데이터 소스 하나가 바뀌어도 수정 범위가 작도록 설계했습니다.</li>
+          <li><b>일부 API 실패의 영향 분리</b>50개 이상의 API 응답을 타입(DTO)으로 정의하고, 일부 API가 실패해도 나머지 결과는 정상적으로 보여주도록 처리했습니다.</li>
+          <li><b>모듈 사이 공통 정의 관리</b>백엔드·프론트엔드·공통 패키지로 모노레포를 구성하고, 공통 타입과 계산 로직을 한곳에서 관리했습니다.</li>
         </ul>
 
         <h3 class="eng-title">실패 범위와 계산 부하를 제어하기</h3>
@@ -136,19 +137,19 @@
           <div class="card case">
             <span class="num">01</span>
             <h4>외부 API 지연·장애에 대한 복구 경로</h4>
-            <p>요청당 10초 제한과 일시 오류에 대한 1회 재시도를 적용했습니다. 재시도 시점에 지터를 두어 요청이 동시에 몰리는 현상을 줄이도록 구성했습니다.</p>
-            <p class="hl">마지막 성공 응답으로 대체하고 staleSince로 데이터 시점 전달</p>
+            <p>요청당 10초 제한과 일시 오류에 대한 1회 재시도를 적용했습니다. 재시도 시점을 무작위로 조금씩 어긋나게 해(지터) 요청이 동시에 몰리는 현상을 줄였습니다.</p>
+            <p class="hl">실패 시 마지막으로 성공한 데이터를 기준 시점과 함께 표시</p>
           </div>
           <div class="card case">
             <span class="num">02</span>
             <h4>동일 요청은 계산을 공유</h4>
-            <p>진행 중인 프로필 요청을 키별 Promise로 공유하고 완료 시 제거합니다. 계산 버전을 캐시 키에 반영해 계산식 변경 후 이전 결과가 재사용되지 않도록 했습니다.</p>
-            <p class="hl">부분 실패·저장본이 섞인 결과는 정상 캐시·통계 저장에서 제외</p>
+            <p>같은 캐릭터 조회 요청이 동시에 들어오면 계산을 한 번만 수행하고 결과를 공유합니다(키별 Promise 공유). 계산 버전을 캐시 키에 반영해, 계산식이 바뀐 뒤 이전 결과가 다시 쓰이지 않도록 했습니다.</p>
+            <p class="hl">일부 실패하거나 예전 데이터가 섞인 결과는 캐시·통계에 저장하지 않음</p>
           </div>
           <div class="card case">
             <span class="num">03</span>
             <h4>CPU 계산의 실행 경계와 복구</h4>
-            <p>계산을 Worker Thread 풀로 분리하고 미완료 작업 수에 상한을 둡니다. 실행 30초 초과 시 워커를 종료하고 아직 시작하지 않은 작업은 새 워커로 전달합니다.</p>
+            <p>계산량이 많은 작업을 별도 워커 스레드(Worker Thread 풀)로 분리하고 대기 작업 수에 상한을 둡니다. 30초를 넘긴 작업은 워커를 종료하고, 아직 시작하지 않은 작업은 새 워커로 넘겨 서버 전체가 느려지지 않도록 했습니다.</p>
             <p class="hl">과부하와 워커 실패를 구분해 재시도 가능한 오류로 전달</p>
           </div>
         </div>
@@ -158,12 +159,11 @@
         <div class="two">
           <div class="card">
             <h4>관측 데이터와 계산 결과를 반복 비교</h4>
-            <p>공개되지 않은 계산 규칙을 실측값과 비교해 역산하고, 입력부터 결과까지 오차를 확인·보정했습니다.</p>
-            <p class="hl">검증 표본: 9개 대상 · 7개 유형</p>
+            <p>게임사가 공개하지 않은 계산 공식을 실제 게임 화면의 수치와 비교해 역으로 추정하고, 입력부터 결과까지 오차를 확인·보정했습니다.</p>
           </div>
           <div class="card">
             <h4>조건 변화의 영향 분석</h4>
-            <p>수치 미분으로 입력값 변화에 따른 결과의 민감도를 계산하고, 여러 설정 조합을 비교해 계산 결과 기준으로 유리한 구성을 자동 선택했습니다.</p>
+            <p>능력치를 조금씩 바꿔 가며 결과가 얼마나 달라지는지(민감도)를 계산하고, 여러 장비·설정 조합 중 결과가 가장 좋은 구성을 자동으로 골라 줍니다.</p>
           </div>
         </div>
 
