@@ -3,15 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>김지민 · iOS Developer (Blue)</title>
-  <meta name="description" content="운영 중인 커머스 앱을 멈추지 않고 Objective-C에서 Swift로 옮긴 6년 차 iOS 개발자 김지민의 이력서." />
+  <title>김지민 · iOS Developer</title>
+  <meta name="description" content="운영 중인 커머스 앱을 멈추지 않고 Objective-C에서 Swift로 옮긴 7년 차 iOS 개발자 김지민의 이력서." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://dev-jimin.github.io/" />
+  <meta property="og:title" content="김지민 · iOS Developer" />
+  <meta property="og:description" content="운영 중인 커머스 앱을 멈추지 않고 Objective-C에서 Swift로 옮긴 7년 차 iOS 개발자 김지민의 이력서." />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('jimin-theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       } catch (e) {}
@@ -92,11 +98,12 @@
     .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
     .hero h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.2; letter-spacing: -0.035em; margin: 10px 0 18px; font-weight: 800; }
     .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero .lead { color: var(--sub); font-size: 17px; max-width: 640px; }
+    .hero .lead { color: var(--sub); font-size: 17px; max-width: 760px; }
     .lead-strong { color: var(--text); font-weight: 700; }
+    .lead-line { display: block; margin-top: 4px; }
 
     /* hero v2 */
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+    .hero-grid { display: block; }
     .hero h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.16; }
     .h1-sub { display: block; font-size: .5em; font-weight: 700; color: var(--sub); letter-spacing: -0.02em; margin-bottom: 8px; }
     .swift-num, .swift-word {
@@ -105,49 +112,11 @@
     }
     .swift-num { font-variant-numeric: tabular-nums; }
 
-    .xc {
-      background: #1e1e22; color: #e6e6eb; border-radius: 14px; overflow: hidden;
-      box-shadow: 0 30px 60px -20px rgba(37, 87, 214, .35), 0 0 0 1px rgba(255,255,255,.06);
-      transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
-      transition: transform .5s;
-    }
-    .xc:hover { transform: none; }
-    .xc-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #2a2a30; font-size: 12px; }
-    .xc-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-    .xc-bar i:nth-child(2) { background: #febc2e; }
-    .xc-bar i:nth-child(3) { background: #28c840; }
-    .xc-file { margin-left: 10px; color: #a1a1aa; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-    .xc-file b { color: #7ea2ff; font-weight: 600; transition: color .3s; }
-    .xc-replay { margin-left: auto; background: none; border: 0; color: #8e8e93; cursor: pointer; font-size: 15px; opacity: 0; transition: opacity .3s; }
-    .xc-replay.on { opacity: 1; }
-    .xc-body { position: relative; height: 230px; }
-    .code {
-      position: absolute; inset: 0; margin: 0; padding: 18px 18px;
-      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; line-height: 1.7;
-      white-space: pre; overflow: hidden; word-break: normal; overflow-wrap: normal;
-      transition: opacity .6s, filter .6s, transform .6s;
-    }
-    .code .c { color: #7f8c98; }
-    .code .k { color: #ff7ab2; }
-    .code .t { color: #dabaff; }
-    .code .s { color: #ff8170; }
-    .code.swift { opacity: 0; filter: blur(6px); transform: translateY(8px); }
-    .xc.done .code.objc { opacity: 0; filter: blur(6px); transform: translateY(-8px); }
-    .xc.done .code.swift { opacity: 1; filter: none; transform: none; }
-    .xc-foot { display: flex; align-items: center; gap: 16px; padding: 12px 16px 14px; border-top: 1px solid rgba(255,255,255,.07); font-size: 12px; }
-    .meter { flex: 1; }
-    .meter-lbl { display: flex; justify-content: space-between; color: #a1a1aa; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
-    .meter-lbl span:first-child { color: #7ea2ff; font-weight: 600; }
-    .meter-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
-    .meter-fill { height: 100%; width: 5%; border-radius: 99px; background: linear-gradient(90deg, #60a5fa, #2563eb); }
-    .build { display: flex; align-items: center; gap: 6px; color: #a1a1aa; white-space: nowrap; }
-    .build .dot { width: 8px; height: 8px; border-radius: 50%; background: #febc2e; animation: pulse 1s infinite; }
-    .build.ok { color: #4cd964; }
-    .build.ok .dot { background: #28c840; animation: none; }
-    @keyframes pulse { 50% { opacity: .3; } }
+    .hero-id { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .avatar { display: block; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 1px solid var(--line); background: var(--card); }
+    .hero-name { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
     @media screen and (max-width: 820px) {
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .xc { transform: none; }
     }
     .sec-title.hero-skills-title { margin-top: 48px; }
     .hero-skills { margin: 0; }
@@ -161,6 +130,11 @@
     .sc-shots figure { margin: 0; text-align: center; }
     .sc-shots img { display: block; width: 118px; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 24px -12px rgba(0,0,0,.35); }
     .sc-shots figcaption { margin-top: 8px; font-size: 12.5px; color: var(--faint); }
+    .web-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 16px; }
+    .web-shots figure { margin: 0; text-align: center; }
+    .web-shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+    .web-shots figcaption { margin-top: 6px; font-size: 12.5px; color: var(--faint); }
+    @media screen and (max-width: 720px) { .web-shots { grid-template-columns: 1fr; } }
     @media screen and (max-width: 820px) {
       .showcase { grid-template-columns: 1fr; }
       .sc-shots { justify-content: space-between; }
@@ -184,33 +158,6 @@
       .story-col + .story-col { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
     }
 
-    /* play */
-    .play-hero {
-      display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
-      background:
-        radial-gradient(120% 140% at 100% 0%, rgba(59, 130, 246, .12), transparent 55%),
-        radial-gradient(120% 140% at 0% 100%, rgba(30, 58, 138, .10), transparent 55%),
-        var(--card);
-    }
-    .play-text p { font-size: 15px; color: var(--sub); margin-top: 10px; }
-    .play-text p b { color: var(--text); }
-    .play-text .play-quote { font-size: 19px; line-height: 1.5; color: var(--text); margin: 0 0 6px; letter-spacing: -0.02em; font-weight: 600; }
-    .play-text .play-quote b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .loop { list-style: none; position: relative; padding-left: 26px; counter-reset: step; }
-    .loop::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--line), #60a5fa 60%, #1e40af); border-radius: 2px; }
-    .loop li { position: relative; display: flex; align-items: baseline; gap: 10px; padding: 9px 0; counter-increment: step; }
-    .loop li::before { content: ""; position: absolute; left: -25px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--card); border: 2px solid var(--faint); box-sizing: border-box; }
-    .loop li::after { content: "0" counter(step); position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
-    .loop li b { font-size: 16px; letter-spacing: -0.02em; min-width: 64px; }
-    .loop li span { font-size: 13.5px; color: var(--sub); }
-    .loop li:last-child::before { border: 0; background: var(--grad); box-shadow: 0 0 0 4px rgba(37, 87, 214, .2); }
-    .loop li:last-child b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    #play .fit { margin-top: 12px; }
-    @media screen and (max-width: 720px) { .play-hero { grid-template-columns: 1fr; } .play-text .play-quote br { display: none; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .code, .xc { transition: none; }
-    }
 
     .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; color: var(--sub); }
     .meta span b { color: var(--text); font-weight: 600; }
@@ -306,12 +253,12 @@
         --bg: #f4f4f7; --card: #ffffff; --text: #1c1c1e; --sub: #48484a; --faint: #8e8e93; --line: #e5e5ea;
         --accent: #1f4fd1; --accent-soft: rgba(37, 87, 214, .08);
       }
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: normal !important; }
       .fit .ic, .showcase .ic { background: var(--accent) !important; }
       .sc-shots img { width: 104px; }
-      .xc { display: none; }
-      .hero-grid { grid-template-columns: 1fr; }
       .hero .lead { max-width: none; }
+      .hero-name { display: none; }
+      .hero-id { margin-bottom: 12px; }
       .lead-line { display: block; margin-top: 2px; white-space: nowrap; }
       .hero h1 br { display: none; }
       .print-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 4px 14px; margin-bottom: 4px; border-bottom: 2px solid var(--text); }
@@ -322,25 +269,27 @@
       html { zoom: .62; }
       .wrap { max-width: none; padding: 0; }
       body { background: #fff; }
-      .bar, .xc-replay { display: none; }
+      .bar { display: none; }
       .hero { padding: 8px 0 8px; }
-      .xc { transform: none; box-shadow: none; }
       section { padding-top: 16px; }
       .sec-head { margin-bottom: 12px; }
       .skills > div { padding: 9px 0; }
       footer { display: none; }
       .card, .stat, .story { border: 1px solid var(--line); }
-      .stat, .story, .fit .card, .showcase, .play-hero, #skills .card, .states tr, .grid2 li, .tags, .company, .company-desc, .note { break-inside: avoid; }
+      .stat, .story, .fit .card, .showcase, #skills .card, .states tr, .grid2 li, .tags, .company, .company-desc, .note { break-inside: avoid; }
       .case-top, .result, #side .case-top, #side .company-desc { break-after: avoid; }
       .sec-title, .sec-head { break-after: avoid; page-break-after: avoid; }
       footer { padding: 24px 0 0; }
       footer .cta { box-shadow: none; }
       *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
-      .swift-num, .swift-word, .stat .n, .result b, .play-text .play-quote b, .loop li:last-child b {
+      .swift-num, .swift-word, .stat .n, .result b {
         background: none !important; color: #1f4fd1 !important; -webkit-text-fill-color: #1f4fd1;
       }
       footer .cta { background: #1f4fd1; }
-      #career .card + .card, .play-hero, #play .fit { break-inside: avoid; }
+      #career .card.compact { break-inside: avoid; }
+      .no-print, .web-shots { display: none !important; }
+      #side .card { break-inside: avoid; }
+      .showcase { align-items: start; }
     }
   </style>
 </head>
@@ -353,7 +302,6 @@
       <a href="#skills">기술</a>
       <a href="#fit">강점</a>
       <a href="#career">경력</a>
-      <a href="#play">취미</a>
       <a href="#side">사이드 프로젝트</a>
     </nav>
     <div class="bar-actions">
@@ -375,54 +323,29 @@
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">iOS Developer · 6년</div>
+        <div class="hero-id">
+          <img class="avatar" src="img/profile.jpg" alt="김지민 프로필 사진" width="224" height="299">
+          <div>
+            <b class="hero-name">김지민</b>
+            <div class="eyebrow">iOS Developer · 7년 차</div>
+          </div>
+        </div>
         <h1>
-          <span class="h1-sub">운영 중인 앱을 멈추지 않고,</span>
-          코드는 <span class="swift-num"><span id="pct">98</span>%</span><br>
-          <span class="swift-word">Swift</span>가 됐습니다.
+          <span class="h1-sub">iOS를 중심으로, Android와 Flutter까지</span>
+          운영 중인 앱을 <span class="swift-word">안전하게 바꿔 온</span><br>
+          모바일 개발자입니다.
         </h1>
         <p class="lead">
-          Qoo10 통합 앱 Swift 전환과 신규 쇼핑 앱 3종 출시를 맡았습니다.
+          Qoo10 통합 앱을 운영 중단 없이 Swift 비중 5%에서 98%로 전환했고, 신규 쇼핑 앱 3종 출시를 맡았습니다.
           <span class="lead-line"><b class="lead-strong">사용자가 매일 쓰는 앱을 고치면서도 깨뜨리지 않는 일 — 그게 제가 가장 잘하는 일</b>입니다.</span>
         </p>
       </div>
 
-      <div class="xc" aria-hidden="true">
-        <div class="xc-bar">
-          <i></i><i></i><i></i>
-          <span class="xc-file" id="xcFile">SearchViewController<b>.m</b></span>
-          <button class="xc-replay" id="xcReplay" title="다시 보기" tabindex="-1">↺</button>
-        </div>
-        <div class="xc-body">
-<pre class="code objc" id="codeObjc"><span class="c">// Objective-C · 2021</span>
-<span class="k">- (void)</span>loadSearch:(<span class="t">NSString</span> *)keyword {
-    [[<span class="t">MobileAPICommon</span> shared]
-        request:<span class="s">@"search"</span>
-         params:@{<span class="s">@"q"</span>: keyword}
-     completion:^(<span class="k">id</span> res, <span class="t">NSError</span> *err) {
-        <span class="k">if</span> (err) { <span class="k">return</span>; }
-        [<span class="k">self</span> reloadWith:res];
-    }];
-}</pre>
-<pre class="code swift" id="codeSwift"><span class="c">// Swift · 2023</span>
-<span class="k">func</span> loadSearch(<span class="k">_</span> keyword: <span class="t">String</span>) <span class="k">async throws</span> {
-    <span class="k">let</span> result = <span class="k">try await</span> <span class="t">MobileAPICommon</span>
-        .shared.request(.search(keyword))
-    reload(with: result)
-}</pre>
-        </div>
-        <div class="xc-foot">
-          <div class="meter">
-            <div class="meter-lbl"><span>Swift</span><span id="meterPct">5%</span></div>
-            <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
-          </div>
-          <div class="build" id="build"><span class="dot"></span><span id="buildTxt">Building…</span></div>
-        </div>
-      </div>
     </div>
     <div class="meta">
       <span><b>큐텐테크놀로지</b> 2019.05 – 2025.04</span>
-      <span><b>신한대학교</b> 컴퓨터공학과 학사</span>
+      <span><b>Maplay</b> 개인 서비스 개발·운영 2025.08 – 현재</span>
+      <span><b>신한대학교</b> 컴퓨터공학과 학사 2012.03 – 2018.02</span>
       <span><a href="mailto:jie88min@naver.com">jie88min@naver.com</a></span>
     </div>
 
@@ -453,9 +376,13 @@
         <div class="k">앱 기능</div>
         <div>APNs 푸시 · 딥링크 / Universal Link · WKWebView ↔ 네이티브 브리지</div>
         <div class="k">빌드 · 배포</div>
-        <div>SPM · CocoaPods · App Store Connect · Firebase Crashlytics</div>
-        <div class="k">크로스플랫폼</div>
-        <div>Flutter<span class="lv">운영·릴리즈 경험</span> · Dart · Google Play Console</div>
+        <div>SPM · CocoaPods · Fastlane · App Store Connect · Firebase Crashlytics</div>
+        <div class="k">Android · Flutter</div>
+        <div>Flutter<span class="lv">운영·릴리즈 경험</span> · Dart · Android (Java)<span class="lv">실무·개인 앱 출시</span> · Google Play Console</div>
+        <div class="k">AI 활용</div>
+        <div>Claude Code · Codex<span class="lv">에이전트 작업 규칙 문서화 · PR 단위 리뷰·검증</span></div>
+        <div class="k">협업 도구</div>
+        <div>Git · Jira · Zeplin · Figma</div>
       </div>
     </div>
 
@@ -467,14 +394,14 @@
     <h2 class="sec-head">이런 문제가 있는 팀에 바로 도움이 됩니다</h2>
     <div class="fit">
       <div class="card">
-        <div class="ic ic-kw" title="Objective-C 코드를 Swift로 단계적 전환 (Swift 비중 5% → 98%+)">ObjC → Swift</div>
+        <div class="ic ic-kw" title="Objective-C 코드를 Swift로 단계적 전환 (Swift 비중 5% → 98%)">ObjC → Swift</div>
         <h3>레거시가 무거운 앱</h3>
         <p>Objective-C·XIB가 남은 코드베이스를 기능 단위로 쪼개 Swift·코드 UI로 옮겼습니다. 기존 호출 관계를 유지하고 단계마다 회귀 QA를 거쳐, 로그인·검색 같은 핵심 화면부터 공통 모듈까지 운영 중단 없이 전환을 마쳤습니다.</p>
       </div>
       <div class="card">
         <div class="ic ic-kw" title="Tuist 모듈화 + Clean Architecture로 신규 앱 3종 공통 구조">Tuist 모듈화</div>
         <h3>여러 앱, 한 코드베이스</h3>
-        <p>Tuist 모듈화와 Clean Architecture로 3개 서비스가 공통 기능을 나눠 쓰는 구조를 만들었습니다. 런처·WebView를 분리 전환해 호환성을 지켰습니다.</p>
+        <p>Tuist 모듈화와 Clean Architecture로 3개 서비스가 공통 기능을 나눠 쓰는 구조를 만들고 빌드 시간을 25% 줄였습니다. 런처·WebView를 분리 전환해 호환성을 지켰습니다.</p>
       </div>
       <div class="card">
         <div class="ic ic-kw" title="생체인증 로그인 + Keychain Access Group 앱 간 토큰 공유">Face ID + Keychain</div>
@@ -491,33 +418,41 @@
 
     <div class="card">
       <div class="company">
-        <h3>큐텐테크놀로지 · iOS Developer</h3>
+        <h3>큐텐테크놀로지 · Senior iOS Developer</h3>
         <span class="when">2019.05 – 2025.04 · 6년</span>
       </div>
-      <p class="company-desc">Qoo10 통합 앱을 비롯한 자사 커머스 iOS 앱의 기능 개발·운영·App Store 배포를 재직 기간 내내 담당했습니다. 아래는 그중 주도적으로 맡은 작업입니다.</p>
+      <p class="company-desc">Qoo10 통합 앱을 비롯한 자사 커머스 iOS 앱의 기능 개발·운영·App Store 배포를 재직 기간 내내 담당했고, 그 과정에서 <b>신규 기능 출시 주기를 평균 20% 단축</b>했습니다. 아래는 그중 주도적으로 맡은 작업입니다.</p>
 
       <!-- 1. Swift migration -->
       <div class="case">
         <div class="case-top">
-          <h4><span class="badge">대표</span>Qoo10 통합 앱 Objective-C → Swift 전환</h4>
-          <span class="when">2021.03 – 2023.08</span>
+          <h4><span class="badge">대표</span>Qoo10 통합 앱 Objective-C → Swift 전환 · 주요 기능 개발</h4>
+          <span class="when">2019.05 – 2023.08</span>
         </div>
-        <div class="result"><b>Swift 비중 5% → 98%+</b> · 운영 중단 없이 로그인·통합검색·이미지검색 등 핵심 화면과 공통 모듈을 전환</div>
+        <div class="result"><b>Swift 비중 5% → 98%</b> · 운영 중단 없이 로그인·통합검색·이미지검색 등 핵심 화면과 공통 모듈을 전환</div>
         <dl class="grid2">
           <dt>문제</dt>
-          <dd>수년간 쌓인 Objective-C 코드와 공통 로직, Swift 비중 5%. 서비스는 계속 돌아가야 하고 서버 API 변경도 동시에 들어오는 상황.</dd>
-          <dt>내가 한 일</dt>
+          <dd>수년간 쌓인 Objective-C 코드와 공통 로직이 대부분이었고, Swift 비중은 5%였습니다. 서비스는 계속 운영해야 했고 서버 API 변경도 동시에 들어오고 있었습니다.</dd>
+          <dt>Swift 전환</dt>
           <dd><ul>
-            <li>로그인, 통합검색, 이미지검색, 화면 이동, 이미지 로딩을 <b>기능 단위로 나눠</b> 순차 전환</li>
+            <li>로그인, 통합검색·필터, 카테고리·브랜드, 이미지검색, 공유, 화면 이동, 이미지 로딩을 <b>기능 단위로 나눠</b> 순차 전환</li>
             <li>이미지검색 화면은 ViewController → SubView → Cell 단위로 쪼개 영향 범위를 줄이며 이관</li>
             <li>XIB 화면을 Auto Layout·SnapKit 코드 UI로 교체</li>
             <li>앱 전역에서 쓰이는 <code>MobileAPICommon</code>, <code>WebViewOptionManager</code>, <code>PriceUtil</code>, <code>BarManager</code>를 정리해 Swift로 이전</li>
             <li>ObjC↔Swift 혼용 구간의 기존 호출 관계를 유지하고, 전환마다 회귀 QA로 기존 기능 동작을 확인</li>
           </ul></dd>
+          <dt>기능 개발</dt>
+          <dd><ul>
+            <li>메인 상품 전시, 검색 결과, 카테고리, 상품 필터·가격 범위 UI 등 쇼핑 화면 개발 및 개선</li>
+            <li>이미지 검색·크롭 기능과 상품 공유 화면을 개선하고, 관련 데이터 처리와 공통 매니저 구현</li>
+            <li>국가별 상품 전시·카테고리 UI 개선, Facebook·Google·Apple 로그인 등 외부 SDK 기반 인증 기능 개발</li>
+            <li>iPad 지원 앱 개발 참여</li>
+            <li>정기 앱 업데이트와 통합 테스트, WebView 연동 및 UI·API 관련 이슈 대응</li>
+          </ul></dd>
           <dt>성과</dt>
           <dd>운영 중인 서비스의 기능을 유지하면서 코드 구조와 유지보수성을 개선했습니다. 화면 → 공통 모듈 순으로 단계적으로 전환해, 각 단계를 독립적으로 배포할 수 있었습니다.</dd>
         </dl>
-        <div class="tags"><span>Swift</span><span>Objective-C</span><span>UIKit</span><span>SnapKit</span><span>Auto Layout</span><span>REST API</span></div>
+        <div class="tags"><span>Swift</span><span>Objective-C</span><span>UIKit</span><span>SnapKit</span><span>Auto Layout</span><span>REST API</span><span>WKWebView</span><span>Sign in with Apple</span><span>Facebook · Google SDK</span></div>
       </div>
 
       <!-- 2. New apps -->
@@ -526,10 +461,10 @@
           <h4>신규 쇼핑 앱 3종 출시 · Tuist 모듈화</h4>
           <span class="when">2024.03 – 2024.10</span>
         </div>
-        <div class="result"><b>위메프 플러스 · 인팍쇼핑 · 위시플러스 출시</b> · 6인 팀에서 앱 런처와 WebView 담당</div>
+        <div class="result"><b>위메프 플러스 · 인팍쇼핑 · 위시플러스 출시 · 빌드 시간 25% 단축</b> · 6인 팀에서 앱 런처와 WebView 담당</div>
         <dl class="grid2">
           <dt>문제</dt>
-          <dd>신규 커머스 서비스 3개를 빠르게 출시하면서, 기존 앱의 동작은 유지하고 공통 기능은 재사용해야 했음.</dd>
+          <dd>신규 커머스 서비스 3개를 빠르게 출시하면서, 기존 앱의 동작은 유지하고 공통 기능은 재사용해야 했습니다.</dd>
           <dt>내가 한 일</dt>
           <dd><ul>
             <li>Objective-C 앱 런처를 <b>SwiftUI로 재구현</b>하고 초기 화면 구성 개선</li>
@@ -538,7 +473,7 @@
             <li>기존 서비스 핵심 기능이 신규 앱에서 동일하게 동작하는지 전환 QA 진행</li>
           </ul></dd>
           <dt>성과</dt>
-          <dd>신규 쇼핑 앱 3종을 출시했습니다. 런처와 WebView를 분리해 전환하고 전환 QA를 맡아, 기존 서비스 기능과의 호환성을 확보했습니다.</dd>
+          <dd>신규 쇼핑 앱 3종을 출시했습니다. Tuist 도입·모듈화에 참여해 빌드 시간을 25% 단축하고 유지보수성을 높였으며, 런처와 WebView를 분리해 전환하고 전환 QA를 맡아 기존 서비스 기능과의 호환성을 확보했습니다.</dd>
         </dl>
         <div class="tags"><span>SwiftUI</span><span>Tuist</span><span>Combine</span><span>async/await</span><span>Clean Architecture</span><span>WKWebView</span></div>
       </div>
@@ -552,7 +487,7 @@
         <div class="result"><b>자사 앱 2개 적용</b> · 한 앱에서 로그인하면 다른 앱에서 토큰 재사용</div>
         <dl class="grid2">
           <dt>문제</dt>
-          <dd>반복 로그인으로 인한 이탈을 줄이면서, 자사 앱 사이의 인증 상태를 안전하게 연계해야 했음.</dd>
+          <dd>반복 로그인으로 인한 이탈을 줄이면서, 자사 앱 사이의 인증 상태를 안전하게 연계해야 했습니다.</dd>
           <dt>내가 한 일</dt>
           <dd><ul>
             <li>LocalAuthentication 기반 Face ID·Touch ID 인터페이스 구현 및 기존 로그인 시스템 연동</li>
@@ -568,55 +503,42 @@
       <!-- 4. Flutter -->
       <div class="case">
         <div class="case-top">
-          <h4><span class="badge sub">부가</span>티몬파트너센터 Flutter 앱 운영 · 릴리즈</h4>
+          <h4>티몬파트너센터 Flutter 앱 개발 · 릴리즈 전담</h4>
           <span class="when">2024.03 – 2024.10</span>
         </div>
-        <dl class="grid2" style="margin-top:12px">
+        <div class="result"><b>iOS·Android 양대 스토어 릴리즈 전담 · AML 기능 도입</b> · 8개월간 Flutter 판매자 앱의 개발부터 배포까지 담당</div>
+        <dl class="grid2">
           <dt>내가 한 일</dt>
           <dd><ul>
             <li>8개월간 Flutter 기반 판매자 앱의 iOS·Android 유지보수와 양대 스토어 릴리즈 전담</li>
             <li>QA 후 릴리즈 브랜치 생성 → 빌드 검증 → App Store Connect·Google Play Console 배포</li>
             <li>Xcode 업데이트로 깨진 iOS 빌드와 Flutter·Firebase SDK 호환성 문제 해결</li>
+            <li>고객 신원 확인(AML) 기능 도입, 레거시 코드를 분석해 최신 지원 코드로 마이그레이션</li>
+            <li>Flutter 가이드 문서를 작성해 개발 가능 인원 확장</li>
           </ul></dd>
+          <dt>성과</dt>
+          <dd>신규 쇼핑 앱 출시와 같은 기간에 판매자 앱의 양대 스토어 릴리즈를 맡아 이어갔고, 가이드 문서로 팀에서 Flutter를 다룰 수 있는 인원을 늘렸습니다.</dd>
 </dl>
         <div class="tags"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>App Store Connect</span><span>Google Play Console</span></div>
       </div>
     </div>
 
-    <div class="card">
+    <div class="card compact">
       <div class="company">
-        <h3>경력 휴식 · 복귀 준비</h3>
-        <span class="when">2025.05 – 현재</span>
+        <h3>슈퍼 갈 땐 슈퍼맨 · Android · iOS Developer</h3>
+        <span class="when">2018.03 – 2018.08 · 6개월</span>
       </div>
-      <p class="company-desc">육아로 경력을 쉬는 동안 개인 프로젝트(Maplay)로 설계·개발 감각을 이어가고 있습니다.</p>
+      <div class="result"><b>Android·iOS 양 플랫폼 개발</b> · 관리자 페이지는 백엔드부터 프론트엔드까지 직접 구현</div>
+      <p class="company-desc">O2O 플랫폼 서비스에서 Android 개발로 모바일 개발을 시작했고, 서비스를 운영하며 iOS를 독학해 양 플랫폼을 함께 맡았습니다.</p>
+      <dl class="grid2" style="margin-top:12px">
+        <dt>내가 한 일</dt>
+        <dd><ul>
+          <li>Android·iOS 앱 개발 및 유지보수</li>
+          <li>Spring 기반 관리자 전용 페이지 개발 (백엔드 · 프론트엔드 · REST API)</li>
+        </ul></dd>
+      </dl>
+      <div class="tags"><span>Android</span><span>iOS</span><span>Java</span><span>Spring</span><span>REST API</span></div>
     </div>
-  </section>
-
-  <!-- PLAY -->
-  <section id="play">
-    <div class="sec-title">How I Recharge</div>
-    <h2 class="sec-head">퇴근 후의 취미가, 45만 명이 쓰는 서비스가 됐습니다</h2>
-
-    <div class="card play-hero">
-      <div class="play-text">
-        <p class="play-quote">개발을 오래 잘하려면, 일을 잘하는 것만큼 <br><b>스트레스를 어떻게 푸는지</b>도 중요하다고 생각합니다.</p>
-        <p>
-          저는 게임을 좋아합니다. 게임을 하다가 “이 정보를 한눈에 볼 수 있으면 좋겠다”는 생각이 들어 직접 만들었습니다.
-          그렇게 시작한 <b>던파OFF</b>는 4년 반 동안 운영하며 <b>MAU 45만+</b> 서비스가 됐고,
-          경력을 잠시 쉬는 지금도 개발을 놓지 않기 위해 <b>Maplay</b>를 만들며, 실무에서 쌓은 설계·안정성 경험을 이어가고 있습니다.
-        </p>
-        <p>
-          제게 게임은 머리를 식히는 방법이면서, 회사에서는 겪기 어려운 문제를 먼저 겪어 보는 실험실이었습니다.
-          좋아하는 일로 쉬기 때문에 지치지 않고, 그 안에서 배운 것을 다시 업무로 가져올 수 있었습니다.
-        </p>
-      </div>
-      <div class="sc-shots">
-        <figure><img src="img/dnfoff-home.png" alt="던파OFF 홈 화면: 캐릭터 검색과 통합게시판" width="246" height="438" loading="lazy"><figcaption>홈 · 검색</figcaption></figure>
-        <figure><img src="img/dnfoff-detail.png" alt="던파OFF 캐릭터 상세 화면: 장비와 능력치" width="246" height="438" loading="lazy"><figcaption>캐릭터 상세</figcaption></figure>
-        <figure><img src="img/dnfoff-chat.png" alt="던파OFF 채팅방 화면" width="246" height="438" loading="lazy"><figcaption>채팅</figcaption></figure>
-      </div>
-    </div>
-
   </section>
 
   <!-- SIDE -->
@@ -626,13 +548,48 @@
 
     <div class="card">
       <div class="case-top">
+        <h4 style="font-size:19px"><span class="badge">운영 중</span>Maplay</h4>
+        <span class="when">2025.08 – 현재 · 개인 서비스</span>
+      </div>
+      <div class="result"><b>maplay.gg 운영 중 · 조회 캐릭터 10만+</b> · 넥슨 Open API 약 40종을 연동하고, 외부 장애에도 화면을 유지하는 구조 구현</div>
+      <p class="company-desc">퇴사 후 메이플스토리 캐릭터 검색·분석 서비스 <a href="https://maplay.gg/" target="_blank" rel="noopener">Maplay</a>를 기획부터 설계·개발·운영 배포까지 직접 진행하고 있습니다.</p>
+      <div class="web-shots">
+        <figure><img src="img/maplay-home.jpg" alt="Maplay 홈 화면: 캐릭터 검색과 실시간 인기 조회 캐릭터" width="1100" height="739" loading="lazy"><figcaption>홈 · 검색</figcaption></figure>
+        <figure><img src="img/maplay-char.jpg" alt="Maplay 캐릭터 프로필 화면: 명성 환산값과 착용 장비" width="1100" height="739" loading="lazy"><figcaption>캐릭터 프로필</figcaption></figure>
+        <figure><img src="img/maplay-stats.jpg" alt="Maplay 인구 통계 화면: 월드별 접속 계정" width="1100" height="739" loading="lazy"><figcaption>인구 통계</figcaption></figure>
+      </div>
+      <dl class="grid2" style="margin-top:12px">
+        <dt>내가 한 일</dt>
+        <dd><ul>
+          <li>NestJS 백엔드와 Next.js 프론트엔드·관리자 페이지를 pnpm 모노레포로 구성하고 PostgreSQL 연동</li>
+          <li>타임아웃·재시도·초당 호출 상한·장애 차단·저장본 대체로 외부 API 장애에 대응 — 점검 상황 시험에서 프로필 응답 <b>4.0초 → 0.15초</b></li>
+          <li>CPU 계산을 Worker Thread 풀로 격리하고, HTTP 전송 방식과 응답 압축을 바꿔 CPU·저장 용량 절감</li>
+          <li>GitHub Actions CI(lint·테스트·빌드·audit)와 Docker Compose 배포·롤백 구성, 테스트 1,500개+ 작성</li>
+          <li>AI 코딩 에이전트(Claude Code · Codex)를 활용해 개발하되, 작업 규칙과 아키텍처 문서를 직접 관리하고 테스트·CI·벤치마크로 결과를 검증</li>
+        </ul></dd>
+      </dl>
+      <div class="tags"><span>TypeScript</span><span>NestJS</span><span>Next.js</span><span>PostgreSQL</span><span>Docker Compose</span><span>GitHub Actions</span></div>
+    </div>
+
+    <div class="card">
+      <div class="case-top">
         <h4 style="font-size:19px"><span class="badge">MAU 45만+</span>던파OFF</h4>
         <span class="when">2019.02 – 2023.09 · 서비스 종료</span>
       </div>
       <p class="company-desc" style="margin-top:6px">게임 ‘던전앤파이터’ 캐릭터 정보·순위 조회 서비스 (Web · iOS · Android). <b>3인 팀 리드</b>로 모바일 앱 개발·스토어 배포와 팀 일정·우선순위 조율을 맡았습니다.</p>
 
-      <p style="margin:18px 0 6px;font-weight:700;font-size:15px">네트워크가 흔들려도 앱은 흔들리지 않게 — 화면 상태 설계</p>
-      <p style="font-size:14px;color:var(--sub)">이벤트 시점 트래픽 급증, 순위 조회 실패, 외부 API 호출 한도 초과를 겪으며, 요청 결과를 사용자가 이해할 수 있는 화면 상태로 연결했습니다.</p>
+      <div class="showcase">
+        <div>
+          <p>게임을 하다가 “이 정보를 한눈에 볼 수 있으면 좋겠다”는 생각에서 직접 만들기 시작해, 4년 반 동안 운영하며 <b>MAU 45만+</b> 서비스로 키웠습니다. 회사에서는 겪기 어려운 트래픽·장애 문제를 먼저 겪고, 거기서 배운 것을 업무로 가져왔습니다.</p>
+          <h3 style="margin-top:18px;font-size:15px">네트워크가 흔들려도 앱은 흔들리지 않게 — 화면 상태 설계</h3>
+          <p>이벤트 시점 트래픽 급증, 순위 조회 실패, 외부 API 호출 한도 초과를 겪으며, 요청 결과를 사용자가 이해할 수 있는 화면 상태로 연결했습니다.</p>
+        </div>
+        <div class="sc-shots">
+          <figure><img src="img/dnfoff-home.png" alt="던파OFF 홈 화면: 캐릭터 검색과 통합게시판" width="246" height="438" loading="lazy"><figcaption>홈 · 검색</figcaption></figure>
+          <figure><img src="img/dnfoff-detail.png" alt="던파OFF 캐릭터 상세 화면: 장비와 능력치" width="246" height="438" loading="lazy"><figcaption>캐릭터 상세</figcaption></figure>
+          <figure><img src="img/dnfoff-chat.png" alt="던파OFF 채팅방 화면" width="246" height="438" loading="lazy"><figcaption>채팅</figcaption></figure>
+        </div>
+      </div>
       <div class="table-scroll">
         <table class="states">
           <thead><tr><th>상황</th><th>앱에서 한 처리</th><th>서버 쪽 대응</th></tr></thead>
@@ -646,26 +603,19 @@
       <div class="tags"><span>iOS</span><span>Android</span><span>Cache</span><span>Error / Retry UX</span><span>Spring</span><span>MariaDB</span></div>
     </div>
 
-    <div class="card">
+    <div class="card no-print">
       <div class="case-top">
-        <h4 style="font-size:19px">Maplay</h4>
-        <span class="when">2026.04 – 진행 중 · 1인</span>
+        <h4 style="font-size:19px">초기 Android 앱 4종</h4>
+        <span class="when">2017.06 – 2018.01 · Play Store 출시 · 서비스 종료</span>
       </div>
-      <p class="company-desc" style="margin-top:6px">넥슨 Open API로 메이플스토리 캐릭터의 장비·능력치를 수집해 전투 성능을 계산하고, 장비를 바꿨을 때의 변화를 미리 비교해 주는 웹 서비스. 경력 휴식 중 혼자 설계·개발하고 있습니다.</p>
-      <dl class="grid2" style="margin-top:14px">
-        <dt>구조</dt>
-        <dd>20여 종 외부 API → <b>13개 독립 수집 모듈</b> → 계산 파이프라인. 50개+ 응답을 DTO로 타입화하고, 일부 API가 실패해도 나머지 결과는 정상 표시.</dd>
-        <dt>안정성</dt>
-        <dd><ul>
-          <li>요청당 10초 타임아웃 · 일시 오류 1회 재시도 + 지터 · 실패 시 마지막 성공 데이터를 기준 시점과 함께 표시</li>
-          <li>동일 캐릭터 동시 요청은 키별 Promise 공유로 계산 1회만 수행, 부분 실패 결과는 캐시하지 않음</li>
-          <li>CPU 계산을 Worker Thread 풀로 격리, 30초 초과 작업은 워커 교체 후 재배정</li>
-        </ul></dd>
-        <dt>검증</dt>
-        <dd>비공개 계산 공식을 실제 게임 화면 수치와 대조해 역추정하고 오차를 보정.</dd>
-      </dl>
-      <p class="note">iOS로 옮기면: 타임아웃·재시도·stale 데이터 표시는 <code>URLSession</code> + <code>async/await</code>로, 동일 요청 공유는 <code>actor</code> 기반 in-flight Task 캐시로 그대로 대응됩니다.</p>
-      <div class="tags"><span>TypeScript</span><span>NestJS</span><span>Next.js</span><span>Monorepo</span></div>
+      <p class="company-desc" style="margin-top:6px">iOS를 시작하기 전, Java·Android로 기획부터 스토어 출시까지 직접 해 본 프로젝트입니다.</p>
+      <ul class="timeline" style="margin-top:8px">
+        <li><span class="when">2017.11 · 1인</span><span><b>스킬나무 for Maple</b> — XML 기반 로컬 DB로 대량 데이터를 서버 없이 관리하고, 게시판·팁과 Firebase Realtime Database 실시간 채팅을 구현. 실시간 데이터용 Spring · MariaDB 서버도 직접 구성</span></li>
+        <li><span class="when">2017.12 – 2018.01 · 2인</span><span><b>공기어때</b> — 에어코리아 OpenAPI 기반 실시간 대기질 조회 앱의 Android 담당. GPS·GeoCoder 현재 위치 표시, 지역별 홈 화면 위젯, 카카오 링크 공유 구현</span></li>
+        <li><span class="when">2018.01 · 1인</span><span><b>Pay-Pay</b> — 모임별 사용 금액·인원·계좌를 정리하는 정산 앱. 복불복 게임과 화면 캡처 공유 기능 구현</span></li>
+        <li><span class="when">2017.06 – 2017.07 · 1인</span><span><b>전기요금 지킴이</b> — 전력 사용량을 기록해 목표 요금 대비 사용량을 그래프로 보여주고 절약 팁을 제공</span></li>
+      </ul>
+      <div class="tags"><span>Android</span><span>Java</span><span>Firebase</span><span>Spring</span><span>MariaDB</span></div>
     </div>
   </section>
 
@@ -685,60 +635,6 @@
     if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
     try { localStorage.setItem('jimin-theme', dark ? 'light' : 'dark'); } catch (e) {}
   });
-
-  // Hero: Objective-C → Swift 전환 연출
-  (function () {
-    var xc = document.querySelector('.xc');
-    var pct = document.getElementById('pct');
-    var meterPct = document.getElementById('meterPct');
-    var fill = document.getElementById('meterFill');
-    var file = document.getElementById('xcFile');
-    var build = document.getElementById('build');
-    var buildTxt = document.getElementById('buildTxt');
-    var replay = document.getElementById('xcReplay');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var timer, raf;
-
-    function set(v) {
-      var n = Math.round(v);
-      pct.textContent = n;
-      meterPct.textContent = n + '%';
-      fill.style.width = v + '%';
-    }
-    function finish() {
-      set(98);
-      xc.classList.add('done');
-      file.innerHTML = 'SearchViewController<b style="color:#7ea2ff">.swift</b>';
-      build.classList.add('ok');
-      buildTxt.textContent = 'Build Succeeded';
-      replay.classList.add('on');
-    }
-    function run() {
-      clearTimeout(timer); cancelAnimationFrame(raf);
-      xc.classList.remove('done');
-      build.classList.remove('ok');
-      buildTxt.textContent = 'Building…';
-      replay.classList.remove('on');
-      file.innerHTML = 'SearchViewController<b>.m</b>';
-      set(5);
-      if (reduce) { finish(); return; }
-      timer = setTimeout(function () {
-        var start = performance.now(), dur = 2200;
-        xc.classList.add('done');
-        file.innerHTML = 'SearchViewController<b style="color:#7ea2ff">.swift</b>';
-        (function tick(now) {
-          var t = Math.min(1, (now - start) / dur);
-          var e = 1 - Math.pow(1 - t, 3);
-          set(5 + 93 * e);
-          if (t < 1) raf = requestAnimationFrame(tick); else finish();
-        })(start);
-      }, 1600);
-    }
-    replay.addEventListener('click', run);
-    window.addEventListener('beforeprint', function () { clearTimeout(timer); cancelAnimationFrame(raf); finish(); });
-    if (/[?&]print\b/.test(location.search)) { reduce = true; }
-    run();
-  })();
 </script>
 </body>
 </html>
