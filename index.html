@@ -266,7 +266,7 @@
       .ph-name b { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
       .ph-name span { font-size: 16px; color: var(--sub); font-weight: 600; }
       .ph-contact { display: flex; gap: 18px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-      html { zoom: .62; }
+      html { zoom: .60; }
       .wrap { max-width: none; padding: 0; }
       body { background: #fff; }
       .bar { display: none; }
@@ -316,7 +316,7 @@
   <!-- PDF 전용 머리글: 화면에는 숨김 -->
   <div class="print-head" aria-hidden="true">
     <div class="ph-name"><b>김지민</b><span>iOS Developer</span></div>
-    <div class="ph-contact"><span>010-3336-1243</span><span>jie88min@naver.com</span></div>
+    <div class="ph-contact"><span>jie88min@naver.com</span></div>
   </div>
 
   <!-- HERO -->
@@ -401,7 +401,7 @@
       <div class="card">
         <div class="ic ic-kw" title="Tuist 모듈화 + Clean Architecture로 신규 앱 3종 공통 구조">Tuist 모듈화</div>
         <h3>여러 앱, 한 코드베이스</h3>
-        <p>Tuist 모듈화와 Clean Architecture로 3개 서비스가 공통 기능을 나눠 쓰는 구조를 만들고 빌드 시간을 25% 줄였습니다. 런처·WebView를 분리 전환해 호환성을 지켰습니다.</p>
+        <p>Tuist 모듈화와 Clean Architecture로 3개 서비스가 공통 기능을 나눠 쓰는 구조를 팀과 함께 만들고 빌드 시간을 25% 줄였습니다. 기존 웹뷰 동작을 분석해 전용 웹뷰를 개발하고 호환성을 지켰습니다.</p>
       </div>
       <div class="card">
         <div class="ic ic-kw" title="생체인증 로그인 + Keychain Access Group 앱 간 토큰 공유">Face ID + Keychain</div>
@@ -432,7 +432,7 @@
         <div class="result"><b>Swift 비중 5% → 98%</b> · 운영 중단 없이 로그인·통합검색·이미지검색 등 핵심 화면과 공통 모듈을 전환</div>
         <dl class="grid2">
           <dt>문제</dt>
-          <dd>수년간 쌓인 Objective-C 코드와 공통 로직이 대부분이었고, Swift 비중은 5%였습니다. 서비스는 계속 운영해야 했고 서버 API 변경도 동시에 들어오고 있었습니다.</dd>
+          <dd>수년간 쌓인 Objective-C 코드와 공통 로직이 대부분이었고, 입사 당시 Swift 비중은 5%였습니다. 서비스는 계속 운영해야 했고 서버 API 변경도 동시에 들어오고 있었습니다.</dd>
           <dt>Swift 전환</dt>
           <dd><ul>
             <li>로그인, 통합검색·필터, 카테고리·브랜드, 이미지검색, 공유, 화면 이동, 이미지 로딩을 <b>기능 단위로 나눠</b> 순차 전환</li>
@@ -458,31 +458,46 @@
       <!-- 2. New apps -->
       <div class="case">
         <div class="case-top">
-          <h4>신규 쇼핑 앱 3종 출시 · Tuist 모듈화</h4>
+          <h4>쇼핑 앱 3종 전환 · 출시</h4>
           <span class="when">2024.03 – 2024.10</span>
         </div>
-        <div class="result"><b>위메프 플러스 · 인팍쇼핑 · 위시플러스 출시 · 빌드 시간 25% 단축</b> · 6인 팀에서 앱 런처와 WebView 담당</div>
+        <div class="result"><b>위메프 플러스 · 인팍쇼핑 · 위시플러스 출시 · 빌드 시간 25% 단축</b> · 6인 팀에서 WebView와 앱 전환 로직 담당</div>
         <dl class="grid2">
           <dt>문제</dt>
           <dd>신규 커머스 서비스 3개를 빠르게 출시하면서, 기존 앱의 동작은 유지하고 공통 기능은 재사용해야 했습니다.</dd>
           <dt>내가 한 일</dt>
           <dd><ul>
-            <li>Objective-C 앱 런처를 <b>SwiftUI로 재구현</b>하고 초기 화면 구성 개선</li>
-            <li>기존 WebView의 생명주기·Delegate 동작을 분석해 신규 서비스용 WebView 설계 및 프로토타입 구현</li>
-            <li>Tuist 모듈화와 Clean Architecture 적용, async/await·Combine 기반 비동기·상태 관리 구조 구성</li>
+            <li>인팍쇼핑: 기존 WebView의 생명주기·Delegate 동작을 분석하고, 프로토타입을 거쳐 <b>전용 WebView 개발</b></li>
+            <li>위시플러스: 앱 전환에 따른 로그인 처리, 배송 국가 로직, UI 수정</li>
+            <li>Tuist 모듈화와 Clean Architecture <b>구조 설계 참여</b>, async/await·Combine 기반 비동기·상태 관리 적용</li>
             <li>기존 서비스 핵심 기능이 신규 앱에서 동일하게 동작하는지 전환 QA 진행</li>
           </ul></dd>
           <dt>성과</dt>
-          <dd>신규 쇼핑 앱 3종을 출시했습니다. Tuist 도입·모듈화에 참여해 빌드 시간을 25% 단축하고 유지보수성을 높였으며, 런처와 WebView를 분리해 전환하고 전환 QA를 맡아 기존 서비스 기능과의 호환성을 확보했습니다.</dd>
+          <dd>쇼핑 앱 3종을 출시했습니다. Tuist 도입·모듈화에 참여해 빌드 시간을 25% 단축하고 유지보수성을 높였으며, 전용 WebView를 개발하고 전환 QA를 맡아 기존 서비스 기능과의 호환성을 확보했습니다.</dd>
         </dl>
-        <div class="tags"><span>SwiftUI</span><span>Tuist</span><span>Combine</span><span>async/await</span><span>Clean Architecture</span><span>WKWebView</span></div>
+        <div class="tags"><span>Tuist</span><span>Combine</span><span>async/await</span><span>Clean Architecture</span><span>WKWebView</span></div>
       </div>
 
-      <!-- 3. Biometric -->
+      <!-- 3. Launcher -->
+      <div class="case">
+        <div class="case-top">
+          <h4>Qoo10 통합 앱 런처 SwiftUI 재구현</h4>
+          <span class="when">2024</span>
+        </div>
+        <dl class="grid2" style="margin-top:12px">
+          <dt>내가 한 일</dt>
+          <dd><ul>
+            <li>Objective-C 앱 런처를 <b>SwiftUI로 재구현</b>하고 초기 화면 디자인 개선</li>
+          </ul></dd>
+        </dl>
+        <div class="tags"><span>SwiftUI</span><span>Objective-C</span></div>
+      </div>
+
+      <!-- 4. Biometric -->
       <div class="case">
         <div class="case-top">
           <h4>생체인증 로그인 · 자사 앱 간 로그인 공유</h4>
-          <span class="when">2023.06 – 2024.02</span>
+          <span class="when">1차 2020.06 · 2차 2023.06 – 2024.02</span>
         </div>
         <div class="result"><b>자사 앱 2개 적용</b> · 한 앱에서 로그인하면 다른 앱에서 토큰 재사용</div>
         <dl class="grid2">
@@ -490,7 +505,8 @@
           <dd>반복 로그인으로 인한 이탈을 줄이면서, 자사 앱 사이의 인증 상태를 안전하게 연계해야 했습니다.</dd>
           <dt>내가 한 일</dt>
           <dd><ul>
-            <li>LocalAuthentication 기반 Face ID·Touch ID 인터페이스 구현 및 기존 로그인 시스템 연동</li>
+            <li>1차: Qoo10 앱에 생체인증 로그인 인터페이스 정의·구현</li>
+            <li>2차: LocalAuthentication 기반 Face ID·Touch ID를 기존 로그인 시스템에 연동</li>
             <li><b>Keychain Access Group</b>으로 앱 간 저장소를 공유하고, 로그인 토큰은 AES256으로 한 번 더 암호화해 저장</li>
             <li>인증 실패·사용자 취소·생체인증 미등록·기기 미지원 등 예외 흐름을 시나리오별로 검증</li>
           </ul></dd>
@@ -500,7 +516,7 @@
         <div class="tags"><span>LocalAuthentication</span><span>Keychain</span><span>AES256</span><span>Swift</span><span>Objective-C</span></div>
       </div>
 
-      <!-- 4. Flutter -->
+      <!-- 5. Flutter -->
       <div class="case">
         <div class="case-top">
           <h4>티몬파트너센터 Flutter 앱 개발 · 릴리즈 전담</h4>
@@ -511,15 +527,33 @@
           <dt>내가 한 일</dt>
           <dd><ul>
             <li>8개월간 Flutter 기반 판매자 앱의 iOS·Android 유지보수와 양대 스토어 릴리즈 전담</li>
+            <li>자금세탁방지(AML) 정책에 따라 파트너 상태별 로그인 차단·강제 로그아웃 적용</li>
             <li>QA 후 릴리즈 브랜치 생성 → 빌드 검증 → App Store Connect·Google Play Console 배포</li>
             <li>Xcode 업데이트로 깨진 iOS 빌드와 Flutter·Firebase SDK 호환성 문제 해결</li>
-            <li>고객 신원 확인(AML) 기능 도입, 레거시 코드를 분석해 최신 지원 코드로 마이그레이션</li>
+            <li>레거시 코드를 분석해 최신 지원 코드로 마이그레이션</li>
             <li>Flutter 가이드 문서를 작성해 개발 가능 인원 확장</li>
           </ul></dd>
           <dt>성과</dt>
           <dd>신규 쇼핑 앱 출시와 같은 기간에 판매자 앱의 양대 스토어 릴리즈를 맡아 이어갔고, 가이드 문서로 팀에서 Flutter를 다룰 수 있는 인원을 늘렸습니다.</dd>
 </dl>
         <div class="tags"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>App Store Connect</span><span>Google Play Console</span></div>
+      </div>
+
+      <!-- 6. Operation -->
+      <div class="case">
+        <div class="case-top">
+          <h4>커머스 iOS 앱 운영 · 유지보수</h4>
+          <span class="when">2019.05 – 2024.10</span>
+        </div>
+        <dl class="grid2" style="margin-top:12px">
+          <dt>내가 한 일</dt>
+          <dd><ul>
+            <li>Qoo10·QuuBe 앱 통합: 통합 검색, 그룹 카테고리, 공동구매, 공유 화면 병합 (2019.11 – 2019.12)</li>
+            <li>웹뷰·네이티브 인터페이스 개발: 국가·통화·언어 동기화, 이미지 자르기·저장·공유</li>
+            <li>앱 업데이트 없이 런처 아이콘을 변경하는 기능 개발</li>
+          </ul></dd>
+        </dl>
+        <div class="tags"><span>WKWebView</span><span>Swift</span><span>Objective-C</span></div>
       </div>
     </div>
 
@@ -564,23 +598,25 @@
           <li>NestJS 백엔드와 Next.js 프론트엔드·관리자 페이지를 pnpm 모노레포로 구성하고 PostgreSQL 연동</li>
           <li>타임아웃·재시도·초당 호출 상한·장애 차단·저장본 대체로 외부 API 장애에 대응 — 점검 상황 시험에서 프로필 응답 <b>4.0초 → 0.15초</b></li>
           <li>CPU 계산을 Worker Thread 풀로 격리하고, HTTP 전송 방식과 응답 압축을 바꿔 CPU·저장 용량 절감</li>
+          <li>부하 시험으로 병목을 찾아 처음 조회하는 캐릭터 한 명당 메인 스레드 사용 시간을 <b>111ms → 49ms</b>로 단축</li>
           <li>GitHub Actions CI(lint·테스트·빌드·audit)와 Docker Compose 배포·롤백 구성, 테스트 1,500개+ 작성</li>
           <li>AI 코딩 에이전트(Claude Code · Codex)를 활용해 개발하되, 작업 규칙과 아키텍처 문서를 직접 관리하고 테스트·CI·벤치마크로 결과를 검증</li>
         </ul></dd>
       </dl>
+      <p class="note">SwiftUI와 Tuist 모듈 구조를 적용한 Maplay iOS 앱을 설계·개발하고 있습니다.</p>
       <div class="tags"><span>TypeScript</span><span>NestJS</span><span>Next.js</span><span>PostgreSQL</span><span>Docker Compose</span><span>GitHub Actions</span></div>
     </div>
 
     <div class="card">
       <div class="case-top">
-        <h4 style="font-size:19px"><span class="badge">MAU 45만+</span>던파OFF</h4>
+        <h4 style="font-size:19px"><span class="badge">웹·앱 합산 MAU 45만+</span>던파OFF</h4>
         <span class="when">2019.02 – 2023.09 · 서비스 종료</span>
       </div>
-      <p class="company-desc" style="margin-top:6px">게임 ‘던전앤파이터’ 캐릭터 정보·순위 조회 서비스 (Web · iOS · Android). <b>3인 팀 리드</b>로 모바일 앱 개발·스토어 배포와 팀 일정·우선순위 조율을 맡았습니다.</p>
+      <p class="company-desc" style="margin-top:6px">게임 ‘던전앤파이터’ 캐릭터 정보·순위 조회 서비스 (Web · iOS · Android). <b>3인 팀 리드</b>로 iOS 앱을 <b>Swift 네이티브</b>로 개발하고, iOS·Android 스토어 배포와 서버 개선, 팀 일정·우선순위 조율을 맡았습니다.</p>
 
       <div class="showcase">
         <div>
-          <p>게임을 하다가 “이 정보를 한눈에 볼 수 있으면 좋겠다”는 생각에서 직접 만들기 시작해, 4년 반 동안 운영하며 <b>MAU 45만+</b> 서비스로 키웠습니다. 회사에서는 겪기 어려운 트래픽·장애 문제를 먼저 겪고, 거기서 배운 것을 업무로 가져왔습니다.</p>
+          <p>게임을 하다가 “이 정보를 한눈에 볼 수 있으면 좋겠다”는 생각에서 직접 만들기 시작해, 4년 반 동안 운영하며 <b>웹·앱 합산 MAU 45만+</b> 서비스로 키웠습니다. 회사에서는 겪기 어려운 트래픽·장애 문제를 먼저 겪고, 거기서 배운 것을 업무로 가져왔습니다.</p>
           <h3 style="margin-top:18px;font-size:15px">네트워크가 흔들려도 앱은 흔들리지 않게 — 화면 상태 설계</h3>
           <p>이벤트 시점 트래픽 급증, 순위 조회 실패, 외부 API 호출 한도 초과를 겪으며, 요청 결과를 사용자가 이해할 수 있는 화면 상태로 연결했습니다.</p>
         </div>
@@ -600,7 +636,7 @@
           </tbody>
         </table>
       </div>
-      <div class="tags"><span>iOS</span><span>Android</span><span>Cache</span><span>Error / Retry UX</span><span>Spring</span><span>MariaDB</span></div>
+      <div class="tags"><span>Swift</span><span>iOS</span><span>Android</span><span>Cache</span><span>Error / Retry UX</span><span>Spring</span><span>MariaDB</span></div>
     </div>
 
     <div class="card no-print">
