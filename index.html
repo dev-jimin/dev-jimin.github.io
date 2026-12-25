@@ -294,21 +294,32 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 /* ── AI 활용 ── */
 .aid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px clamp(28px, 4vw, 60px); align-items: center; margin-top: clamp(40px, 5vw, 68px); }
 .aid h3 + p { color: var(--sub); margin: 8px 0 18px; }
-.rule { background: var(--card); border-radius: 22px; padding: 2px 18px; margin-top: 14px; }
-.rule label { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 8px 0; cursor: pointer; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.har { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 3.4vw, 44px); }
+.har li { background: var(--card); border-radius: 26px; padding: 22px; color: var(--sub); font-size: 15.5px; }
+.har b { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+.har svg { color: var(--tint-ink); font-size: 16px; }
+.fix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 60px); align-items: center; margin-top: 14px; padding: clamp(22px, 3vw, 36px); border-radius: 26px; background: var(--card); }
+.fix p { color: var(--sub); margin-top: 10px; }
+.fix table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fix caption { text-align: left; color: var(--sub); font-size: 14px; padding-bottom: 6px; }
+.fix th, .fix td { padding: 9px 0; text-align: right; font-weight: 500; color: var(--sub); } .fix th:first-child { text-align: left; }
+.fix thead th { font-size: 14px; } .fix tbody tr { border-top: 1px solid var(--line); } .fix tbody th { color: var(--ink); font-weight: 650; }
+.fix td:last-child { color: var(--tint-ink); font-weight: 750; font-size: 19px; }
+.har code { font: 500 .9em var(--mono); color: var(--ink); }
+.rule { background: var(--card); border-radius: 22px; padding: 4px 18px; margin-top: 14px; }
+.rule li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 42px; font-size: 15px; font-weight: 600; }
 .rule li + li { border-top: 1px solid var(--line); }
-.rule input { width: 20px; height: 20px; accent-color: var(--tint); }
 .rule span { font-size: 14px; font-weight: 650; color: var(--sub); white-space: nowrap; }
 .rule .ok { color: var(--good); } .rule .no { color: var(--bad); }
 .xc-h b { font-weight: 700; font-size: 13.5px; white-space: nowrap; } .xc-h .ok { color: #5ee087; } .xc-h .no { color: #ff9d98; }
 .aid .xc-h { min-height: 48px; padding-right: 20px; }
-.ed { height: 440px; overflow: auto; }
+.ed { height: 420px; overflow: auto; }
 .ed > div { position: relative; width: max-content; min-width: 100%; min-height: 100%; }
 .aid .xc pre { height: auto; overflow: visible; tab-size: 2; }
 .ed textarea { position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px 0 14px 55px; border: 0; outline: 0; resize: none; overflow: hidden; background: none; color: transparent; caret-color: #fff; font: 500 13.5px/1.62 var(--mono); letter-spacing: 0; white-space: pre; tab-size: 2; }
 .ed:focus-within { box-shadow: inset 0 0 0 2px #5ea3ff; }
 .ln.bad { background: rgb(255 92 84 / .2); border-color: #ff7d76; }
-.find-l { border-top: 1px solid #343845; padding: 8px 12px; height: 192px; overflow-y: auto; font-size: 14px; }
+.find-l { border-top: 1px solid #343845; padding: 8px 12px; height: 124px; overflow-y: auto; font-size: 14px; }
 .find-l button { display: grid; grid-template-columns: 44px minmax(0, 1fr); width: 100%; min-height: 34px; padding: 5px 8px; border-radius: 9px; text-align: left; align-items: baseline; }
 .find-l button:hover { background: #2c303b; } .find-l span { color: #ff9d98; font-weight: 650; } .find-l p { padding: 6px 8px; color: #c3c5d0; }
 
@@ -363,10 +374,10 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   .hero { background: linear-gradient(180deg, #0a2a7d 0%, #0d3fb3 46%, #1f6bf0 78%, #6fb4ff 100%); padding-bottom: 72px; }
   .swoop { inset: auto 0 0; height: 60%; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
   h1 { font-size: min(11.6vw, 72px); }
-  .hero-g, .mod, .may-h, .aid, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
+  .hero-g, .mod, .may-h, .aid, .fix, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
   .hero-g { gap: 48px; }
   .sim { grid-template: "a" auto "p" auto "c" auto / minmax(0, 1fr); gap: 22px; } .what { margin-bottom: 0; } #knob { margin-top: 14px; } .points { grid-template-columns: minmax(0, 1fr); }
-  .sys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sys, .har { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shots { padding-top: 6px; height: 340px; }
 }
 @media (max-width: 560px) {
@@ -374,6 +385,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; } .ed { height: 360px; } .ed textarea { padding-left: 45px; font-size: 12.5px; }
   .aid .xc-h { padding-right: 14px; }
   .shots { gap: 10px; padding-inline: 14px; height: 262px; } .shots img { width: 31%; border-radius: 16px; box-shadow: 0 0 0 4px #0a0b0c; } .shots img:nth-child(1) { margin-top: 26px; } .shots img:nth-child(3) { margin-top: 52px; }
+  .har { grid-template-columns: minmax(0, 1fr); gap: 10px; } .har li { padding: 18px 20px; }
   .sys { gap: 10px; } .sys li { padding: 10px 10px 16px; border-radius: 24px; } .sys b, .sys p { padding-inline: 5px; } .sys b { font-size: 16px; } .sys p { font-size: 14px; } .sys figure { height: 122px; }
   .w-home { grid-template-columns: repeat(4, 24px); gap: 7px; } .w-home i { height: 24px; border-radius: 7px; } .w-home i:first-child { height: 55px; border-radius: 13px; }
   .w-lock strong { font-size: 38px; } .menu { width: 128px; } .menu span { padding: 8px 11px; } .bub { padding: 10px 12px; font-size: 13px; }
@@ -601,20 +613,34 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 
 <section class="band gray" id="ai" data-tab="2">
   <div class="in">
-    <h2>AI 에이전트와 혼자 만드는 웹·서버·앱</h2>
-    <p class="lede">Maplay의 웹·서버와 iOS·Android 앱은 <b>Claude Code와 Codex</b>를 활용해 혼자 개발하고 있습니다. 에이전트가 따를 규칙을 정하고, 나온 결과를 검증하는 일은 직접 합니다.</p>
-    <ul class="points">
-      <li><b>규칙은 문서로</b>에이전트 작업 규칙과 아키텍처 문서를 직접 관리합니다.</li>
-      <li><b>변경은 PR 단위로</b>PR마다 리뷰합니다. 웹·서버는 CI에서 lint·테스트·빌드·audit을 돌리고, 테스트는 1,500개가 넘습니다.</li>
-      <li><b>성능은 측정으로</b>부하 테스트로 병목을 찾아, 최초 조회 때 캐릭터당 메인 스레드 점유 시간을 111ms에서 49ms로 줄였습니다.</li>
+    <h2>Maplay의 AI 에이전트 하네스</h2>
+    <p class="lede">Maplay의 웹·서버와 iOS·Android 앱은 <b>Claude Code와 Codex</b>를 활용해 혼자 개발하고 있습니다. 에이전트가 읽을 규칙, 쓸 도구, 통과해야 할 검사를 저장소 안에 함께 관리합니다.</p>
+    <ul class="har">
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>규칙</b>Claude Code와 Codex가 <code>CLAUDE.md</code> 하나를 함께 따릅니다. 영역별 아키텍처 문서는 작업 전에 읽고, 바꾼 뒤 갱신하게 했습니다.</li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-three"/></svg>멀티 에이전트</b>oh-my-claudecode로 작업을 여러 에이전트에 나눠 맡깁니다. 전체 코드를 7개 영역으로 나눠 리뷰하고, 고친 코드는 따로 한 번 더 리뷰했습니다.</li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-apps"/></svg>스킬과 도구</b>디자인 점검, 화면 문구, 계산 결과 재생성, 운영 데이터 동기화를 스킬로 만들었습니다. 웹 화면은 Chrome DevTools MCP로 열어 확인하게 했습니다.</li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>자동 검사</b>웹·서버는 커밋과 푸시 전에 Git 훅이 타입과 취약점을 검사하고, PR을 올리면 CI가 테스트와 빌드까지 확인합니다.</li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>배포 제한</b>PR 브랜치가 먼저 배포된 일을 겪은 뒤, <code>main</code>에 머지된 커밋이 아니면 배포 워크플로가 멈추게 했습니다.</li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-rank"/></svg>측정</b>계산 코드의 성능을 고치면 벤치마크로 전후를 비교합니다. 부하 테스트로 찾은 메인 스레드 병목은 111ms에서 49ms로 줄였습니다.</li>
     </ul>
+    <div class="fix">
+      <div>
+        <h3>작업 사례: 보스 전투 계산 오차 수정</h3>
+        <p>보스 ‘힐데’의 예상값이 실제 전투와 어긋나던 문제입니다. 딜 계산의 기준을 바로잡고, 노말 난이도의 배율은 실제 전투 영상에 맞췄습니다. 타입 검사와 테스트 1,772개, 빌드를 통과한 뒤 반영했습니다.</p>
+      </div>
+      <table>
+        <caption>실제 전투와 비교한 예상값의 치우침</caption>
+        <thead><tr><th scope="col">난이도</th><th scope="col">수정 전</th><th scope="col">수정 후</th></tr></thead>
+        <tbody><tr><th scope="row">노말</th><td>-7.7%</td><td>-0.3%</td></tr><tr><th scope="row">하드</th><td>+7.0%</td><td>-1.4%</td></tr><tr><th scope="row">익스트림</th><td>+5.9%</td><td>-3.0%</td></tr></tbody>
+      </table>
+    </div>
     <div class="aid">
       <div>
-        <h3>에이전트가 낸 코드를 규칙으로 검사해 보세요</h3>
-        <p>코드를 직접 고치거나 규칙을 끄면 바로 다시 검사합니다.</p>
-        <div class="seg" id="aiPick" role="group" aria-label="검사할 코드 선택"></div>
+        <h3>실제 계층 규칙으로 검사해 보세요</h3>
+        <p>Maplay iOS 앱은 모듈끼리 의존할 수 있는 방향이 정해져 있고, 어기면 프로젝트 생성이 멈춥니다. 코드의 import를 고치면 바로 다시 검사합니다.</p>
+        <div class="seg" id="aiPick" role="group" aria-label="검사할 모듈 선택"></div>
         <ul class="rule" id="aiRules"></ul>
-        <div class="act"><button class="pill go" id="aiFix">리뷰 반영한 코드 보기</button><button class="pill" id="aiReset">처음 코드로</button></div>
+        <div class="act"><button class="pill go" id="aiFix">규칙에 맞춘 코드 보기</button><button class="pill" id="aiReset">처음 코드로</button></div>
       </div>
       <div>
         <div class="xc">
@@ -622,7 +648,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
           <div class="ed" id="aiEd"><div><pre id="aiView" aria-hidden="true"></pre><textarea id="aiSrc" aria-label="검사할 Swift 코드" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
           <div class="find-l" id="aiList"></div>
         </div>
-        <p class="note" style="margin-top:14px">검사는 이 페이지에서 실제로 실행됩니다. 코드, 규칙, 수정본은 설명용으로 준비한 예시이며 AI를 호출하지 않습니다.</p>
+        <p class="note" style="margin-top:14px">Maplay iOS 앱의 의존 규칙을 옮겨 이 페이지에서 실행합니다. 앱에서는 import 대신 Tuist 프로젝트 설정의 의존성을 검사합니다. 코드는 설명용 예시이며 AI를 호출하지 않습니다.</p>
       </div>
     </div>
   </div>
@@ -673,7 +699,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
         <li><b>앱 기능</b><p>APNs 푸시, 딥링크, Universal Link, WKWebView와 네이티브 브리지</p></li>
         <li><b>빌드와 배포</b><p>SPM, CocoaPods, Fastlane, App Store Connect, Firebase Crashlytics</p></li>
         <li><b>Android와 Flutter</b><p>Flutter, Dart, Java, Google Play Console</p></li>
-        <li><b>AI 활용</b><p>Claude Code, Codex, 에이전트 작업 규칙 문서화, PR 단위 리뷰·검증</p></li>
+        <li><b>AI 활용</b><p>Claude Code, Codex, oh-my-claudecode 멀티 에이전트, 규칙 문서와 스킬, MCP, Git 훅·CI 검증</p></li>
         <li><b>협업 도구</b><p>Git, Jira, Zeplin, Figma</p></li>
       </ul>
     </div>
@@ -757,7 +783,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
     <li>넥슨 Open API 약 40종 연동. 외부 API 점검 상황을 재현한 테스트에서 프로필 응답을 <b>4.0초에서 0.15초</b>로 단축</li>
     <li>최초 조회 시 캐릭터당 메인 스레드 점유 시간을 <b>111ms에서 49ms</b>로 단축</li>
     <li>GitHub Actions CI, Docker Compose 배포·롤백, 테스트 1,500개 이상</li></ul>
-  <h4>AI 에이전트 활용</h4><p>Claude Code와 Codex를 쓰되, 작업 규칙과 아키텍처 문서를 직접 관리하고 PR 단위 리뷰와 테스트·CI·벤치마크로 결과를 검증합니다.</p>
+  <h4>AI 에이전트 활용</h4><p>Claude Code와 Codex가 같은 규칙 문서를 따르게 하고, oh-my-claudecode로 여러 에이전트에 작업을 나눕니다. 스킬·Git 훅·CI·벤치마크로 작업 절차와 결과를 관리합니다.</p>
   <p class="tech">Swift, SwiftUI, Tuist, WidgetKit, App Intents, Flutter, Riverpod, TypeScript, NestJS, Next.js, PostgreSQL</p>
 </section></dialog>
 
@@ -1310,131 +1336,127 @@ Text(product.price.price(in: currency))
   const layers = [...$('stack').children];
   layers.forEach(b => b.onclick = () => { layers.forEach(x => x.setAttribute('aria-pressed', x === b)); $('say').textContent = b.dataset.say; });
 
-  /* AI 활용: 입력한 코드를 규칙으로 검사한다 */
+  /* AI 활용: 입력한 코드의 import를 Maplay iOS 앱의 계층 규칙으로 검사한다 */
   const DRAFTS = [
-    { n: '화면', file: 'Feature / CharacterModel.swift', layer: 'Feature', ban: ['Data', 'APIClient'],
-      a: `import Data
+    { n: '화면', mod: 'Ranking', layer: 'feature', file: 'Features / Ranking / RankingView.swift',
+      a: `import Character
+import Data
+import DesignSystem
 import Domain
-import Observation
+import SwiftUI
 
-@MainActor @Observable
-final class CharacterModel {
-  var profile: Profile?
-  let repository = ProfileRepository()
+struct RankingView: View {
+  @State private var rows: [RankRow] = []
+  let repository = DefaultRankingRepository()
 
-  func load(id: String?) async {
-    do {
-      profile = try await repository.fetch(id!)
-      print("loaded", profile!.name)
-    } catch {
+  var body: some View {
+    List(rows) { row in
+      NavigationLink(row.name) {
+        CharacterView(name: row.name)
+      }
+    }
+    .task {
+      rows = (try? await repository.ranking()) ?? []
     }
   }
 }`,
-      b: `import Domain
-import Observation
+      b: `import DesignSystem
+import Domain
+import SwiftUI
 
-@MainActor @Observable
-final class CharacterModel {
-  private(set) var profile: Profile?
-  private(set) var failed = false
-  private let repository: any ProfileRepository & Sendable
+struct RankingView: View {
+  @State private var rows: [RankRow] = []
+  let repository: any RankingRepository
+  // 화면 이동은 이름만 알리고 App이 처리한다
+  let openCharacter: (String) -> Void
 
-  init(repository: any ProfileRepository & Sendable) {
-    self.repository = repository
-  }
-
-  func load(id: String?) async {
-    guard let id else { return }
-    do {
-      profile = try await repository.fetch(id)
-      failed = false
-    } catch {
-      failed = true
+  var body: some View {
+    List(rows) { row in
+      Button(row.name) { openCharacter(row.name) }
+    }
+    .task {
+      rows = (try? await repository.ranking()) ?? []
     }
   }
 }` },
-    { n: '도메인', file: 'Domain / RankRow.swift', layer: 'Domain', ban: ['SwiftUI', 'UIKit', 'Data', 'APIClient'],
-      a: `import SwiftUI
+    { n: '도메인', mod: 'Domain', layer: 'domain', file: 'Domain / RankRow.swift',
+      a: `import DesignSystem
+import SwiftUI
 
-struct RankRow {
+struct RankRow: Identifiable {
+  let id: Int
   let name: String
-  let level: Int?
+  let level: Int
 
   var color: Color {
-    level! >= 100 ? .blue : .gray
+    level >= 280 ? .accent : .secondary
   }
 }`,
-      b: `struct RankRow {
-  let name: String
-  let level: Int?
+      b: `public struct RankRow: Identifiable, Sendable {
+  public let id: Int
+  public let name: String
+  public let level: Int
 
-  // 색은 화면(Feature)에서 정한다
-  var isHighLevel: Bool {
-    guard let level else { return false }
-    return level >= 100
+  // 색은 화면에서 정한다
+  public var isHighLevel: Bool { level >= 280 }
+
+  public init(id: Int, name: String, level: Int) {
+    self.id = id
+    self.name = name
+    self.level = level
   }
 }` },
-    { n: '데이터', file: 'Data / ProfileCache.swift', layer: 'Data', ban: ['SwiftUI', 'UIKit', 'Feature'],
+    { n: '데이터', mod: 'Data', layer: 'data', file: 'Data / DefaultRankingRepository.swift',
       a: `import Domain
-import Foundation
-import UIKit
+import MaplayNetwork
+import Ranking
 
-struct ProfileCache {
-  let file: URL
+struct DefaultRankingRepository {
+  let client: MaplayAPIClient
+  let viewModel: RankingViewModel
 
-  func read() -> Profile? {
-    do {
-      let data = try Data(contentsOf: file)
-      print("cache", data.count)
-      return try JSONDecoder()
-        .decode(Profile.self, from: data)
-    } catch {}
-    return nil
+  func refresh() async throws {
+    let page = try await client.ranking()
+    await viewModel.show(page.rows)
   }
 }`,
       b: `import Domain
-import Foundation
+import MaplayNetwork
 
-struct ProfileCache {
-  let file: URL
+struct DefaultRankingRepository: RankingRepository {
+  let client: MaplayAPIClient
 
-  // 실패는 호출한 쪽에서 처리한다
-  func read() throws -> Profile {
-    let data = try Data(contentsOf: file)
-    return try JSONDecoder()
-      .decode(Profile.self, from: data)
+  // 결과만 돌려주고, 표시는 화면이 맡는다
+  func ranking() async throws -> [RankRow] {
+    let page = try await client.ranking()
+    return page.rows.map {
+      RankRow(id: $0.rank, name: $0.name, level: $0.level)
+    }
   }
 }` },
   ];
-  const RULES = [
-    { n: '계층을 건너뛴 import 금지', re: /^[ \t]*(?:@\w+[ \t]+)*(?:(?:public|package|internal|fileprivate|private)[ \t]+)?import[ \t]+(?:(?:struct|class|enum|protocol|typealias|func|let|var)[ \t]+)?(\w+)/gm, ok: (m, d) => !d.ban.includes(m[1]), say: (m, d) => `${d.layer} 계층에서 허용하지 않는 import: ${m[1]}` },
-    { n: '강제 언래핑(!) 금지', re: /[\w)\]}]!(?!=)/g, say: () => '값이 없거나 실패하면 앱이 종료됩니다' },
-    { n: '빈 catch 금지', re: /\bcatch\b[^{}]*\{\s*\}/g, say: () => '오류를 처리하지 않고 넘깁니다' },
-    { n: 'print 로그 금지', re: /(?<![.\w])print\s*\(/g, say: () => '디버그 로그가 남아 있습니다' },
-  ];
+  const LAYERS = { domain: 'Domain', data: 'Data', core: 'Core', shared: 'Shared', support: 'FeatureSupport', interface: '다른 Feature의 Interface', feature: '다른 Feature' };
+  const CAN = { feature: ['domain', 'shared', 'interface', 'support'], data: ['domain', 'core'], domain: [] };
+  const MODULES = { App: 'app', Maplay: 'app', Domain: 'domain', Data: 'data', MaplayNetwork: 'core', Persistence: 'core', DesignSystem: 'shared', Copy: 'shared', FeatureSupport: 'support' };
+  'Home Search Favorites Character BossCut History SpecUp Analysis Compare Card Ranking Jobs Statistics Simulator KeySetting Document Inquiry'.split(' ').forEach(n => { MODULES[n] = 'feature'; MODULES[n + 'Interface'] = 'interface'; });
+  const IMPORT = /^[ \t]*(?:@\w+[ \t]+)*(?:(?:public|package|internal|fileprivate|private)[ \t]+)?import[ \t]+(?:(?:struct|class|enum|protocol|typealias|func|let|var)[ \t]+)?(\w+)/gm;
   const aiSrc = $('aiSrc'); let draft = DRAFTS[0];
-  $('aiRules').innerHTML = RULES.map(r => `<li><label><input type="checkbox" checked>${r.n}<span></span></label></li>`).join('');
-  const ruleRows = [...$('aiRules').children];
   /* 주석과 문자열은 줄 위치를 유지한 채 지우고 검사한다 */
   const bare = t => t.replace(/"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
   const inspect = () => {
-    const text = aiSrc.value, plain = bare(text), found = [];
-    RULES.forEach((r, i) => {
-      const row = ruleRows[i], on = row.querySelector('input').checked, out = row.querySelector('span');
-      const hits = on ? [...plain.matchAll(r.re)].filter(m => !r.ok || !r.ok(m, draft)) : [];
-      hits.forEach(m => found.push({ at: m.index, line: plain.slice(0, m.index + m[0].search(/\S/)).split('\n').length, say: r.say(m, draft) }));
-      out.textContent = !on ? '꺼짐' : hits.length ? `${hits.length}건` : '통과'; out.className = !on ? '' : hits.length ? 'no' : 'ok';
-    });
-    found.sort((a, b) => a.at - b.at);
-    const bad = new Set(found.map(f => f.line)), off = ruleRows.every(r => !r.querySelector('input').checked);
+    const text = aiSrc.value, plain = bare(text), can = CAN[draft.layer];
+    const found = [...plain.matchAll(IMPORT)].map(m => ({ name: m[1], to: Object.hasOwn(MODULES, m[1]) ? MODULES[m[1]] : '', line: plain.slice(0, m.index).split('\n').length }))
+      .filter(f => f.to && f.name !== draft.mod && !can.includes(f.to));
+    $('aiRules').innerHTML = Object.entries(LAYERS).filter(([k]) => k !== draft.layer || k === 'feature').map(([k, n]) => { const bad = found.some(f => f.to === k); return `<li>${n}<span class="${bad ? 'no' : can.includes(k) ? 'ok' : ''}">${bad ? '위반' : can.includes(k) ? '사용 가능' : '사용 불가'}</span></li>`; }).join('');
+    const bad = new Set(found.map(f => f.line));
     $('aiView').innerHTML = '<code>' + text.split('\n').map((l, i) => `<span class="ln${bad.has(i + 1) ? ' bad' : ''}">${color(l) || ' '}</span>`).join('') + '</code>';
-    const sum = off ? '검사 안 함' : found.length ? `수정 필요 ${found.length}건` : '모두 통과'; if ($('aiSum').textContent !== sum) $('aiSum').textContent = sum; $('aiSum').className = off ? '' : found.length ? 'no' : 'ok';
-    $('aiList').innerHTML = found.map(f => `<button type="button" data-line="${f.line}"><span>${f.line}행</span>${f.say}</button>`).join('') || `<p>${off ? '켜진 규칙이 없습니다.' : '규칙을 어긴 곳이 없습니다. 이제 사람이 동작과 설계를 리뷰할 차례입니다.'}</p>`;
+    const sum = found.length ? `위반 ${found.length}건` : '통과'; if ($('aiSum').textContent !== sum) $('aiSum').textContent = sum; $('aiSum').className = found.length ? 'no' : 'ok';
+    $('aiList').innerHTML = found.map(f => `<button type="button" data-line="${f.line}"><span>${f.line}행</span>계층 규칙 위반: ${draft.mod} → ${f.name}</button>`).join('') || '<p>계층 규칙을 어긴 import가 없습니다.</p>';
   };
   const put = t => { aiSrc.value = t; $('aiEd').scrollTo(0, 0); inspect(); };
-  segment($('aiPick'), DRAFTS.map(d => d.n), i => { draft = DRAFTS[i]; $('aiFile').textContent = draft.file; put(draft.a); });
-  $('aiFile').textContent = draft.file; put(draft.a);
-  aiSrc.oninput = inspect; $('aiRules').onchange = inspect;
+  const pickDraft = i => { draft = DRAFTS[i]; $('aiFile').textContent = draft.file; put(draft.a); };
+  segment($('aiPick'), DRAFTS.map(d => d.n), pickDraft); pickDraft(0);
+  aiSrc.oninput = inspect;
   $('aiFix').onclick = () => put(draft.b); $('aiReset').onclick = () => put(draft.a);
   $('aiList').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
