@@ -163,6 +163,8 @@
 
     .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; color: var(--sub); }
     .meta span b { color: var(--text); font-weight: 600; }
+    .meta + .meta { margin-top: 8px; }
+    @media screen and (max-width: 720px) { .meta { flex-direction: column; } }
 
     /* stats */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
@@ -429,8 +431,11 @@
       <span><b>큐텐테크놀로지</b> 2019.05 – 2025.04</span>
       <span><b>Maplay</b> 개인 서비스 개발·운영 2025.08 – 현재</span>
       <span><b>신한대학교</b> 컴퓨터공학과 학사 2012.03 – 2018.02</span>
-      <span><a href="mailto:jie77min@gmail.com">jie77min@gmail.com</a></span>
-      <span><a href="https://github.com/dev-jimin" target="_blank" rel="noopener">github.com/dev-jimin</a></span>
+    </div>
+    <div class="meta">
+      <span><b>이메일</b> <a href="mailto:jie77min@gmail.com">jie77min@gmail.com</a></span>
+      <span><b>포트폴리오</b> <a href="https://dev-jimin.github.io/">dev-jimin.github.io</a></span>
+      <span><b>GitHub</b> <a href="https://github.com/dev-jimin" target="_blank" rel="noopener">github.com/dev-jimin</a></span>
     </div>
 
 
