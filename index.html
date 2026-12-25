@@ -288,12 +288,13 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .may .pill { background: #393a45; color: #fff; }
 
 /* ── AI 활용 ── */
-.aid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px clamp(28px, 4vw, 60px); align-items: center; margin-top: clamp(40px, 5vw, 68px); }
-.aid h3 + p { color: var(--sub); margin: 8px 0 18px; }
-.har { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 3.4vw, 44px); }
-.har li { background: var(--card); border-radius: 26px; padding: 22px; color: var(--sub); font-size: 15.5px; }
-.har b { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
-.har svg { color: var(--tint-ink); font-size: 16px; }
+.har { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 14px; margin-top: clamp(28px, 3.4vw, 44px); }
+.har-l { display: grid; gap: 10px; }
+.har-l button { text-align: left; border-radius: 24px; padding: 18px 22px; background: var(--card); color: var(--sub); font-size: 15.5px; }
+.har-l b { display: block; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 4px; }
+.har-l [aria-pressed=true] { box-shadow: inset 0 0 0 2.5px var(--tint-ink); }
+.har .xc { display: flex; flex-direction: column; } .har .xc-h { min-height: 48px; }
+.har pre { height: auto; min-height: 300px; flex: 1; } .har .wrap { width: auto !important; } .har .wrap .ln { white-space: pre-wrap; }
 .fix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 60px); align-items: center; margin-top: 14px; padding: clamp(22px, 3vw, 36px); border-radius: 26px; background: var(--card); }
 .fix p { color: var(--sub); margin-top: 10px; }
 .fix table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -301,23 +302,6 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .fix th, .fix td { padding: 9px 0; text-align: right; font-weight: 500; color: var(--sub); } .fix th:first-child { text-align: left; }
 .fix thead th { font-size: 14px; } .fix tbody tr { border-top: 1px solid var(--line); } .fix tbody th { color: var(--ink); font-weight: 650; }
 .fix td:last-child { color: var(--tint-ink); font-weight: 750; font-size: 19px; }
-.har code { font: 500 .9em var(--mono); color: var(--ink); }
-.rule { background: var(--card); border-radius: 22px; padding: 4px 18px; margin-top: 14px; }
-.rule li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 42px; font-size: 15px; font-weight: 600; }
-.rule li + li { border-top: 1px solid var(--line); }
-.rule span { font-size: 14px; font-weight: 650; color: var(--sub); white-space: nowrap; }
-.rule .ok { color: var(--good); } .rule .no { color: var(--bad); }
-.xc-h b { font-weight: 700; font-size: 13.5px; white-space: nowrap; } .xc-h .ok { color: #5ee087; } .xc-h .no { color: #ff9d98; }
-.aid .xc-h { min-height: 48px; padding-right: 20px; }
-.ed { height: 420px; overflow: auto; }
-.ed > div { position: relative; width: max-content; min-width: 100%; min-height: 100%; }
-.aid .xc pre { height: auto; overflow: visible; tab-size: 2; }
-.ed textarea { position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px 0 14px 55px; border: 0; outline: 0; resize: none; overflow: hidden; background: none; color: transparent; caret-color: #fff; font: 500 13.5px/1.62 var(--mono); letter-spacing: 0; white-space: pre; tab-size: 2; }
-.ed:focus-within { box-shadow: inset 0 0 0 2px #5ea3ff; }
-.ln.bad { background: rgb(255 92 84 / .2); border-color: #ff7d76; }
-.find-l { border-top: 1px solid #343845; padding: 8px 12px; height: 124px; overflow-y: auto; font-size: 14px; }
-.find-l button { display: grid; grid-template-columns: 44px minmax(0, 1fr); width: 100%; min-height: 34px; padding: 5px 8px; border-radius: 9px; text-align: left; align-items: baseline; }
-.find-l button:hover { background: #2c303b; } .find-l span { color: #ff9d98; font-weight: 650; } .find-l p { padding: 6px 8px; color: #c3c5d0; }
 
 /* ── 앱 목록 ── */
 .dnf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 36px; overflow: hidden; background: #0d5f5a; color: #fff; margin-top: clamp(32px, 4vw, 52px); }
@@ -370,25 +354,22 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   .hero { background: linear-gradient(180deg, #0a2a7d 0%, #0d3fb3 46%, #1f6bf0 78%, #6fb4ff 100%); padding-bottom: 72px; }
   .swoop { inset: auto 0 0; height: 60%; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
   h1 { font-size: min(11.6vw, 72px); }
-  .hero-g, .mod, .may-h, .aid, .fix, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
+  .hero-g, .mod, .may-h, .fix, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
   .hero-g { gap: 48px; }
   .sim { grid-template: "a" auto "p" auto "c" auto / minmax(0, 1fr); gap: 22px; } .what { margin-bottom: 0; } #knob { margin-top: 14px; } .points { grid-template-columns: minmax(0, 1fr); }
-  .sys, .har { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .har { grid-template-columns: minmax(0, 1fr); } .sys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ios { grid-template-columns: repeat(5, 212px); gap: 20px; margin-inline: calc(-1 * max(5vw, 18px)); padding: 6px max(5vw, 18px) 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(5vw, 18px); scrollbar-width: none; }
   .ios::-webkit-scrollbar { display: none; } .ios li { scroll-snap-align: start; }
   .shots { padding-top: 6px; height: 340px; }
 }
 @media (max-width: 560px) {
   .seg button { font-size: 13.5px; letter-spacing: -.03em; }
-  .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; } .ed { height: 360px; } .ed textarea { padding-left: 45px; font-size: 12.5px; }
-  .aid .xc-h { padding-right: 14px; }
+  .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; }
   .shots { gap: 10px; padding-inline: 14px; height: 262px; } .shots img { width: 31%; border-radius: 16px; box-shadow: 0 0 0 4px #0a0b0c; } .shots img:nth-child(1) { margin-top: 26px; } .shots img:nth-child(3) { margin-top: 52px; }
-  .har { grid-template-columns: minmax(0, 1fr); gap: 10px; } .har li { padding: 18px 20px; }
   .sys { gap: 10px; } .sys li { padding: 10px 10px 16px; border-radius: 24px; } .sys b, .sys p { padding-inline: 5px; } .sys b { font-size: 16px; } .sys p { font-size: 14px; }
   .bub { padding: 10px 12px; font-size: 13px; }
   .rows li { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; } .row-i { width: 58px; height: 58px; }
 }
-@media (pointer: coarse) { .aid .xc pre, .ed textarea { font-size: 16px; } }
 @media (prefers-reduced-motion: no-preference) {
   .home > *, .dock { animation: pop 1s var(--spring) backwards; animation-delay: calc(var(--d, 0) * 55ms + 120ms); }
   .bar i { animation: fill 1.5s .55s var(--settle) backwards; }
@@ -570,7 +551,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   <div class="in mod">
     <div>
       <h2>앱이 커져도 나눠서 관리합니다</h2>
-      <p class="lede">쇼핑 앱 3종을 만들 때 공통 기능을 나눠 쓰는 <b>Tuist 모듈화와 Clean Architecture 설계</b>에 참여했습니다. 개인 서비스 Maplay의 iOS 앱도 25개 모듈로 나눠 설계했습니다.</p>
+      <p class="lede">쇼핑 앱 3종을 만들 때 공통 기능을 나눠 쓰는 <b>Tuist 모듈화와 Clean Architecture 설계</b>에 참여했습니다. 개인 서비스 Maplay의 iOS 앱도 25개 모듈로 나눠 설계했고, 색·글꼴·공용 부품은 DesignSystem 모듈에 모아 함께 씁니다.</p>
       <div class="kv"><div><strong>25%</strong><span>모듈화에 참여한 쇼핑 앱<br>3종의 빌드 시간 단축</span></div><div><strong>480+</strong><span>Maplay iOS 앱의<br>Swift Testing 테스트</span></div></div>
       <div class="act"><button class="pill" data-open="s-three">쇼핑 앱 3종 자세히</button></div>
     </div>
@@ -618,53 +599,26 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 <section class="band gray" id="ai" data-tab="2">
   <div class="in">
     <h2>Maplay의 AI 에이전트 하네스</h2>
-    <p class="lede">Maplay의 웹·서버와 iOS·Android 앱은 <b>Claude Code와 Codex</b>를 활용해 혼자 개발하고 있습니다. 에이전트가 읽을 규칙, 쓸 도구, 통과해야 할 검사를 저장소 안에 함께 관리합니다.</p>
-    <ul class="har">
-      <li><b><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>규칙</b>Claude Code와 Codex가 <code>CLAUDE.md</code> 하나를 함께 따릅니다. 영역별 아키텍처 문서는 작업 전에 읽고, 바꾼 뒤 갱신하게 했습니다.</li>
-      <li><b><svg class="ico" aria-hidden="true"><use href="#i-three"/></svg>멀티 에이전트</b>oh-my-claudecode로 작업을 여러 에이전트에 나눠 맡깁니다. 전체 코드를 7개 영역으로 나눠 리뷰하고, 고친 코드는 따로 한 번 더 리뷰했습니다.</li>
-      <li><b><svg class="ico" aria-hidden="true"><use href="#i-apps"/></svg>스킬과 도구</b>디자인 점검, 화면 문구, 계산 결과 재생성, 운영 데이터 동기화를 스킬로 만들었습니다. 웹 화면은 Chrome DevTools MCP로 열어 확인하게 했습니다.</li>
-      <li><b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>자동 검사</b>웹·서버는 커밋과 푸시 전에 Git 훅이 타입과 취약점을 검사하고, PR을 올리면 CI가 테스트와 빌드까지 확인합니다.</li>
-      <li><b><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>배포 제한</b>PR 브랜치가 먼저 배포된 일을 겪은 뒤, <code>main</code>에 머지된 커밋이 아니면 배포 워크플로가 멈추게 했습니다.</li>
-      <li><b><svg class="ico" aria-hidden="true"><use href="#i-rank"/></svg>측정</b>계산 코드의 성능을 고치면 벤치마크로 전후를 비교합니다. 부하 테스트로 찾은 메인 스레드 병목은 111ms에서 49ms로 줄였습니다.</li>
-    </ul>
+    <p class="lede">Maplay의 웹·서버와 iOS·Android 앱은 <b>Claude Code와 Codex</b>를 활용해 혼자 개발하고 있습니다. oh-my-claudecode로 구현과 리뷰를 여러 에이전트에 나눠 맡기고, 지켜야 할 규칙은 코드로 막습니다.</p>
+    <div class="har">
+      <div class="har-l" id="harL" role="group" aria-label="적용 사례 선택">
+        <button type="button"><b>같은 규칙을 읽게</b>Claude Code와 Codex가 한 문서를 따릅니다. 영역별 문서는 작업 전에 읽고, 바꾼 뒤 갱신합니다.</button>
+        <button type="button"><b>구조를 어기면 멈추게</b>iOS 모듈끼리 의존할 수 있는 방향을 정했습니다. 에이전트가 어기면 프로젝트가 생성되지 않습니다.</button>
+        <button type="button"><b>머지 안 된 코드는 배포되지 않게</b>PR 브랜치가 먼저 배포된 일을 겪고, main에 머지된 커밋만 배포되도록 막았습니다.</button>
+      </div>
+      <div class="xc"><div class="xc-h"><span id="harF"></span></div><pre id="harS" tabindex="0" aria-label="Maplay 저장소에서 발췌한 코드"></pre></div>
+    </div>
+    <p class="note" style="margin:12px 0 22px">Maplay 저장소에서 필요한 부분만 발췌했습니다.</p>
     <div class="fix">
       <div>
         <h3>작업 사례: 보스 전투 계산 오차 수정</h3>
-        <p>보스 ‘힐데’의 예상값이 실제 전투와 어긋나던 문제입니다. 딜 계산의 기준을 바로잡고, 노말 난이도의 배율은 실제 전투 영상에 맞췄습니다. 타입 검사와 테스트 1,772개, 빌드를 통과한 뒤 반영했습니다.</p>
+        <p>보스 ‘힐데’의 예상값이 실제 전투와 어긋나, 계산 기준을 바로잡고 전투 영상과 비교했습니다. 테스트 1,772개를 통과한 뒤 반영했습니다.</p>
       </div>
       <table>
         <caption>실제 전투와 비교한 예상값의 치우침</caption>
         <thead><tr><th scope="col">난이도</th><th scope="col">수정 전</th><th scope="col">수정 후</th></tr></thead>
         <tbody><tr><th scope="row">노말</th><td>-7.7%</td><td>-0.3%</td></tr><tr><th scope="row">하드</th><td>+7.0%</td><td>-1.4%</td></tr><tr><th scope="row">익스트림</th><td>+5.9%</td><td>-3.0%</td></tr></tbody>
       </table>
-    </div>
-    <div class="fix">
-      <div>
-        <h3>직접 결정한 일:<br>화면은 웹과 같게, 조작은 iOS답게</h3>
-        <p>Maplay iOS 앱은 웹과 화면 구성을 맞추되, 웹뷰 대신 네이티브로 만들기로 했습니다. 버튼은 보이는 크기를 그대로 두고 누르는 영역만 Apple 지침에 맞춰 넓혔습니다.</p>
-      </div>
-      <table>
-        <caption>웹과 iOS 앱의 기준</caption>
-        <thead><tr><th scope="col">항목</th><th scope="col">웹</th><th scope="col">iOS 앱</th></tr></thead>
-        <tbody><tr><th scope="row">화면 구성</th><td>기준</td><td>웹과 같게</td></tr><tr><th scope="row">구현</th><td>Next.js</td><td>SwiftUI</td></tr><tr><th scope="row">누르는 영역</th><td>32px</td><td>44pt</td></tr></tbody>
-      </table>
-    </div>
-    <div class="aid">
-      <div>
-        <h3>실제 계층 규칙으로 검사해 보세요</h3>
-        <p>Maplay iOS 앱은 모듈끼리 의존할 수 있는 방향이 정해져 있고, 어기면 프로젝트 생성이 멈춥니다. 코드의 import를 고치면 바로 다시 검사합니다.</p>
-        <div class="seg" id="aiPick" role="group" aria-label="검사할 모듈 선택"></div>
-        <ul class="rule" id="aiRules"></ul>
-        <div class="act"><button class="pill go" id="aiFix">규칙에 맞춘 코드 보기</button><button class="pill" id="aiReset">처음 코드로</button></div>
-      </div>
-      <div>
-        <div class="xc">
-          <div class="xc-h"><span id="aiFile"></span><b id="aiSum" role="status"></b></div>
-          <div class="ed" id="aiEd"><div><pre id="aiView" aria-hidden="true"></pre><textarea id="aiSrc" aria-label="검사할 Swift 코드" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
-          <div class="find-l" id="aiList"></div>
-        </div>
-        <p class="note" style="margin-top:14px">Maplay iOS 앱의 의존 규칙을 옮겨 이 페이지에서 실행합니다. 앱에서는 import 대신 Tuist 프로젝트 설정의 의존성을 검사합니다. 코드는 설명용 예시이며 AI를 호출하지 않습니다.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1351,134 +1305,42 @@ Text(product.price.price(in: currency))
   const layers = [...$('stack').children];
   layers.forEach(b => b.onclick = () => { layers.forEach(x => x.setAttribute('aria-pressed', x === b)); $('say').textContent = b.dataset.say; });
 
-  /* AI 활용: 입력한 코드의 import를 Maplay iOS 앱의 계층 규칙으로 검사한다 */
-  const DRAFTS = [
-    { n: '화면', mod: 'Ranking', layer: 'feature', file: 'Features / Ranking / RankingView.swift',
-      a: `import Character
-import Data
-import DesignSystem
-import Domain
-import SwiftUI
+  /* AI 활용: Maplay 저장소에서 발췌한 규칙과 코드 */
+  const HARNESS = [
+    { file: 'AGENTS.md · CLAUDE.md', wrap: true, hot: [2, 5, 8], src: `# AGENTS.md
+Claude와 Codex의 공통 프로젝트 지침은 \`CLAUDE.md\`에서 관리한다.
 
-struct RankingView: View {
-  @State private var rows: [RankRow] = []
-  let repository = DefaultRankingRepository()
+# CLAUDE.md, 아키텍처
+해당 영역을 고치기 전에 그 문서를 읽고, 바꾼 뒤에는 그 문서를 갱신한다.
 
-  var body: some View {
-    List(rows) { row in
-      NavigationLink(row.name) {
-        CharacterView(name: row.name)
-      }
-    }
-    .task {
-      rows = (try? await repository.ranking()) ?? []
-    }
+# CLAUDE.md, 배포
+**운영에는 main에 머지된 커밋만 배포한다**` },
+    { file: 'Module.swift', swift: true, hot: [3, 6], src: `private func canDepend(on other: Module) -> Bool {
+  switch (self, other) {
+  case (.feature, .domain), (.feature, .shared),
+       (.feature, .featureInterface),
+       (.feature, .featureSupport): true
+  case (.data, .domain), (.data, .core): true
+  // …
+  default: false
   }
-}`,
-      b: `import DesignSystem
-import Domain
-import SwiftUI
+}
 
-struct RankingView: View {
-  @State private var rows: [RankRow] = []
-  let repository: any RankingRepository
-  // 화면 이동은 이름만 알리고 App이 처리한다
-  let openCharacter: (String) -> Void
-
-  var body: some View {
-    List(rows) { row in
-      Button(row.name) { openCharacter(row.name) }
-    }
-    .task {
-      rows = (try? await repository.ranking()) ?? []
-    }
-  }
+guard canDepend(on: other) else {
+  violation("\\(name) → \\(other.name)")
 }` },
-    { n: '도메인', mod: 'Domain', layer: 'domain', file: 'Domain / RankRow.swift',
-      a: `import DesignSystem
-import SwiftUI
-
-struct RankRow: Identifiable {
-  let id: Int
-  let name: String
-  let level: Int
-
-  var color: Color {
-    level >= 280 ? .accent : .secondary
-  }
-}`,
-      b: `public struct RankRow: Identifiable, Sendable {
-  public let id: Int
-  public let name: String
-  public let level: Int
-
-  // 색은 화면에서 정한다
-  public var isHighLevel: Bool { level >= 280 }
-
-  public init(id: Int, name: String, level: Int) {
-    self.id = id
-    self.name = name
-    self.level = level
-  }
-}` },
-    { n: '데이터', mod: 'Data', layer: 'data', file: 'Data / DefaultRankingRepository.swift',
-      a: `import Domain
-import MaplayNetwork
-import Ranking
-
-struct DefaultRankingRepository {
-  let client: MaplayAPIClient
-  let viewModel: RankingViewModel
-
-  func refresh() async throws {
-    let page = try await client.ranking()
-    await viewModel.show(page.rows)
-  }
-}`,
-      b: `import Domain
-import MaplayNetwork
-
-struct DefaultRankingRepository: RankingRepository {
-  let client: MaplayAPIClient
-
-  // 결과만 돌려주고, 표시는 화면이 맡는다
-  func ranking() async throws -> [RankRow] {
-    let page = try await client.ranking()
-    return page.rows.map {
-      RankRow(id: $0.rank, name: $0.name, level: $0.level)
-    }
-  }
-}` },
+    { file: 'deploy.yml', hot: [4, 5], src: `- name: main에 머지된 커밋인지 확인
+  run: |
+    git fetch --no-tags origin main
+    git merge-base --is-ancestor "$SHA" origin/main \\
+      || { echo "::error::$SHA 는 main에 없다"; exit 1; }` },
   ];
-  const LAYERS = { domain: 'Domain', data: 'Data', core: 'Core', shared: 'Shared', support: 'FeatureSupport', interface: '다른 Feature의 Interface', feature: '다른 Feature' };
-  const CAN = { feature: ['domain', 'shared', 'interface', 'support'], data: ['domain', 'core'], domain: [] };
-  const MODULES = { App: 'app', Maplay: 'app', Domain: 'domain', Data: 'data', MaplayNetwork: 'core', Persistence: 'core', DesignSystem: 'shared', Copy: 'shared', FeatureSupport: 'support' };
-  'Home Search Favorites Character BossCut History SpecUp Analysis Compare Card Ranking Jobs Statistics Simulator KeySetting Document Inquiry'.split(' ').forEach(n => { MODULES[n] = 'feature'; MODULES[n + 'Interface'] = 'interface'; });
-  const IMPORT = /^[ \t]*(?:@\w+[ \t]+)*(?:(?:public|package|internal|fileprivate|private)[ \t]+)?import[ \t]+(?:(?:struct|class|enum|protocol|typealias|func|let|var)[ \t]+)?(\w+)/gm;
-  const aiSrc = $('aiSrc'); let draft = DRAFTS[0];
-  /* 주석과 문자열은 줄 위치를 유지한 채 지우고 검사한다 */
-  const bare = t => t.replace(/"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
-  const inspect = () => {
-    const text = aiSrc.value, plain = bare(text), can = CAN[draft.layer];
-    const found = [...plain.matchAll(IMPORT)].map(m => ({ name: m[1], to: Object.hasOwn(MODULES, m[1]) ? MODULES[m[1]] : '', line: plain.slice(0, m.index).split('\n').length }))
-      .filter(f => f.to && f.name !== draft.mod && !can.includes(f.to));
-    $('aiRules').innerHTML = Object.entries(LAYERS).filter(([k]) => k !== draft.layer || k === 'feature').map(([k, n]) => { const bad = found.some(f => f.to === k); return `<li>${n}<span class="${bad ? 'no' : can.includes(k) ? 'ok' : ''}">${bad ? '위반' : can.includes(k) ? '사용 가능' : '사용 불가'}</span></li>`; }).join('');
-    const bad = new Set(found.map(f => f.line));
-    $('aiView').innerHTML = '<code>' + text.split('\n').map((l, i) => `<span class="ln${bad.has(i + 1) ? ' bad' : ''}">${color(l) || ' '}</span>`).join('') + '</code>';
-    const sum = found.length ? `위반 ${found.length}건` : '통과'; if ($('aiSum').textContent !== sum) $('aiSum').textContent = sum; $('aiSum').className = found.length ? 'no' : 'ok';
-    $('aiList').innerHTML = found.map(f => `<button type="button" data-line="${f.line}"><span>${f.line}행</span>계층 규칙 위반: ${draft.mod} → ${f.name}</button>`).join('') || '<p>계층 규칙을 어긴 import가 없습니다.</p>';
+  const harTabs = [...$('harL').children];
+  const harness = i => {
+    const h = HARNESS[i]; harTabs.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); $('harF').textContent = h.file;
+    $('harS').innerHTML = `<code${h.wrap ? ' class="wrap"' : ''}>` + h.src.split('\n').map((l, n) => `<span class="ln${h.hot.includes(n + 1) ? ' hot' : ''}">${(h.swift ? color(l) : l.replace(/&/g, '&amp;').replace(/</g, '&lt;')) || ' '}</span>`).join('') + '</code>';
   };
-  const put = t => { aiSrc.value = t; $('aiEd').scrollTo(0, 0); inspect(); };
-  const pickDraft = i => { draft = DRAFTS[i]; $('aiFile').textContent = draft.file; put(draft.a); };
-  segment($('aiPick'), DRAFTS.map(d => d.n), pickDraft); pickDraft(0);
-  aiSrc.oninput = inspect;
-  $('aiFix').onclick = () => put(draft.b); $('aiReset').onclick = () => put(draft.a);
-  $('aiList').onclick = e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const n = +b.dataset.line, rows = aiSrc.value.split('\n'), at = rows.slice(0, n - 1).join('\n').length + (n > 1);
-    aiSrc.focus({ preventScroll: true }); aiSrc.setSelectionRange(at, at + rows[n - 1].length);
-    $('aiEd').scrollTo(0, $('aiView').querySelectorAll('.ln')[n - 1].offsetTop - 120);
-  };
+  harTabs.forEach((b, i) => b.onclick = () => harness(i)); harness(0);
 
   /* 탭 바: 화면 가운데에 있는 구역을 표시. 끝까지 내리면 연락 */
   const tabs = [...$('tabs').children];
