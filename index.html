@@ -244,7 +244,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .xc pre { font: 500 13.5px/1.62 var(--mono); letter-spacing: 0; padding: 14px 0; overflow-x: auto; height: 332px; counter-reset: n; } .xc pre code { font: inherit; display: block; width: max-content; min-width: 100%; }
 .ln { display: block; padding: 0 20px 0 52px; position: relative; border-left: 3px solid transparent; white-space: pre; transition: background .3s; } .ln::before { counter-increment: n; content: counter(n); position: absolute; left: 0; width: 34px; text-align: right; color: #747988; font-size: 12px; }
 .ln.hot { background: rgb(74 140 255 / .22); border-color: #5ea3ff; }
-.k { color: #ff8fc4; } .t { color: #8fd6ea; } .s { color: #ff9d8a; } .n { color: #d9c97c; }
+.ln .k { color: #ff8fc4; } .ln .t { color: #8fd6ea; } .ln .s { color: #ff9d8a; } .ln .n { color: #d9c97c; }
 .con { border-top: 1px solid #343845; padding: 11px 20px; height: 82px; font: 500 13px/1.55 var(--mono); letter-spacing: 0; color: #aeb2c0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; } .con p:last-child { color: #fff; }
 
 /* ── Swift 전환 ── */
@@ -290,6 +290,27 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .menu { background: rgb(255 255 255 / .95); color: #1c1d22; border-radius: 15px; width: 176px; }
 .menu span { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; } .menu span + span { border-top: 1px solid #d9d9e0; }
 .may .pill { background: #393a45; color: #fff; }
+
+/* ── AI 활용 ── */
+.aid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px clamp(28px, 4vw, 60px); align-items: center; margin-top: clamp(40px, 5vw, 68px); }
+.aid h3 + p { color: var(--sub); margin: 8px 0 18px; }
+.rule { background: var(--card); border-radius: 22px; padding: 2px 18px; margin-top: 14px; }
+.rule label { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 8px 0; cursor: pointer; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.rule li + li { border-top: 1px solid var(--line); }
+.rule input { width: 20px; height: 20px; accent-color: var(--tint); }
+.rule span { font-size: 14px; font-weight: 650; color: var(--sub); white-space: nowrap; }
+.rule .ok { color: var(--good); } .rule .no { color: var(--bad); }
+.xc-h b { font-weight: 700; font-size: 13.5px; white-space: nowrap; } .xc-h .ok { color: #5ee087; } .xc-h .no { color: #ff9d98; }
+.aid .xc-h { min-height: 48px; padding-right: 20px; }
+.ed { height: 440px; overflow: auto; }
+.ed > div { position: relative; width: max-content; min-width: 100%; min-height: 100%; }
+.aid .xc pre { height: auto; overflow: visible; tab-size: 2; }
+.ed textarea { position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px 0 14px 55px; border: 0; outline: 0; resize: none; overflow: hidden; background: none; color: transparent; caret-color: #fff; font: 500 13.5px/1.62 var(--mono); letter-spacing: 0; white-space: pre; tab-size: 2; }
+.ed:focus-within { box-shadow: inset 0 0 0 2px #5ea3ff; }
+.ln.bad { background: rgb(255 92 84 / .2); border-color: #ff7d76; }
+.find-l { border-top: 1px solid #343845; padding: 8px 12px; height: 192px; overflow-y: auto; font-size: 14px; }
+.find-l button { display: grid; grid-template-columns: 44px minmax(0, 1fr); width: 100%; min-height: 34px; padding: 5px 8px; border-radius: 9px; text-align: left; align-items: baseline; }
+.find-l button:hover { background: #2c303b; } .find-l span { color: #ff9d98; font-weight: 650; } .find-l p { padding: 6px 8px; color: #c3c5d0; }
 
 /* ── 앱 목록 ── */
 .dnf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 36px; overflow: hidden; background: #0d5f5a; color: #fff; margin-top: clamp(32px, 4vw, 52px); }
@@ -342,7 +363,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   .hero { background: linear-gradient(180deg, #0a2a7d 0%, #0d3fb3 46%, #1f6bf0 78%, #6fb4ff 100%); padding-bottom: 72px; }
   .swoop { inset: auto 0 0; height: 60%; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
   h1 { font-size: min(11.6vw, 72px); }
-  .hero-g, .mod, .may-h, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
+  .hero-g, .mod, .may-h, .aid, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
   .hero-g { gap: 48px; }
   .sim { grid-template: "a" auto "p" auto "c" auto / minmax(0, 1fr); gap: 22px; } .what { margin-bottom: 0; } #knob { margin-top: 14px; } .points { grid-template-columns: minmax(0, 1fr); }
   .sys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -350,13 +371,15 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 }
 @media (max-width: 560px) {
   .seg button { font-size: 13.5px; letter-spacing: -.03em; }
-  .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; }
+  .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; } .ed { height: 360px; } .ed textarea { padding-left: 45px; font-size: 12.5px; }
+  .aid .xc-h { padding-right: 14px; }
   .shots { gap: 10px; padding-inline: 14px; height: 262px; } .shots img { width: 31%; border-radius: 16px; box-shadow: 0 0 0 4px #0a0b0c; } .shots img:nth-child(1) { margin-top: 26px; } .shots img:nth-child(3) { margin-top: 52px; }
   .sys { gap: 10px; } .sys li { padding: 10px 10px 16px; border-radius: 24px; } .sys b, .sys p { padding-inline: 5px; } .sys b { font-size: 16px; } .sys p { font-size: 14px; } .sys figure { height: 122px; }
   .w-home { grid-template-columns: repeat(4, 24px); gap: 7px; } .w-home i { height: 24px; border-radius: 7px; } .w-home i:first-child { height: 55px; border-radius: 13px; }
   .w-lock strong { font-size: 38px; } .menu { width: 128px; } .menu span { padding: 8px 11px; } .bub { padding: 10px 12px; font-size: 13px; }
   .rows li { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; } .row-i { width: 58px; height: 58px; }
 }
+@media (pointer: coarse) { .aid .xc pre, .ed textarea { font-size: 16px; } }
 @media (prefers-reduced-motion: no-preference) {
   .home > *, .dock { animation: pop 1s var(--spring) backwards; animation-delay: calc(var(--d, 0) * 55ms + 120ms); }
   .bar i { animation: fill 1.5s .55s var(--settle) backwards; }
@@ -405,6 +428,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   <symbol id="p-shoe" viewBox="0 0 100 100"><path d="M11 68c0-13 4-28 8-31 5 5 13 5 18-1l23 19c8 6 27 4 29 15v3H11z" fill="var(--c)"/><path d="M11 68c0-13 4-28 8-31 2 2 4 3 7 3-3 8-4 20-4 30z" opacity=".14"/><path d="M9 69h80c4 0 4 12-4 12H16c-5 0-7-5-7-12z" fill="#fff"/><path d="M9 75h81c0 3-1 6-5 6H16c-4 0-6-3-7-6z" fill="#c9ced8"/><path d="m41 42-6 7M48 48l-6 7M55 53l-6 7" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></symbol>
   <symbol id="p-plant" viewBox="0 0 100 100"><path d="M50 64C48 42 38 30 20 28c2 21 13 32 30 36z" fill="#3c8f5a"/><path d="M50 64c2-27 14-39 31-39-2 23-14 35-31 39z" fill="#57ad74"/><path d="M50 64C43 43 45 23 52 9c8 15 8 36-2 55z" fill="#2f7a4a"/><path d="M31 60h38l-5 26a4 4 0 0 1-4 3H40a4 4 0 0 1-4-3z" fill="var(--c)"/><path d="M59 60h10l-5 26a4 4 0 0 1-4 3h-5z" opacity=".13"/></symbol>
   <symbol id="p-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="37" fill="var(--c)"/><circle cx="50" cy="50" r="29.500" fill="#fff"/><path d="M50 32v18l12 8" fill="none" stroke="#20242e" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 23v4M50 73v4M23 50h4M73 50h4" stroke="#8b92a3" stroke-width="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.500 4.500 12.300 10l5.700 1.900-5.700 1.900-1.800 5.700-1.800-5.700L3 11.900 8.700 10zM18.500 3.500v4M16.500 5.500h4"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10.500v3M8 7v10M12 4v16M16 8v8M20 10.500v3"/></symbol>
 </svg>
 
@@ -430,7 +454,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
     <div class="hero-g">
       <div>
         <h1>커머스 앱 6년,<br>출시부터 운영까지</h1>
-        <p class="hero-p">7년 차 iOS 개발자 김지민입니다. Qoo10 통합 앱의 Swift 비중을 5%에서 98%로 올렸고, 쇼핑 앱 3종 출시를 맡았습니다. 지금은 SwiftUI로 Maplay iOS 앱을 만들고 있습니다.</p>
+        <p class="hero-p">7년 차 iOS 개발자 김지민입니다. Qoo10 통합 앱의 Swift 비중을 5%에서 98%로 올렸고, 쇼핑 앱 3종 출시를 맡았습니다. 지금은 Claude Code와 Codex를 활용해 Maplay의 웹·서버와 iOS·Android 앱을 혼자 개발하고 있습니다.</p>
         <div class="hero-b"><a class="pill solid" href="#demo">직접 만져 보기</a><a class="pill glass" href="mailto:jie77min@gmail.com">메일 보내기</a></div>
       </div>
       <nav class="phone" aria-label="프로젝트 바로가기">
@@ -443,7 +467,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
             <a class="app" href="#demo" data-go="2" style="--d:3"><span class="c-green"><svg class="ico"><use href="#i-face"/></svg></span>Face ID</a>
             <a class="app" href="#demo" data-go="3" style="--d:4"><span class="c-blue"><svg class="ico"><use href="#i-wifi"/></svg></span>장애 대응</a>
             <a class="app" href="#maplay" style="--d:5"><span class="c-violet"><svg class="ico"><use href="#i-cube"/></svg></span>Maplay</a>
-            <a class="app" href="#apps" style="--d:6"><span class="c-teal"><svg class="ico"><use href="#i-sword"/></svg></span>던파OFF</a>
+            <a class="app" href="#ai" style="--d:6"><span class="c-sky"><svg class="ico"><use href="#i-spark"/></svg></span>AI 활용</a>
             <a class="wid s t" href="#apps" style="--d:7"><small>던파OFF</small><strong>45만+</strong><small>웹·앱 월간 사용자</small></a>
             <a class="wid s w" href="#apps" style="--d:8"><small>쇼핑 앱</small><strong>3종</strong><small>출시</small></a>
           </div>
@@ -575,6 +599,35 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   </div>
 </section>
 
+<section class="band gray" id="ai" data-tab="2">
+  <div class="in">
+    <h2>AI 에이전트와 혼자 만드는 웹·서버·앱</h2>
+    <p class="lede">Maplay의 웹·서버와 iOS·Android 앱은 <b>Claude Code와 Codex</b>를 활용해 혼자 개발하고 있습니다. 에이전트가 따를 규칙을 정하고, 나온 결과를 검증하는 일은 직접 합니다.</p>
+    <ul class="points">
+      <li><b>규칙은 문서로</b>에이전트 작업 규칙과 아키텍처 문서를 직접 관리합니다.</li>
+      <li><b>변경은 PR 단위로</b>PR마다 리뷰합니다. 웹·서버는 CI에서 lint·테스트·빌드·audit을 돌리고, 테스트는 1,500개가 넘습니다.</li>
+      <li><b>성능은 측정으로</b>부하 테스트로 병목을 찾아, 최초 조회 때 캐릭터당 메인 스레드 점유 시간을 111ms에서 49ms로 줄였습니다.</li>
+    </ul>
+    <div class="aid">
+      <div>
+        <h3>에이전트가 낸 코드를 규칙으로 검사해 보세요</h3>
+        <p>코드를 직접 고치거나 규칙을 끄면 바로 다시 검사합니다.</p>
+        <div class="seg" id="aiPick" role="group" aria-label="검사할 코드 선택"></div>
+        <ul class="rule" id="aiRules"></ul>
+        <div class="act"><button class="pill go" id="aiFix">리뷰 반영한 코드 보기</button><button class="pill" id="aiReset">처음 코드로</button></div>
+      </div>
+      <div>
+        <div class="xc">
+          <div class="xc-h"><span id="aiFile"></span><b id="aiSum" role="status"></b></div>
+          <div class="ed" id="aiEd"><div><pre id="aiView" aria-hidden="true"></pre><textarea id="aiSrc" aria-label="검사할 Swift 코드" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
+          <div class="find-l" id="aiList"></div>
+        </div>
+        <p class="note" style="margin-top:14px">검사는 이 페이지에서 실제로 실행됩니다. 코드, 규칙, 수정본은 설명용으로 준비한 예시이며 AI를 호출하지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="apps" data-tab="2">
   <div class="in">
     <h2>출시하고 운영한 앱</h2>
@@ -620,7 +673,8 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
         <li><b>앱 기능</b><p>APNs 푸시, 딥링크, Universal Link, WKWebView와 네이티브 브리지</p></li>
         <li><b>빌드와 배포</b><p>SPM, CocoaPods, Fastlane, App Store Connect, Firebase Crashlytics</p></li>
         <li><b>Android와 Flutter</b><p>Flutter, Dart, Java, Google Play Console</p></li>
-        <li><b>AI와 협업 도구</b><p>Claude Code, Codex, Git, Jira, Zeplin, Figma</p></li>
+        <li><b>AI 활용</b><p>Claude Code, Codex, 에이전트 작업 규칙 문서화, PR 단위 리뷰·검증</p></li>
+        <li><b>협업 도구</b><p>Git, Jira, Zeplin, Figma</p></li>
       </ul>
     </div>
   </div>
@@ -992,7 +1046,7 @@ Text(product.price.price(in: currency))
   }];
 }`, hot: [[2], [2]] },
   };
-  const WORDS = 'func|let|var|guard|else|return|do|catch|try|await|async|throws|throw|for|in|if|extension|self|weak|as|nil|true|void|id|BOOL|YES|NULL|__bridge';
+  const WORDS = 'import|final|class|struct|private|init|any|func|let|var|guard|else|return|do|catch|try|await|async|throws|throw|for|in|if|extension|self|weak|as|nil|true|void|id|BOOL|YES|NULL|__bridge';
   const TOKEN = new RegExp(`(@?"[^"]*")|\\b(${WORDS})\\b|\\b([A-Z]\\w+)|\\b(\\d[\\d.]*)\\b`, 'g');
   const color = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(TOKEN, (m, s, k, y, n) => `<span class="${s ? 's' : k ? 'k' : y ? 't' : 'n'}">${m}</span>`);
   let lang = 0, codeKey = 'filter', codeHot = null;
@@ -1255,6 +1309,139 @@ Text(product.price.price(in: currency))
   /* 모듈 계층 */
   const layers = [...$('stack').children];
   layers.forEach(b => b.onclick = () => { layers.forEach(x => x.setAttribute('aria-pressed', x === b)); $('say').textContent = b.dataset.say; });
+
+  /* AI 활용: 입력한 코드를 규칙으로 검사한다 */
+  const DRAFTS = [
+    { n: '화면', file: 'Feature / CharacterModel.swift', layer: 'Feature', ban: ['Data', 'APIClient'],
+      a: `import Data
+import Domain
+import Observation
+
+@MainActor @Observable
+final class CharacterModel {
+  var profile: Profile?
+  let repository = ProfileRepository()
+
+  func load(id: String?) async {
+    do {
+      profile = try await repository.fetch(id!)
+      print("loaded", profile!.name)
+    } catch {
+    }
+  }
+}`,
+      b: `import Domain
+import Observation
+
+@MainActor @Observable
+final class CharacterModel {
+  private(set) var profile: Profile?
+  private(set) var failed = false
+  private let repository: any ProfileRepository & Sendable
+
+  init(repository: any ProfileRepository & Sendable) {
+    self.repository = repository
+  }
+
+  func load(id: String?) async {
+    guard let id else { return }
+    do {
+      profile = try await repository.fetch(id)
+      failed = false
+    } catch {
+      failed = true
+    }
+  }
+}` },
+    { n: '도메인', file: 'Domain / RankRow.swift', layer: 'Domain', ban: ['SwiftUI', 'UIKit', 'Data', 'APIClient'],
+      a: `import SwiftUI
+
+struct RankRow {
+  let name: String
+  let level: Int?
+
+  var color: Color {
+    level! >= 100 ? .blue : .gray
+  }
+}`,
+      b: `struct RankRow {
+  let name: String
+  let level: Int?
+
+  // 색은 화면(Feature)에서 정한다
+  var isHighLevel: Bool {
+    guard let level else { return false }
+    return level >= 100
+  }
+}` },
+    { n: '데이터', file: 'Data / ProfileCache.swift', layer: 'Data', ban: ['SwiftUI', 'UIKit', 'Feature'],
+      a: `import Domain
+import Foundation
+import UIKit
+
+struct ProfileCache {
+  let file: URL
+
+  func read() -> Profile? {
+    do {
+      let data = try Data(contentsOf: file)
+      print("cache", data.count)
+      return try JSONDecoder()
+        .decode(Profile.self, from: data)
+    } catch {}
+    return nil
+  }
+}`,
+      b: `import Domain
+import Foundation
+
+struct ProfileCache {
+  let file: URL
+
+  // 실패는 호출한 쪽에서 처리한다
+  func read() throws -> Profile {
+    let data = try Data(contentsOf: file)
+    return try JSONDecoder()
+      .decode(Profile.self, from: data)
+  }
+}` },
+  ];
+  const RULES = [
+    { n: '계층을 건너뛴 import 금지', re: /^[ \t]*(?:@\w+[ \t]+)*(?:(?:public|package|internal|fileprivate|private)[ \t]+)?import[ \t]+(?:(?:struct|class|enum|protocol|typealias|func|let|var)[ \t]+)?(\w+)/gm, ok: (m, d) => !d.ban.includes(m[1]), say: (m, d) => `${d.layer} 계층에서 허용하지 않는 import: ${m[1]}` },
+    { n: '강제 언래핑(!) 금지', re: /[\w)\]}]!(?!=)/g, say: () => '값이 없거나 실패하면 앱이 종료됩니다' },
+    { n: '빈 catch 금지', re: /\bcatch\b[^{}]*\{\s*\}/g, say: () => '오류를 처리하지 않고 넘깁니다' },
+    { n: 'print 로그 금지', re: /(?<![.\w])print\s*\(/g, say: () => '디버그 로그가 남아 있습니다' },
+  ];
+  const aiSrc = $('aiSrc'); let draft = DRAFTS[0];
+  $('aiRules').innerHTML = RULES.map(r => `<li><label><input type="checkbox" checked>${r.n}<span></span></label></li>`).join('');
+  const ruleRows = [...$('aiRules').children];
+  /* 주석과 문자열은 줄 위치를 유지한 채 지우고 검사한다 */
+  const bare = t => t.replace(/"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
+  const inspect = () => {
+    const text = aiSrc.value, plain = bare(text), found = [];
+    RULES.forEach((r, i) => {
+      const row = ruleRows[i], on = row.querySelector('input').checked, out = row.querySelector('span');
+      const hits = on ? [...plain.matchAll(r.re)].filter(m => !r.ok || !r.ok(m, draft)) : [];
+      hits.forEach(m => found.push({ at: m.index, line: plain.slice(0, m.index + m[0].search(/\S/)).split('\n').length, say: r.say(m, draft) }));
+      out.textContent = !on ? '꺼짐' : hits.length ? `${hits.length}건` : '통과'; out.className = !on ? '' : hits.length ? 'no' : 'ok';
+    });
+    found.sort((a, b) => a.at - b.at);
+    const bad = new Set(found.map(f => f.line)), off = ruleRows.every(r => !r.querySelector('input').checked);
+    $('aiView').innerHTML = '<code>' + text.split('\n').map((l, i) => `<span class="ln${bad.has(i + 1) ? ' bad' : ''}">${color(l) || ' '}</span>`).join('') + '</code>';
+    const sum = off ? '검사 안 함' : found.length ? `수정 필요 ${found.length}건` : '모두 통과'; if ($('aiSum').textContent !== sum) $('aiSum').textContent = sum; $('aiSum').className = off ? '' : found.length ? 'no' : 'ok';
+    $('aiList').innerHTML = found.map(f => `<button type="button" data-line="${f.line}"><span>${f.line}행</span>${f.say}</button>`).join('') || `<p>${off ? '켜진 규칙이 없습니다.' : '규칙을 어긴 곳이 없습니다. 이제 사람이 동작과 설계를 리뷰할 차례입니다.'}</p>`;
+  };
+  const put = t => { aiSrc.value = t; $('aiEd').scrollTo(0, 0); inspect(); };
+  segment($('aiPick'), DRAFTS.map(d => d.n), i => { draft = DRAFTS[i]; $('aiFile').textContent = draft.file; put(draft.a); });
+  $('aiFile').textContent = draft.file; put(draft.a);
+  aiSrc.oninput = inspect; $('aiRules').onchange = inspect;
+  $('aiFix').onclick = () => put(draft.b); $('aiReset').onclick = () => put(draft.a);
+  $('aiList').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const n = +b.dataset.line, rows = aiSrc.value.split('\n'), at = rows.slice(0, n - 1).join('\n').length + (n > 1);
+    aiSrc.focus({ preventScroll: true }); aiSrc.setSelectionRange(at, at + rows[n - 1].length);
+    $('aiEd').scrollTo(0, $('aiView').querySelectorAll('.ln')[n - 1].offsetTop - 120);
+  };
 
   /* 탭 바: 화면 가운데에 있는 구역을 표시. 끝까지 내리면 연락 */
   const tabs = [...$('tabs').children];
