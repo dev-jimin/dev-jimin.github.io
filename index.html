@@ -1,783 +1,1294 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>김지민 · iOS Developer</title>
-  <meta name="description" content="운영 중인 커머스 앱을 멈추지 않고 Objective-C에서 Swift로 옮긴 7년 차 iOS 개발자 김지민의 이력서." />
-  <meta property="og:type" content="profile" />
-  <meta property="og:locale" content="ko_KR" />
-  <meta property="og:url" content="https://dev-jimin.github.io/" />
-  <meta property="og:title" content="김지민 · iOS Developer" />
-  <meta property="og:description" content="운영 중인 커머스 앱을 멈추지 않고 Objective-C에서 Swift로 옮긴 7년 차 iOS 개발자 김지민의 이력서." />
-  <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김지민 · iOS Developer</title>
+<meta name="description" content="커머스 앱을 6년 동안 출시부터 운영까지 맡아 온 7년 차 iOS 개발자 김지민의 포트폴리오.">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://dev-jimin.github.io/">
+<meta property="og:title" content="김지민 · iOS Developer">
+<meta property="og:description" content="커머스 앱을 6년 동안 출시부터 운영까지 맡아 온 7년 차 iOS 개발자 김지민의 포트폴리오.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a2a7d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231259e0'/%3E%3Cpath d='M19 8v10.500a5 5 0 0 1-10 0' fill='none' stroke='%23fff' stroke-width='3.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script>
+  try { const t = localStorage.getItem('jimin-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #000000);
+  --group: light-dark(#f2f2f7, #111113);
+  --card: light-dark(#ffffff, #1c1c1e);
+  --ink: light-dark(#121214, #f5f5f7);
+  --sub: light-dark(#55555c, #adadb5);
+  --line: light-dark(#dedee4, #303034);
+  --fill: light-dark(#e6e6ec, #2c2c30);
+  --tint: #1a6bf5;
+  --tint-ink: light-dark(#0b4fd0, #74b2ff);
+  --good: light-dark(#1b7f3b, #40d169);
+  --bad: light-dark(#c4252c, #ff6f69);
+  --objc: light-dark(#c9cad3, #3a3a40);
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --settle: cubic-bezier(.32, .72, 0, 1);
+  --mono: "SF Mono", Menlo, ui-monospace, Consolas, monospace;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 100px; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  letter-spacing: -.011em; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--tint-ink); outline-offset: 3px; }
+.ico { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.band { padding: clamp(64px, 9vw, 124px) max(5vw, 18px, env(safe-area-inset-right, 0px)) clamp(64px, 9vw, 124px) max(5vw, 18px, env(safe-area-inset-left, 0px)); }
+.in { max-width: 1180px; margin-inline: auto; }
+.gray { background: var(--group); }
+h2 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.14; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+h3 { font-size: clamp(22px, 2.5vw, 28px); line-height: 1.26; letter-spacing: -.028em; font-weight: 750; text-wrap: balance; }
+.lede { margin-top: 16px; max-width: 40em; color: var(--sub); font-size: clamp(16px, 1.4vw, 18px); }
+.lede b, .sheet b { color: var(--ink); font-weight: 650; }
+.note { color: var(--sub); font-size: 13.5px; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 20px; border-radius: 99px;
+  font-weight: 650; font-size: 15.5px; white-space: nowrap; background: var(--fill); color: var(--ink); transition: scale .5s var(--spring);
+}
+.pill:active { scale: .95; }
+.pill.go { background: var(--tint-ink); color: light-dark(#fff, #04153a); }
 
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('jimin-theme');
-        if (saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      } catch (e) {}
-    })();
-  </script>
+/* ── 첫 화면 ── */
+.hero {
+  position: relative; isolation: isolate; overflow: clip; color: #fff;
+  background: linear-gradient(100deg, #0a2a7d 0%, #0d3fb3 44%, #1f6bf0 74%, #6fb4ff 100%);
+  padding: 0 max(5vw, 18px) clamp(56px, 6vw, 84px);
+}
+.hero :focus-visible { outline-color: #fff; }
+.swoop { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.top b { font-size: 18px; letter-spacing: -.03em; }
+.top div { display: flex; gap: 8px; }
+.glass {
+  background: linear-gradient(135deg, rgb(255 255 255 / .34), rgb(255 255 255 / .14));
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / .55), inset -1px -1px 0 rgb(255 255 255 / .2), 0 8px 24px -10px rgb(2 14 54 / .45);
+}
+.top .pill, .hero-b .glass { color: #fff; min-width: 44px; background: rgb(5 24 84 / .55); }
+.top .round { padding: 0; width: 44px; }
+.hero-g { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); gap: 32px; align-items: center; padding-top: clamp(12px, 2vw, 28px); }
+h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06; letter-spacing: -.05em; font-weight: 850; }
+.hero-p { margin-top: 26px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.62; max-width: 29em; }
+.hero-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.hero-b .pill { min-height: 50px; padding: 0 24px; color: #fff; }
+.hero-b .pill.solid { background: #fff; color: #0a3aa8; }
 
-  <style>
-    :root {
-      --bg: #f2f2f7;
-      --card: #ffffff;
-      --text: #1c1c1e;
-      --sub: #636366;
-      --faint: #8e8e93;
-      --line: #e5e5ea;
-      --accent: #1f4fd1;
-      --accent-soft: rgba(37, 87, 214, .1);
-      --grad: linear-gradient(120deg, #3b82f6 0%, #2457d6 50%, #1e3a8a 100%);
-      --green: #30a46c;
-      --orange: #e8590c;
-      --radius: 18px;
-    }
-    [data-theme="dark"] {
-      --bg: #000000;
-      --card: #1c1c1e;
-      --text: #f2f2f7;
-      --sub: #aeaeb2;
-      --faint: #8e8e93;
-      --line: #2c2c2e;
-      --accent: #7ea2ff;
-      --accent-soft: rgba(126, 162, 255, .14);
-      --grad: linear-gradient(120deg, #9cc0ff 0%, #6e98ff 50%, #4f7bff 100%);
-      --green: #4cc38a;
-      --orange: #7ea2ff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 15.5px;
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-      transition: background .2s, color .2s;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+/* iPhone: 안쪽 치수는 모두 기기 폭(cqw)에 비례 */
+.phone {
+  width: clamp(272px, 27vw, 344px); aspect-ratio: 393 / 822; margin-inline: auto; position: relative; container-type: inline-size;
+  border-radius: 56px; background: #0b0b0d; padding: 9px;
+  box-shadow: inset 0 0 0 2px #6d6f76, inset 0 0 0 4px #1b1c1f, 0 50px 70px -30px rgb(2 12 48 / .7), 0 14px 26px -12px rgb(2 12 48 / .5);
+}
+.screen {
+  height: 100%; border-radius: 47px; overflow: hidden; position: relative; padding: 0 6cqw; color: #fff; display: flex; flex-direction: column;
+  background: radial-gradient(130% 62% at 88% 4%, #c9e8ff 0%, transparent 60%), radial-gradient(120% 70% at 0% 46%, #2f7bff 0%, transparent 66%), linear-gradient(180deg, #62adff 0%, #1b429f 58%, #0a1740 100%);
+}
+.status { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 3.4cqw 2cqw 0; font-size: 4.3cqw; font-weight: 700; height: 14cqw; }
+.status i { width: 31cqw; height: 9.2cqw; border-radius: 9cqw; background: #000; }
+.status svg { justify-self: end; width: 13cqw; height: auto; }
+.home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5cqw 4.6cqw; margin-top: 6cqw; }
+.wid { border-radius: 6.8cqw; padding: 4.6cqw; display: flex; flex-direction: column; justify-content: space-between; transition: scale .5s var(--spring); }
+.wid:active, .app:active { scale: .94; }
+.wid small { font-size: 3.7cqw; font-weight: 600; line-height: 1.3; }
+.wid strong { font-size: 15cqw; line-height: 1; letter-spacing: -.06em; font-weight: 800; }
+.wid.m { grid-column: 1 / -1; height: 40cqw; background: #fff; color: #17171a; }
+.wid.m strong { color: #0f4fd4; }
+.wid.m p { display: flex; justify-content: space-between; align-items: flex-end; }
+.wid.m p small { color: #5a5a62; text-align: right; }
+.bar { height: 4.6cqw; border-radius: 9cqw; background: #d5d6de; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 98%; border-radius: inherit; background: linear-gradient(90deg, #58a8ff, #1259e0); transform-origin: left; }
+.wid.s { grid-column: span 2; grid-row: span 2; background: #0b1c4d; }
+.wid.t { background: #0d5f5a; } .wid.w { background: #fff; color: #17171a; } .wid.t, .wid.w { height: 40cqw; } .wid.t strong, .wid.w strong { font-size: 12cqw; }
+.dots { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1cqw; }
+.dots i { aspect-ratio: 1; border-radius: 28%; background: #6fb2ff; }
+.dots i:nth-child(n+19) { background: #dcebff; }
+.app { text-align: center; font-size: 3.2cqw; font-weight: 600; white-space: nowrap; transition: scale .5s var(--spring); }
+.app span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; margin-bottom: 1.4cqw; font-size: 7.4cqw; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+@supports (corner-shape: squircle) { .app span, .row-i, .cells i { corner-shape: squircle; border-radius: 42%; } }
+.dock { margin: auto -2.6cqw 3.4cqw; padding: 3.8cqw; border-radius: 10cqw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4.2cqw; }
+.dock span { margin: 0; }
+.c-white { background: #fff; color: #17171a; } .c-sky { background: linear-gradient(#5ccbf7, #0d7fc4); } .c-blue { background: linear-gradient(#58a6ff, #1f62e0); }
+.c-green { background: linear-gradient(#5ed783, #1f9a4b); } .c-ink { background: linear-gradient(#4b4e59, #1c1d22); } .c-teal { background: linear-gradient(#3cd3c6, #12877f); } .c-violet { background: linear-gradient(#9b8bf0, #5a48b8); }
 
-    /* top bar */
-    .bar {
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      border-bottom: 1px solid var(--line);
-    }
-    .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
-    .bar nav { display: flex; gap: 18px; font-size: 14px; }
-    .bar nav a { color: var(--sub); }
-    .bar nav a:hover { color: var(--text); text-decoration: none; }
-    .brand { font-weight: 700; color: var(--text); }
-    .bar-actions { display: flex; align-items: center; gap: 8px; }
-    .pdf-btn {
-      display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 14px; border-radius: 999px;
-      background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em;
-    }
-    .pdf-btn:hover { text-decoration: none; opacity: .88; }
-    .theme-btn {
-      border: 1px solid var(--line); background: var(--card); color: var(--text);
-      width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 15px;
-    }
+/* ── 탭 바 ── */
+.tabs {
+  position: fixed; z-index: 20; left: 50%; translate: -50% 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(400px, calc(100vw - 28px));
+  display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; border-radius: 99px;
+  background: light-dark(rgb(255 255 255 / .86), rgb(38 38 42 / .86)); -webkit-backdrop-filter: blur(24px) saturate(190%); backdrop-filter: blur(24px) saturate(190%);
+  box-shadow: inset 1px 1px 0 light-dark(#fff, rgb(255 255 255 / .22)), inset -1px -1px 0 light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .08)), 0 0 0 .5px light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .1)), 0 16px 34px -12px rgb(0 0 0 / .4);
+}
+.tabs::before { content: ""; position: absolute; inset: 5px auto 5px 5px; width: calc((100% - 10px) / 5); border-radius: 99px; background: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .14)); translate: calc(var(--i, 0) * 100%) 0; transition: translate .45s var(--settle); }
+.tabs a { position: relative; display: grid; justify-items: center; gap: 1px; padding: 7px 0 6px; border-radius: 99px; font-size: 11.5px; font-weight: 650; line-height: 1.3; color: light-dark(#3c3c42, #d5d5da); }
+.tabs a[aria-current] { color: var(--tint-ink); }
+.tabs svg { width: 23px; height: 23px; }
 
-    /* hero */
-    .hero { padding: 64px 0 28px; }
-    .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
-    .hero h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.2; letter-spacing: -0.035em; margin: 10px 0 18px; font-weight: 800; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero .lead { color: var(--sub); font-size: 17px; max-width: 760px; }
-    .lead-strong { color: var(--text); font-weight: 700; }
-    .lead-line { display: block; margin-top: 4px; }
-    .lead-note { color: var(--faint); font-size: 14px; margin-top: 10px; }
+/* ── 시뮬레이터 ── */
+.sim { display: grid; grid-template: "p a" auto "p c" auto / 324px minmax(0, 1fr); gap: 14px clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(28px, 3.4vw, 44px); }
+.sim-a { grid-area: a; align-self: end; } .sim-c { grid-area: c; align-self: start; }
+.dev { grid-area: p; width: 324px; max-width: 100%; margin: 0 auto; }
+.dev .in-s { height: 100%; border-radius: 47px; overflow: hidden; position: relative; background: #000; isolation: isolate; }
+.app-w { position: absolute; inset: 0; background: var(--bg); overflow: hidden; border-radius: 47px; }
+.sb { position: absolute; z-index: 9; inset: 0 0 auto; height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 6px 26px 0; font-size: 14px; font-weight: 700; pointer-events: none; }
+.sb svg { width: 44px; color: inherit; }
+.di { position: absolute; z-index: 10; top: 10px; left: 50%; translate: -50% 0; width: 94px; height: 27px; border-radius: 30px; background: #000; color: #fff; overflow: hidden; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; transition: width .6s var(--spring), height .6s var(--spring), border-radius .4s; pointer-events: none; }
+.di > * { grid-area: 1 / 1; animation: in-di .35s .08s both; }
+@keyframes in-di { from { opacity: 0; scale: .7; } }
+.di.msg-on { width: 236px; height: 52px; } .di.face-on { width: 96px; height: 96px; border-radius: 32px; }
+.di p { display: flex; gap: 10px; align-items: center; white-space: nowrap; } .di p svg { width: 30px; height: 30px; }
+.di .ico { width: 46px; height: 46px; } .di .ok { color: #5ee087; } .di .no { color: #ff8a84; }
+.di .look { animation: scan .7s ease-in-out infinite alternate; }
+.di.no-on { animation: shake .45s; }
+@keyframes scan { to { opacity: .4; } }
+@keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+.scr { position: absolute; inset: 0 0 66px; padding: 50px 16px 14px; overflow-y: auto; scrollbar-width: none; }
+.scr::-webkit-scrollbar { display: none; }
+.scr h4 { font-size: 27px; letter-spacing: -.045em; line-height: 1.2; }
+.tb { position: absolute; z-index: 5; inset: auto 0 0; height: 66px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 6px 14px; border-top: .5px solid var(--line); background: var(--bg); }
+.tb button { display: grid; justify-items: center; align-content: center; gap: 1px; font-size: 11px; font-weight: 600; color: var(--sub); }
+.tb svg { width: 23px; height: 23px; } .tb [aria-pressed=true] { color: var(--tint-ink); }
+.dev .in-s::after { content: ""; position: absolute; z-index: 11; left: 50%; bottom: 6px; translate: -50% 0; width: 108px; height: 4px; border-radius: 9px; background: light-dark(#000, #fff); pointer-events: none; }
 
-    /* hero v2 */
-    .hero-grid { display: block; }
-    .hero h1 { font-size: clamp(34px, 5.4vw, 52px); line-height: 1.16; }
-    .h1-sub { display: block; font-size: .5em; font-weight: 700; color: var(--sub); letter-spacing: -0.02em; margin-bottom: 8px; }
-    .swift-num, .swift-word {
-      background: var(--grad);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .swift-num { font-variant-numeric: tabular-nums; }
+.hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hd div { display: flex; align-items: center; gap: 6px; }
+.cur { min-height: 34px; padding: 0 12px; border-radius: 99px; background: var(--fill); font-size: 13px; font-weight: 700; color: var(--tint-ink); }
+.cart { position: relative; width: 34px; height: 34px; display: grid; place-items: center; }
+.cart b { position: absolute; top: -1px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: #e0242c; color: #fff; font-size: 11px; line-height: 18px; text-align: center; padding: 0 4px; }
+.find { display: flex; align-items: center; gap: 6px; background: var(--fill); border-radius: 12px; padding: 0 10px; height: 38px; margin: 10px 0; color: var(--sub); }
+.find svg { width: 17px; height: 17px; } .find input { flex: 1; border: 0; background: none; font: 500 16px/1 inherit; font-family: inherit; color: var(--ink); height: 100%; outline: 0; }
+.find:focus-within { box-shadow: 0 0 0 2px var(--tint-ink); }
+.chips { display: flex; gap: 6px; margin-bottom: 12px; } .chips button { min-height: 34px; padding: 0 11px; border-radius: 99px; font-size: 13px; font-weight: 600; background: var(--fill); white-space: nowrap; }
+.chips [aria-pressed=true] { background: var(--ink); color: var(--bg); } .chips .fl { margin-left: auto; color: var(--tint-ink); }
+.pg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.pc { display: block; width: 100%; text-align: left; font-size: 13.5px; line-height: 1.4; } .pc[hidden] { display: none; }
+.pa { display: block; aspect-ratio: 1; border-radius: 20px; background: var(--b); padding: 13%; margin-bottom: 7px; transition: scale .4s var(--spring); } .pc:active .pa { scale: .95; }
+.pa svg { width: 100%; height: 100%; } .pc b { display: block; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.none { grid-column: 1 / -1; text-align: center; color: var(--sub); padding: 40px 0; font-size: 14.5px; }
 
-    .hero-id { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-    .hero-name { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
-    @media screen and (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-    }
-    .sec-title.hero-skills-title { margin-top: 48px; }
-    .hero-skills { margin: 0; }
-    /* showcase (던파OFF) */
-    .showcase { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
-    .showcase h3 { font-size: 18px; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .showcase p { font-size: 14.5px; color: var(--sub); }
-    .showcase p b { color: var(--text); }
-    .sc-meta { margin-top: 10px; font-size: 13px !important; color: var(--faint) !important; }
-    .sc-shots { display: flex; gap: 12px; }
-    .sc-shots figure { margin: 0; text-align: center; }
-    .sc-shots img { display: block; width: 118px; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 24px -12px rgba(0,0,0,.35); }
-    .sc-shots figcaption { margin-top: 8px; font-size: 12.5px; color: var(--faint); }
-    .web-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 16px; }
-    .web-shots figure { margin: 0; text-align: center; }
-    .web-shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
-    .web-shots figcaption { margin-top: 6px; font-size: 12.5px; color: var(--faint); }
-    @media screen and (max-width: 720px) { .web-shots { grid-template-columns: 1fr; } }
-    @media screen and (max-width: 820px) {
-      .showcase { grid-template-columns: 1fr; }
-      .sc-shots { justify-content: space-between; }
-      .sc-shots figure { flex: 1; }
-      .sc-shots img { width: 100%; max-width: 160px; margin: 0 auto; }
-    }
+.dt { position: absolute; z-index: 7; inset: 0; background: var(--bg); transform-origin: 0 0; overflow: hidden; }
+.dt .pa { border-radius: 0; margin: 0; } .dt .pa:active { scale: 1; }
+.dt .tx { padding: 18px 20px; } .dt h4 { font-size: 22px; letter-spacing: -.035em; line-height: 1.3; } .dt .tx > b { font-size: 20px; } .dt .tx p { color: var(--sub); font-size: 14px; margin: 6px 0 16px; line-height: 1.5; }
+.dt .back { position: absolute; z-index: 2; top: 50px; left: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgb(255 255 255 / .82); color: #111; display: grid; place-items: center; box-shadow: 0 3px 12px rgb(0 0 0 / .14); }
+.dt .edge { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 34px; touch-action: none; cursor: grab; }
+.wide { display: flex; width: 100%; min-height: 50px; border-radius: 16px; background: var(--tint-ink); color: light-dark(#fff, #04153a); font-weight: 700; font-size: 16px; align-items: center; justify-content: center; gap: 8px; transition: scale .4s var(--spring); } .wide:active { scale: .97; }
+.wide.lo { background: var(--fill); color: var(--ink); }
 
-    /* story */
-    .story {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch;
-      margin-top: 28px; padding: 22px 24px; border-radius: var(--radius);
-      background: radial-gradient(120% 160% at 0% 0%, rgba(59, 130, 246, .10), transparent 55%), var(--card);
-    }
-    .story-k { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .06em; margin-bottom: 4px; }
-    .story b { display: block; font-size: 16.5px; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .story p { font-size: 14px; color: var(--sub); }
-    .story p strong { color: var(--text); }
-    .story-col + .story-col { border-left: 1px solid var(--line); padding-left: 24px; margin-left: 24px; }
-    @media screen and (max-width: 720px) {
-      .story { grid-template-columns: 1fr; }
-      .story-col + .story-col { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
-    }
+.dim { position: absolute; z-index: 7; inset: 0; background: rgb(0 0 0 / .36); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.fs { position: absolute; z-index: 8; inset: auto 6px 6px; border-radius: 34px 34px 42px 42px; background: var(--card); padding: 22px 20px 24px; translate: 0 calc(100% + 12px); visibility: hidden; transition: translate .5s var(--settle), visibility .5s; }
+.f-on .dim { opacity: 1; pointer-events: auto; } .f-on .fs { translate: 0 0; visibility: visible; }
+.fs h5 { font-size: 18px; } .fs output { display: block; font-size: 14.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.dual { position: relative; height: 44px; margin: 8px 0 12px; }
+.dual::before { content: ""; position: absolute; inset: 19px 0; border-radius: 9px; background: linear-gradient(90deg, var(--fill) var(--l), var(--tint) var(--l), var(--tint) var(--r), var(--fill) var(--r)); }
+.dual input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 44px; background: none; pointer-events: none; }
+.dual input::-webkit-slider-runnable-track { background: none; } .dual input::-moz-range-track { background: none; }
+.dual input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 34px; height: 26px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .15), 0 4px 12px rgb(0 0 0 / .28); cursor: grab; }
+.dual input::-moz-range-thumb { pointer-events: auto; width: 34px; height: 26px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .15), 0 4px 12px rgb(0 0 0 / .28); }
 
+.photo { position: relative; margin: 12px -16px 14px; overflow: hidden; background: #dbe6f2; cursor: pointer; } .photo > svg { width: 100%; height: auto; }
+.crop { position: absolute; border: 2px solid #fff; border-radius: 14px; box-shadow: 0 0 0 999px rgb(8 14 30 / .5); touch-action: none; cursor: move; overflow: visible; }
+.crop.fly { transition: left .5s var(--settle), top .5s var(--settle), width .5s var(--settle), height .5s var(--settle); }
+.crop i { position: absolute; width: 34px; height: 34px; touch-action: none; } .crop i::after { content: ""; position: absolute; inset: 9px; border: 0 solid #fff; }
+.crop i:nth-child(1) { left: -13px; top: -13px; cursor: nwse-resize; } .crop i:nth-child(1)::after { border-width: 5px 0 0 5px; border-radius: 9px 0 0; }
+.crop i:nth-child(2) { right: -13px; top: -13px; cursor: nesw-resize; } .crop i:nth-child(2)::after { border-width: 5px 5px 0 0; border-radius: 0 9px 0 0; }
+.crop i:nth-child(3) { left: -13px; bottom: -13px; cursor: nesw-resize; } .crop i:nth-child(3)::after { border-width: 0 0 5px 5px; border-radius: 0 0 0 9px; }
+.crop i:nth-child(4) { right: -13px; bottom: -13px; cursor: nwse-resize; } .crop i:nth-child(4)::after { border-width: 0 5px 5px 0; border-radius: 0 0 9px; }
+.crop.scan::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #7db8ff; box-shadow: 0 0 16px 5px #5aa2ff; animation: beam .7s ease-in-out; }
+@keyframes beam { to { top: 100%; } }
+.hit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; } .hit .pa { border-radius: 16px; } .hit .pc { font-size: 12.5px; } .hit .pc b { font-size: 13px; }
+.scr h5 { font-size: 16px; letter-spacing: -.02em; }
 
-    .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; color: var(--sub); }
-    .meta span b { color: var(--text); font-weight: 600; }
+.my { display: flex; flex-direction: column; } .my .wide { margin-top: 10px; } .my .id { margin: auto 0; text-align: center; } .my .id p { color: var(--sub); font-size: 14.5px; margin-top: 6px; }
+.av { width: 84px; height: 84px; border-radius: 26px; margin: 0 auto 16px; display: grid; place-items: center; color: #fff; font-size: 27px; }
+.my .id code { display: block; margin-top: 10px; font: 600 13px var(--mono); color: var(--bad); }
+#appB { background: light-dark(#eaf7ef, #0c2115); } #appB .scr { inset: 0; padding-bottom: 34px; }
 
-    /* stats */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
-    .stat { background: var(--card); border-radius: var(--radius); padding: 18px; }
-    .stat .n { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
-    .stat { position: relative; overflow: hidden; }
-    .stat::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--grad); opacity: .85; }
-    .stat .n small { font-size: 15px; color: var(--faint); font-weight: 600; }
-    .stat .l { font-size: 13px; color: var(--sub); margin-top: 2px; line-height: 1.45; }
+.pull { touch-action: none; cursor: grab; margin: -50px -16px 0; padding: 50px 16px 0; user-select: none; -webkit-user-select: none; }
+.pull .ptr { height: 0; display: grid; place-items: center; overflow: hidden; } .pull .hd { min-height: 34px; }
+.rf { width: 40px; height: 40px; display: grid; place-items: center; color: var(--tint-ink); margin-right: -8px; }
+.spin { width: 21px; height: 21px; border-radius: 50%; border: 2.6px solid var(--fill); border-top-color: var(--tint); animation: spin .8s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+.msg { font-size: 13.5px; line-height: 1.45; color: var(--sub); margin: 4px 0 10px; }
+.msg.warn { background: light-dark(#fff0d1, #3e2d08); color: light-dark(#6f4300, #ffdc95); border-radius: 12px; padding: 9px 12px; }
+.rk li { display: grid; grid-template-columns: 18px 38px 1fr auto; gap: 11px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 650; font-size: 15px; } .rk li:first-child { border: 0; }
+.rk i { height: 38px; border-radius: 12px; } .rk span { color: var(--sub); font-weight: 500; font-size: 13px; } .old { opacity: .6; }
+.err { text-align: center; padding-top: 90px; display: grid; justify-items: center; gap: 8px; } .err svg { width: 46px; height: 46px; color: var(--bad); }
+.tap { position: absolute; z-index: 12; width: 38px; height: 38px; margin: -19px; border-radius: 50%; background: rgb(20 40 90 / .34); border: 2px solid rgb(255 255 255 / .8); pointer-events: none; opacity: 0; transition: left .7s var(--settle), top .7s var(--settle), opacity .25s, scale .15s; }
 
-    /* sections */
-    section { padding: 36px 0 8px; }
-    .sec-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0 4px 12px; }
-    .sec-head { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin: 0 4px 16px; }
+/* 편집기 */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border-radius: 14px; background: var(--fill); }
+.seg button { min-height: 42px; border-radius: 11px; font-size: 14.5px; font-weight: 600; color: var(--sub); white-space: nowrap; transition: background .25s; }
+.seg button[aria-pressed=true] { background: light-dark(#fff, #5c5c63); color: var(--ink); box-shadow: 0 2px 7px rgb(0 0 0 / .13); }
+.what { margin: 22px 0 16px; } .what p { color: var(--sub); margin-top: 6px; } .what .try { color: var(--tint-ink); font-weight: 650; }
+.xc { border-radius: 22px; overflow: hidden; background: #1b1d24; color: #e6e7ec; }
+.xc-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 10px 9px 20px; background: #262932; font-size: 14px; font-weight: 600; color: #c3c5d0; }
+.xc-h .seg { background: #15171d; width: 212px; flex: none; } .xc-h .seg button { min-height: 38px; font-size: 13.5px; color: #b3b6c2; } .xc-h .seg [aria-pressed=true] { background: #454a59; color: #fff; }
+.xc pre { font: 500 13.5px/1.62 var(--mono); letter-spacing: 0; padding: 14px 0; overflow-x: auto; height: 332px; counter-reset: n; } .xc pre code { font: inherit; display: block; width: max-content; min-width: 100%; }
+.ln { display: block; padding: 0 20px 0 52px; position: relative; border-left: 3px solid transparent; white-space: pre; transition: background .3s; } .ln::before { counter-increment: n; content: counter(n); position: absolute; left: 0; width: 34px; text-align: right; color: #747988; font-size: 12px; }
+.ln.hot { background: rgb(74 140 255 / .22); border-color: #5ea3ff; }
+.k { color: #ff8fc4; } .t { color: #8fd6ea; } .s { color: #ff9d8a; } .n { color: #d9c97c; }
+.con { border-top: 1px solid #343845; padding: 11px 20px; height: 82px; font: 500 13px/1.55 var(--mono); letter-spacing: 0; color: #aeb2c0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; } .con p:last-child { color: #fff; }
 
-    .card { background: var(--card); border-radius: var(--radius); padding: 24px; margin-bottom: 14px; }
+/* ── Swift 전환 ── */
+.fromto { font-size: clamp(68px, 13.6vw, 176px); line-height: 1; font-weight: 850; letter-spacing: -.07em; color: var(--tint-ink); display: flex; align-items: center; gap: .16em; margin-top: clamp(24px, 3vw, 40px); white-space: nowrap; }
+.fromto s { text-decoration: none; color: light-dark(#a7aab6, #5d606b); } .fromto svg { width: .5em; height: .5em; stroke-width: 2.4; color: light-dark(#a7aab6, #5d606b); }
+.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(24px, 3.4vw, 48px); margin-top: clamp(24px, 3vw, 40px); }
+.points li { color: var(--sub); } .points b { display: block; color: var(--ink); font-weight: 680; font-size: 18px; letter-spacing: -.02em; margin-bottom: 4px; }
+.act { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 22px; }
 
-    /* strengths */
-    .fit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .fit .card { margin: 0; }
-    .fit h3 { font-size: 16px; margin-bottom: 6px; letter-spacing: -0.02em; }
-    .fit p { font-size: 14px; color: var(--sub); }
-    .fit .ic, .showcase .ic { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 8px; background: var(--grad); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; margin-bottom: 14px; cursor: help; }
+/* ── 모듈 ── */
+.mod { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 30px 0 6px; }
+.kv strong { display: block; font-size: clamp(44px, 5.4vw, 68px); line-height: 1; letter-spacing: -.055em; font-weight: 850; }
+.kv span { color: var(--sub); font-size: 15px; display: block; margin-top: 8px; }
+.stack { display: grid; gap: 12px; }
+.lay { width: 100%; text-align: left; border-radius: 26px; padding: 18px; background: var(--lc); color: var(--lt); transition: opacity .3s, transform .6s var(--spring); }
+.lay[aria-pressed=true] { transform: scale(1.018); box-shadow: 0 0 0 3px var(--group), 0 0 0 5px var(--ink); }
+.lay > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: 17px; }
+.lay em { font-style: normal; font-weight: 550; font-size: 14px; }
+.lay div { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.lay i { font-style: normal; font-weight: 650; font-size: 14px; height: 44px; border-radius: 13px; background: var(--lb); display: grid; place-items: center; }
+.say { min-height: 3.4em; margin-top: 16px; color: var(--sub); }
 
-    /* company */
-    .company { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
-    .company h3 { font-size: 20px; letter-spacing: -0.02em; }
-    .company .when { color: var(--faint); font-size: 14px; font-variant-numeric: tabular-nums; }
-    .company-desc { color: var(--sub); font-size: 14.5px; margin-top: 4px; }
+/* ── Maplay ── */
+.may { background: #16171c; color: #f3f3f7; }
+.may .lede, .may .note { color: #b6b7c2; } .may .lede b { color: #fff; }
+.may :focus-visible { outline-color: #cbbfff; }
+.may-h { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+.may-h img { border-radius: 20px; width: 100%; height: auto; box-shadow: 0 0 0 1px #34353e, 0 40px 60px -30px #000; }
+.sys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(36px, 5vw, 64px); }
+.sys li { background: #24252d; border-radius: 28px; padding: 18px 20px 22px; }
+.sys b { display: block; font-size: 17.5px; letter-spacing: -.02em; margin-top: 16px; }
+.sys p { color: #b6b7c2; font-size: 15px; margin-top: 3px; }
+.sys figure { height: 148px; border-radius: 18px; display: grid; place-items: center; overflow: hidden; position: relative; font-size: 13.5px; font-weight: 600; }
+.g1 { background: linear-gradient(150deg, #7c6be0, #4a3a9c); } .g2 { background: linear-gradient(160deg, #293a67, #131b33); } .g3 { background: linear-gradient(150deg, #3f97f5, #1a4fb8); }
+.w-home { display: grid; grid-template-columns: repeat(4, 30px); gap: 9px; }
+.w-home i { height: 30px; border-radius: 9px; background: rgb(255 255 255 / .24); }
+.w-home i:first-child { grid-area: span 2 / span 2; height: 69px; border-radius: 17px; background: #fff; }
+.w-lock { text-align: center; } .w-lock strong { display: block; font-size: 47px; font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.w-lock span { display: flex; gap: 8px; justify-content: center; margin-top: 13px; }
+.w-lock i { width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .28); } .w-lock i:last-child { width: 78px; border-radius: 11px; background: #fff; }
+.bub { background: rgb(255 255 255 / .95); color: #1c1d22; border-radius: 99px; padding: 11px 17px; display: flex; gap: 9px; align-items: center; }
+.menu { background: rgb(255 255 255 / .95); color: #1c1d22; border-radius: 15px; width: 176px; }
+.menu span { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; } .menu span + span { border-top: 1px solid #d9d9e0; }
+.may .pill { background: #393a45; color: #fff; }
 
-    /* case cards */
-    .case { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 22px; }
-    .case-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
-    .case h4 { font-size: 17.5px; letter-spacing: -0.02em; }
-    .case .when { color: var(--faint); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; vertical-align: 2px; }
-    .badge.sub { background: color-mix(in srgb, var(--faint) 16%, transparent); color: var(--sub); }
-    .result { margin: 12px 0 14px; padding: 12px 14px 12px 16px; border-radius: 12px; background: var(--accent-soft); font-size: 14.5px; border-left: 3px solid #2457d6; }
-    .result b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .grid2 { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; font-size: 14.5px; }
-    .grid2 dt { color: var(--faint); font-weight: 600; font-size: 13.5px; padding-top: 1px; }
-    .grid2 dd ul { padding-left: 16px; }
-    .grid2 dd li { margin-bottom: 4px; }
-    .grid2 dd li::marker { color: var(--faint); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .tags span { font-size: 12.5px; padding: 3px 10px; border-radius: 8px; background: var(--bg); color: var(--sub); }
-    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--bg); padding: 1px 5px; border-radius: 5px; }
+/* ── 앱 목록 ── */
+.dnf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 36px; overflow: hidden; background: #0d5f5a; color: #fff; margin-top: clamp(32px, 4vw, 52px); }
+.dnf > div:first-child { padding: clamp(26px, 4vw, 56px); align-self: center; }
+.dnf strong { display: block; font-size: clamp(56px, 7.4vw, 98px); line-height: .95; letter-spacing: -.06em; font-weight: 850; }
+.dnf p { margin: 14px 0 22px; color: #d2f0ed; } .dnf .pill { background: #fff; color: #0b4a46; } .dnf :focus-visible { outline-color: #fff; }
+.shots { display: flex; gap: 16px; justify-content: center; align-items: flex-start; padding: 44px 20px 0; height: 400px; }
+.shots img { width: 172px; height: auto; border-radius: 24px; box-shadow: 0 0 0 5px #0a0b0c, 0 26px 40px -14px rgb(0 0 0 / .6); }
+.shots img:nth-child(1) { margin-top: 56px; } .shots img:nth-child(3) { margin-top: 104px; }
+.rows { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.rows li { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row-i { width: 66px; height: 66px; border-radius: 26%; display: grid; place-items: center; color: #fff; font-size: 21px; }
+.rows b { display: block; font-size: 17px; letter-spacing: -.02em; line-height: 1.35; } .rows p { color: var(--sub); font-size: 14.5px; line-height: 1.45; margin-top: 2px; }
+.rows .pill { min-height: 44px; padding: 0 18px; color: light-dark(#0a46ba, #8cc0ff); font-weight: 750; font-size: 15px; }
 
-    /* state table (던파OFF) */
-    .states { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
-    .states th, .states td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .states th { color: var(--faint); font-weight: 600; font-size: 12.5px; }
-    .states td:first-child { font-weight: 600; white-space: nowrap; }
-    .table-scroll { overflow-x: auto; }
+/* ── 경력 · 기술 ── */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); }
+.set { background: var(--card); border-radius: 26px; padding: 4px 22px; margin-top: 24px; }
+.set li { padding: 16px 0; border-top: 1px solid var(--line); } .set li:first-child { border: 0; }
+.set b { font-weight: 680; } .set p { color: var(--sub); font-size: 15px; }
+.set .d { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 14px; } .set .d span { color: var(--sub); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.end { background: linear-gradient(100deg, #0a2a7d, #0d3fb3 55%, #1c62e4); color: #fff; padding-bottom: 150px; }
+.end p { max-width: 36em; margin-top: 18px; font-size: 17px; } .end :focus-visible { outline-color: #fff; }
+.end .mail { display: inline-block; padding-block: 6px; margin-top: 34px; font-size: clamp(25px, 5vw, 62px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; overflow-wrap: normal; }
 
-    /* skills */
-    .skills { display: grid; grid-template-columns: 130px 1fr; gap: 0; }
-    .skills > div { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-    .skills > div:nth-last-child(-n+2) { border-bottom: 0; }
-    .skills .k { color: var(--faint); font-weight: 600; font-size: 13.5px; }
-    .skills .lv { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--accent); margin-left: 4px; }
+/* ── 시트 ── */
+.sheet {
+  position: fixed; inset: auto 0 0; margin: 0 auto; width: min(720px, 100%); max-width: none; max-height: min(88dvh, 860px); border: 0; border-radius: 36px 36px 0 0; overflow: hidden;
+  background: var(--card); color: var(--ink); translate: 0 calc(100% + var(--y, 0px)); transition: translate .5s var(--settle), overlay .5s allow-discrete, display .5s allow-discrete;
+}
+.sheet[open] { display: flex; flex-direction: column; translate: 0 var(--y, 0px); }
+@starting-style { .sheet[open] { translate: 0 100%; } }
+.sheet.drag { transition: none; }
+.sheet::backdrop { background: rgb(0 0 0 / 0); transition: background .4s, overlay .5s allow-discrete, display .5s allow-discrete; }
+.sheet[open]::backdrop { background: rgb(0 0 0 / .46); }
+@starting-style { .sheet[open]::backdrop { background: rgb(0 0 0 / 0); } }
+.grab { flex: none; padding: 10px 24px 6px; touch-action: none; cursor: grab; }
+.grab::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 9px; background: light-dark(#c5c5cc, #5a5a60); margin: 0 auto 12px; }
+.grab div { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.grab button { width: 44px; height: 44px; border-radius: 50%; background: var(--fill); display: grid; place-items: center; flex: none; }
+.sheet section { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px calc(36px + env(safe-area-inset-bottom, 0px)); }
+.sheet h4 { font-size: 16px; margin: 24px 0 6px; } .sheet p, .sheet li { color: var(--sub); }
+.sheet section li { padding-left: 17px; position: relative; margin-bottom: 7px; } .sheet section li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--tint); }
+.sheet code { font: 500 .88em var(--mono); }
+.big { font-size: 19px; line-height: 1.5; color: var(--ink) !important; font-weight: 650; letter-spacing: -.02em; }
+.tech { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; } .pics img { border-radius: 14px; height: auto; }
 
-    .timeline { list-style: none; }
-    .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-    .timeline li:last-child { border-bottom: 0; }
-    .timeline .when { color: var(--faint); font-variant-numeric: tabular-nums; }
-
-
-    footer { padding: 48px 0 64px; text-align: center; color: var(--sub); font-size: 14px; }
-    footer .cta { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: var(--grad); color: #fff; font-weight: 600; box-shadow: 0 10px 24px -10px rgba(37, 87, 214, .7); }
-    footer .cta:hover { text-decoration: none; opacity: .9; }
-
-    @media screen and (max-width: 720px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .fit { grid-template-columns: 1fr; }
-      .grid2 { grid-template-columns: 1fr; gap: 2px; }
-      .grid2 dt { margin-top: 8px; }
-      .skills { grid-template-columns: 1fr; }
-      .skills .k { border-bottom: 0 !important; padding-bottom: 0; }
-      .timeline li { grid-template-columns: 1fr; gap: 0; }
-      .bar nav { display: none; }
-      .card { padding: 20px 18px; }
-      .hero { padding-top: 40px; }
-    }
-    .print-head, .print-only { display: none; }
-    @page {
-      size: A4; margin: 15mm 17mm 17mm;
-      @bottom-center { content: "- " counter(page) " -"; font-family: "Pretendard Variable", -apple-system, sans-serif; font-size: 8pt; color: #8a8a8a; }
-    }
-    /* PDF 전용: 문서형 이력서 레이아웃 */
-    @media print {
-      :root, [data-theme="dark"] {
-        --bg: #ffffff; --card: #ffffff; --text: #111111; --sub: #333333; --faint: #767676; --line: #e3e3e3;
-        --accent: #111111; --accent-soft: transparent; --rule: #bdbdbd; --fill: #f4f4f4;
-      }
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: normal !important; }
-      *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
-      body { background: #fff; color: var(--text); font-size: 9.2pt; line-height: 1.6; }
-      a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-      .bar, footer, .no-print, .web-shots, .sc-shots, .sec-title, .badge, .meta, .hero-id, .hero h1, .hero .lead, .lead-note, .story { display: none !important; }
-      .print-only { display: block; }
-      .wrap { max-width: none; padding: 0; }
-
-      /* 순서: 머리글 → 소개 → 강점 → 경력 → 프로젝트 → 학력 → 기술 */
-      main { display: flex; flex-direction: column; }
-      .hero { display: contents; }
-      .print-head { order: 0; }
-      .hero-grid { order: 1; }
-      #career { order: 3; }
-      #side { order: 4; }
-      #edu { order: 5; }
-      .hero > .sec-head, .hero-skills { order: 6; }
-      #fit { order: 2; }
-
-      /* 머리글 */
-      .print-head { display: block; position: relative; min-height: 92pt; padding-right: 82pt; }
-      .ph-photo { position: absolute; top: 0; right: 0; width: 69pt; height: 92pt; object-fit: cover; }
-      .ph-name b { display: block; font-size: 23pt; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
-      .ph-name span { display: block; font-size: 11pt; margin-top: 2pt; }
-      .ph-contact { margin-top: 8pt; font-size: 9pt; color: var(--sub); }
-      .ph-contact span + span::before { content: " · "; }
-
-      /* 소개 */
-      .hero-grid { margin-top: 15pt; }
-      .print-intro b { display: block; font-size: 11.5pt; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 5pt; }
-      .print-intro p { font-size: 9.2pt; color: var(--sub); }
-      .result b { background: none !important; color: inherit !important; -webkit-text-fill-color: currentColor; }
-
-      /* 섹션 제목 */
-      section { padding: 0; }
-      .sec-head {
-        font-size: 10.5pt; font-weight: 700; letter-spacing: -0.02em; margin: 14pt 0 7pt; padding-top: 10pt;
-        border-top: 1px solid var(--line); break-after: avoid; page-break-after: avoid;
-      }
-      .sec-head[data-print] { font-size: 0; }
-      .sec-head[data-print]::before { content: attr(data-print); font-size: 10.5pt; }
-      .sec-head[data-total] { display: flex; justify-content: space-between; align-items: baseline; }
-      .sec-head[data-total]::after { content: attr(data-total); font-size: 9pt; font-weight: 600; }
-
-      /* 회사 · 프로젝트 머리줄 */
-      .card { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 12pt; }
-      .card:last-child { margin-bottom: 0; }
-      .card.compact { break-inside: avoid; }
-      .company, #side .card > .case-top {
-        background: var(--fill); padding: 5pt 8pt; align-items: baseline; break-inside: avoid; break-after: avoid;
-      }
-      .company h3, #side .card > .case-top h4 { font-size: 11.5pt !important; font-weight: 700; letter-spacing: -0.02em; }
-      .company h3 .role { font-size: 9pt; font-weight: 400; color: #555; margin-left: 5pt; }
-      .company h3 .role .sep { display: none; }
-      .company .when, .case .when, #side .case-top .when { font-size: 8.8pt; color: #555; padding-right: 1pt; }
-
-      /* 머리줄 아래 본문: 왼쪽 세로선으로 묶음 */
-      .card > .company-desc, .card > .result, .card > .grid2, .card > .tags, .card > .showcase, .card > .table-scroll {
-        border-left: 2px solid var(--rule); padding-left: 10pt; margin: 0 !important; padding-top: 5pt; border-radius: 0;
-      }
-      .card > .company + *, .card > .case-top + * { margin-top: 7pt !important; }
-      .company-desc { font-size: 9.2pt; color: var(--sub); }
-      .company-desc b { font-weight: 600; }
-
-      .case { border-top: 0; border-left: 2px solid var(--rule); margin-top: 9pt; padding: 0 0 0 10pt; }
-      .case-top { break-after: avoid; }
-      .case h4 { font-size: 10pt; font-weight: 700; }
-      .result { background: none; border: 0; border-radius: 0; padding: 0; margin: 2pt 0 0; font-size: 9pt; color: #444; break-after: avoid; }
-      .card > .result { border-left: 2px solid var(--rule); padding: 5pt 0 0 10pt; }
-      .result b { font-weight: 600; color: var(--text) !important; }
-
-      .grid2 { grid-template-columns: 62pt 1fr; gap: 0 10pt; font-size: 9.2pt; margin-top: 3pt !important; }
-      .grid2 dt { font-size: 8.5pt; font-weight: 600; color: var(--faint); padding: 5pt 0 0; }
-      .grid2 dd { padding: 4pt 0 5pt; border-bottom: 1px solid var(--line); }
-      .grid2 dd:last-child { border-bottom: 0; padding-bottom: 0; }
-      .grid2 dd ul { padding-left: 11pt; }
-      .grid2 dd li { margin-bottom: 1pt; break-inside: avoid; }
-      .grid2 b { font-weight: 600; }
-      code { background: none; padding: 0; font-size: .92em; }
-      .tags { gap: 3pt; margin-top: 5pt; break-inside: avoid; }
-      .case:not(:has(.result)) { break-inside: avoid; }
-      .tags span { font-size: 7.8pt; padding: 1pt 5pt; border-radius: 3pt; background: var(--fill); color: #444; }
-
-      /* 던파OFF 본문 */
-      .showcase { display: block; }
-      .showcase p { font-size: 9.2pt; color: var(--sub); }
-      .showcase p b { font-weight: 600; }
-      .showcase h3 { font-size: 9.5pt !important; margin: 5pt 0 1pt !important; }
-      .table-scroll { overflow: visible; break-inside: avoid; }
-      .states { font-size: 8.8pt; margin: 0; }
-      .states th, .states td { padding: 3.5pt 6pt 3.5pt 0; }
-      .states th { font-size: 8.3pt; }
-      .states td:first-child { font-weight: 600; }
-      .states tr { break-inside: avoid; }
-
-      /* 기술 */
-      .hero-skills { border-left: 2px solid var(--rule); padding-left: 10pt; margin: 0; }
-      .skills { grid-template-columns: 72pt 1fr; }
-      .skills > div { padding: 3.5pt 0; font-size: 9.2pt; break-inside: avoid; }
-      .skills .k { font-size: 8.5pt; border-bottom: 0; padding-top: 4.5pt; }
-      .skills .lv { font-size: 8pt; font-weight: 500; color: var(--faint); margin-left: 3pt; }
-
-      /* 강점 */
-      .fit { display: block; }
-      .fit .card { border-left: 2px solid var(--rule); padding: 0 0 6pt 10pt; margin: 0; break-inside: avoid; }
-      .fit .card:last-child { padding-bottom: 0; }
-      .fit .ic { display: none; }
-      .fit h3 { font-size: 9.8pt; margin: 0; }
-      .fit p { font-size: 9.2pt; color: var(--sub); }
-    }
-  </style>
+@media (max-width: 900px) {
+  .hero { background: linear-gradient(180deg, #0a2a7d 0%, #0d3fb3 46%, #1f6bf0 78%, #6fb4ff 100%); padding-bottom: 72px; }
+  .swoop { inset: auto 0 0; height: 60%; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+  h1 { font-size: min(11.6vw, 72px); }
+  .hero-g, .mod, .may-h, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
+  .hero-g { gap: 48px; }
+  .sim { grid-template: "a" auto "p" auto "c" auto / minmax(0, 1fr); gap: 22px; } .what { margin-bottom: 0; } #knob { margin-top: 14px; } .points { grid-template-columns: minmax(0, 1fr); }
+  .sys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots { padding-top: 6px; height: 340px; }
+}
+@media (max-width: 560px) {
+  .seg button { font-size: 13.5px; letter-spacing: -.03em; }
+  .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; }
+  .shots { gap: 10px; padding-inline: 14px; height: 262px; } .shots img { width: 31%; border-radius: 16px; box-shadow: 0 0 0 4px #0a0b0c; } .shots img:nth-child(1) { margin-top: 26px; } .shots img:nth-child(3) { margin-top: 52px; }
+  .sys { gap: 10px; } .sys li { padding: 10px 10px 16px; border-radius: 24px; } .sys b, .sys p { padding-inline: 5px; } .sys b { font-size: 16px; } .sys p { font-size: 14px; } .sys figure { height: 122px; }
+  .w-home { grid-template-columns: repeat(4, 24px); gap: 7px; } .w-home i { height: 24px; border-radius: 7px; } .w-home i:first-child { height: 55px; border-radius: 13px; }
+  .w-lock strong { font-size: 38px; } .menu { width: 128px; } .menu span { padding: 8px 11px; } .bub { padding: 10px 12px; font-size: 13px; }
+  .rows li { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; } .row-i { width: 58px; height: 58px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home > *, .dock { animation: pop 1s var(--spring) backwards; animation-delay: calc(var(--d, 0) * 55ms + 120ms); }
+  .bar i { animation: fill 1.5s .55s var(--settle) backwards; }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+  @keyframes fill { from { transform: scaleX(.05); } }
+}
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; } }
+@media print { .tabs, .top div { display: none; } }
+</style>
 </head>
 <body>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top">김지민</a>
-    <nav>
-      <a href="#skills">기술</a>
-      <a href="#fit">강점</a>
-      <a href="#career">경력</a>
-      <a href="#side">사이드 프로젝트</a>
-    </nav>
-    <div class="bar-actions">
-      <a class="pdf-btn" href="resume.pdf" download="김지민_iOS_이력서.pdf" aria-label="PDF 이력서 다운로드">PDF <span aria-hidden="true">↓</span></a>
-      <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 12.500V6a1.700 1.700 0 0 1 3.400 0v5l4.600.9a2.500 2.500 0 0 1 2 2.700l-.4 3a4 4 0 0 1-4 3.400h-2.200a4 4 0 0 1-3.200-1.600L5.500 14.600a1.600 1.600 0 0 1 2.500-2zM5.800 8.500a5 5 0 1 1 9.800 0"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.600" height="6.600" rx="2"/><rect x="13.400" y="4" width="6.600" height="6.600" rx="2"/><rect x="4" y="13.400" width="6.600" height="6.600" rx="2"/><rect x="13.400" y="13.400" width="6.600" height="6.600" rx="2"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.500" y="7.500" width="17" height="12" rx="2.600"/><path d="M9 7.500V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v1.500M3.500 12.500h17"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2.600"/><path d="m4.500 7.500 7.500 6 7.500-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 5.500A2 2 0 0 1 8 3.500h5.500L18 8v10.500a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM13.500 3.500V8H18M9 12.500h6M9 16h4"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M3.500 8V6A2.500 2.500 0 0 1 6 3.500h2M16 3.500h2A2.500 2.500 0 0 1 20.500 6v2M20.500 16v2a2.500 2.500 0 0 1-2.500 2.500h-2M8 20.500H6A2.500 2.500 0 0 1 3.500 18v-2M8.500 9v1.500M15.500 9v1.500M12.200 9v4h-1M9 15.700a4.500 4.500 0 0 0 6 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.500 12.500 4.300 4.300 8.700-9.300"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.500 9.500a12.500 12.500 0 0 1 4.300-2.700M20.500 9.500A12.500 12.500 0 0 0 11 6M6.500 13a8 8 0 0 1 4-2.200M17.500 13a8 8 0 0 0-1.700-1.300M9.500 16.200a3.800 3.800 0 0 1 4.600-.2M12 19.300v.1M4.500 4l15 16"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h8.500v3.500M16.500 12v2.500"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3.500 7.500 4.200v8.600L12 20.500l-7.500-4.200V7.700zM4.700 7.800 12 12l7.300-4.200M12 12v8.300"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M19.500 4.500 9 15M19.500 4.500h-4L6.500 13.500l4 4 9-9zM5 15.500l3.500 3.500M6.500 17.500l-2.500 2.500"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.500 8.500h13l1 10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></symbol>
+  <symbol id="i-three" viewBox="0 0 24 24"><rect x="3.500" y="8" width="11" height="12.500" rx="2.600"/><path d="M7 5.500h7.500A2.500 2.500 0 0 1 17 8v9.500M10.500 3.500H17A3.500 3.500 0 0 1 20.500 7v7.500"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 11v8.500h14V11M3.500 9 5.500 4.500h13l2 4.500a2.800 2.800 0 0 1-5.600.3 2.900 2.900 0 0 1-5.800 0A2.800 2.800 0 0 1 3.500 9zM10 19.500V15h4v4.500"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="3" width="11" height="18" rx="2.800"/><path d="M10.800 18h2.400"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M19.800 7.200a5 5 0 0 1-6.600 6.200l-5.700 5.700a1.900 1.900 0 0 1-2.700-2.700l5.700-5.700a5 5 0 0 1 6.300-6.500L13.800 7.200l3 3z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.500 15.500 4.500 4.500"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M4 9V6.500A2.500 2.500 0 0 1 6.500 4H9M15 4h2.500A2.500 2.500 0 0 1 20 6.500V9M20 15v2.500a2.500 2.500 0 0 1-2.500 2.500H15M9 20H6.500A2.500 2.500 0 0 1 4 17.500V15"/><circle cx="12" cy="12" r="3.200"/></symbol>
+  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M5 20v-7h4v7M10 20V5h4v15M15 20V10h4v10M3.500 20h17"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4h-4"/></symbol>
+  <symbol id="p-lamp" viewBox="0 0 100 100"><path d="M50 34v50" stroke="#6b5a4a" stroke-width="3.500"/><ellipse cx="50" cy="87" rx="17" ry="4.500" fill="#54463a"/><path d="M36 12h28l10 26H26z" fill="var(--c)"/><path d="M57 12h7l10 26H61z" opacity=".12"/><path d="M36 12h6l-6 26H26z" fill="#fff" opacity=".28"/></symbol>
+  <symbol id="p-chair" viewBox="0 0 100 100"><path d="m27 85 6-22M73 85l-6-22" stroke="#6b4b32" stroke-width="4.500" stroke-linecap="round"/><path d="M24 28c0-9 6-14 14-14h24c8 0 14 5 14 14v28H24z" fill="var(--c)"/><path d="M62 14c8 0 14 5 14 14v28H65V28c0-6-1-10-3-14z" opacity=".13"/><rect x="17" y="45" width="66" height="21" rx="9" fill="var(--c)"/><path d="M17 57h66a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9z" opacity=".16"/><rect x="25" y="43" width="50" height="8" rx="4" fill="#fff" opacity=".28"/></symbol>
+  <symbol id="p-bag" viewBox="0 0 100 100"><path d="M36 42V28a14 14 0 0 1 28 0v14" fill="none" stroke="#5a4632" stroke-width="4.500"/><path d="M22 36h56l5 44a6 6 0 0 1-6 7H23a6 6 0 0 1-6-7z" fill="var(--c)"/><path d="M67 36h11l5 44a6 6 0 0 1-6 7h-8z" opacity=".12"/><rect x="39" y="55" width="20" height="12" rx="2.500" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 100 100"><path d="M66 43h7a12 12 0 0 1 0 24h-8" fill="none" stroke="var(--c)" stroke-width="7"/><path d="M22 32h48v38a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z" fill="var(--c)"/><path d="M58 32h12v38a14 14 0 0 1-14 14h-5c6-4 7-9 7-14z" opacity=".13"/><ellipse cx="46" cy="32" rx="24" ry="6.500" fill="#fff" opacity=".7"/><ellipse cx="46" cy="33" rx="19" ry="4.300" fill="#5b3a25"/></symbol>
+  <symbol id="p-head" viewBox="0 0 100 100"><path d="M23 60V48a27 27 0 0 1 54 0v12" fill="none" stroke="var(--c)" stroke-width="8"/><rect x="30" y="55" width="9" height="28" rx="4.500" fill="#23252c"/><rect x="61" y="55" width="9" height="28" rx="4.500" fill="#23252c"/><rect x="13" y="53" width="20" height="32" rx="10" fill="var(--c)"/><rect x="67" y="53" width="20" height="32" rx="10" fill="var(--c)"/><rect x="77" y="53" width="10" height="32" rx="5" opacity=".14"/></symbol>
+  <symbol id="p-shoe" viewBox="0 0 100 100"><path d="M11 68c0-13 4-28 8-31 5 5 13 5 18-1l23 19c8 6 27 4 29 15v3H11z" fill="var(--c)"/><path d="M11 68c0-13 4-28 8-31 2 2 4 3 7 3-3 8-4 20-4 30z" opacity=".14"/><path d="M9 69h80c4 0 4 12-4 12H16c-5 0-7-5-7-12z" fill="#fff"/><path d="M9 75h81c0 3-1 6-5 6H16c-4 0-6-3-7-6z" fill="#c9ced8"/><path d="m41 42-6 7M48 48l-6 7M55 53l-6 7" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></symbol>
+  <symbol id="p-plant" viewBox="0 0 100 100"><path d="M50 64C48 42 38 30 20 28c2 21 13 32 30 36z" fill="#3c8f5a"/><path d="M50 64c2-27 14-39 31-39-2 23-14 35-31 39z" fill="#57ad74"/><path d="M50 64C43 43 45 23 52 9c8 15 8 36-2 55z" fill="#2f7a4a"/><path d="M31 60h38l-5 26a4 4 0 0 1-4 3H40a4 4 0 0 1-4-3z" fill="var(--c)"/><path d="M59 60h10l-5 26a4 4 0 0 1-4 3h-5z" opacity=".13"/></symbol>
+  <symbol id="p-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="37" fill="var(--c)"/><circle cx="50" cy="50" r="29.500" fill="#fff"/><path d="M50 32v18l12 8" fill="none" stroke="#20242e" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 23v4M50 73v4M23 50h4M73 50h4" stroke="#8b92a3" stroke-width="3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10.500v3M8 7v10M12 4v16M16 8v8M20 10.500v3"/></symbol>
+</svg>
+
+<header class="hero" id="home">
+  <svg class="swoop" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="a" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0f49c4"/><stop offset="1" stop-color="#94ccff"/></linearGradient>
+      <linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0b379e"/><stop offset="1" stop-color="#4590ff"/></linearGradient>
+      <linearGradient id="c" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#08297a"/><stop offset="1" stop-color="#1c5fe0"/></linearGradient>
+    </defs>
+    <path fill="url(#a)" d="M560 900C900 850 1180 560 1230 0h210v900z"/>
+    <path fill="url(#b)" d="M380 900c420-20 800-250 1060-690v690z"/>
+    <path fill="url(#c)" d="M60 900c520 30 1010-120 1380-430v430z"/>
+  </svg>
+  <div class="in">
+    <div class="top">
+      <b>김지민</b>
+      <div>
+        <a class="pill glass" href="resume.pdf" download="김지민_iOS_이력서.pdf">이력서 PDF</a>
+        <button class="pill glass round" id="theme" aria-label="밝은 화면과 어두운 화면 전환"><svg class="ico"><use href="#i-theme"/></svg></button>
+      </div>
+    </div>
+    <div class="hero-g">
+      <div>
+        <h1>커머스 앱 6년,<br>출시부터 운영까지</h1>
+        <p class="hero-p">7년 차 iOS 개발자 김지민입니다. Qoo10 통합 앱의 Swift 비중을 5%에서 98%로 올렸고, 쇼핑 앱 3종 출시를 맡았습니다. 지금은 SwiftUI로 Maplay iOS 앱을 만들고 있습니다.</p>
+        <div class="hero-b"><a class="pill solid" href="#demo">직접 만져 보기</a><a class="pill glass" href="mailto:jie88min@naver.com">메일 보내기</a></div>
+      </div>
+      <nav class="phone" aria-label="프로젝트 바로가기">
+        <div class="screen">
+          <div class="status" aria-hidden="true"><span id="clock">9:41</span><i></i>
+            <svg viewBox="0 0 52 16" fill="#fff"><rect y="9" width="3.500" height="5" rx="1"/><rect x="5" y="6.500" width="3.500" height="7.500" rx="1"/><rect x="10" y="4" width="3.500" height="10" rx="1"/><rect x="15" y="1.500" width="3.500" height="12.500" rx="1"/><rect x="24.500" y="2" width="23" height="12" rx="3.800" fill="none" stroke="#fff" stroke-opacity=".6"/><rect x="26.500" y="4" width="17" height="8" rx="2.200"/><path d="M49.300 6v4c1-.3 1.700-1.100 1.700-2s-.7-1.700-1.700-2z"/></svg></div>
+          <div class="home">
+            <a class="wid m" href="#swift" style="--d:0"><p><strong>98%</strong><small>Qoo10 통합 앱<br>Swift 비중</small></p><span class="bar"><i></i></span></a>
+            <a class="wid s" href="#modules" style="--d:2"><small>Maplay iOS</small><strong>25</strong><span class="dots" id="dots" aria-hidden="true"></span><small>모듈</small></a>
+            <a class="app" href="#demo" data-go="2" style="--d:3"><span class="c-green"><svg class="ico"><use href="#i-face"/></svg></span>Face ID</a>
+            <a class="app" href="#demo" data-go="3" style="--d:4"><span class="c-blue"><svg class="ico"><use href="#i-wifi"/></svg></span>장애 대응</a>
+            <a class="app" href="#maplay" style="--d:5"><span class="c-violet"><svg class="ico"><use href="#i-cube"/></svg></span>Maplay</a>
+            <a class="app" href="#apps" style="--d:6"><span class="c-teal"><svg class="ico"><use href="#i-sword"/></svg></span>던파OFF</a>
+            <a class="wid s t" href="#apps" style="--d:7"><small>던파OFF</small><strong>45만+</strong><small>웹·앱 월간 사용자</small></a>
+            <a class="wid s w" href="#apps" style="--d:8"><small>쇼핑 앱</small><strong>3종</strong><small>출시</small></a>
+          </div>
+          <div class="dock glass" style="--d:9">
+            <a class="app" href="#apps" aria-label="앱 목록"><span class="c-sky"><svg class="ico"><use href="#i-apps"/></svg></span></a>
+            <a class="app" href="#career" aria-label="경력"><span class="c-ink"><svg class="ico"><use href="#i-case"/></svg></span></a>
+            <a class="app" href="resume.pdf" download="김지민_iOS_이력서.pdf" aria-label="이력서 PDF 내려받기"><span class="c-white"><svg class="ico"><use href="#i-doc"/></svg></span></a>
+            <a class="app" href="mailto:jie88min@naver.com" aria-label="메일 보내기"><span class="c-blue"><svg class="ico"><use href="#i-mail"/></svg></span></a>
+          </div>
+        </div>
+      </nav>
     </div>
   </div>
 </header>
 
-<main class="wrap" id="top">
-
-  <!-- PDF 전용 머리글: 화면에는 숨김 -->
-  <div class="print-head" aria-hidden="true">
-    <img class="ph-photo" src="img/profile.jpg" alt="" width="224" height="299" loading="lazy">
-    <div class="ph-name"><b>김지민</b><span>iOS Developer · 7년 차</span></div>
-    <div class="ph-contact"><span><a href="mailto:jie88min@naver.com">jie88min@naver.com</a></span><span>개발 포트폴리오: <a href="https://dev-jimin.github.io/">dev-jimin.github.io</a></span></div>
-  </div>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-id">
-          <div>
-            <b class="hero-name">김지민</b>
-            <div class="eyebrow">iOS Developer · 7년 차</div>
+<main>
+<section class="band gray" id="demo" data-tab="1">
+  <div class="in">
+    <h2>맡았던 기능을 직접 써 보세요</h2>
+    <p class="lede">실제로 개발했던 기능을 작은 샘플 앱으로 다시 만들었습니다. 폰에서 누르고 끌면 <b>그 동작을 처리하는 코드</b>가 함께 움직입니다.</p>
+    <div class="sim">
+      <div class="phone dev" role="group" aria-label="샘플 앱">
+        <div class="in-s" id="dev">
+          <div class="app-w" id="appA">
+            <div class="scr" data-s="shop">
+              <div class="hd"><h4>쇼핑</h4><div><button class="cur" id="cur" aria-label="통화 바꾸기">KRW</button><span class="cart" role="img" id="cart" aria-label="장바구니 0개"><svg class="ico"><use href="#i-bag"/></svg></span></div></div>
+              <label class="find"><svg class="ico"><use href="#i-find"/></svg><input id="q" type="text" placeholder="상품 검색" aria-label="상품 검색" autocomplete="off" enterkeyhint="search"></label>
+              <div class="chips" id="chips"></div>
+              <div class="pg" id="pg"></div>
+            </div>
+            <div class="scr" data-s="image" hidden>
+              <h4>사진으로 찾기</h4>
+              <div class="photo" id="photo">
+                <svg viewBox="0 0 300 236" role="img" aria-label="조명, 의자, 벽시계, 화분, 가방이 있는 방">
+                  <rect width="300" height="236" fill="#dbe6f2"/><path d="M186 0h114v236H186z" fill="#cfdceb"/><rect y="190" width="300" height="46" fill="#c39d74"/><path d="M0 190h300v7H0z" fill="#a98359"/><ellipse cx="152" cy="212" rx="92" ry="13" fill="#eef2f8"/><rect x="216" y="85" width="80" height="6" rx="2" fill="#a98359"/>
+                  <use href="#p-lamp" x="-14" y="70" width="150" height="150" style="--c:#f3c14b"/><use href="#p-clock" x="118" y="18" width="60" height="60" style="--c:#2b4a8c"/><use href="#p-chair" x="86" y="100" width="128" height="128" style="--c:#3f7de0"/><use href="#p-plant" x="212" y="14" width="80" height="80" style="--c:#e8e1d6"/><use href="#p-bag" x="206" y="146" width="80" height="80" style="--c:#e9b44c"/>
+                </svg>
+                <div class="crop" id="crop" tabindex="0" role="group" aria-label="찾을 영역. 방향키로 옮길 수 있습니다"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <h5 id="hitT">비슷한 상품</h5>
+              <div class="hit" id="hit"></div>
+            </div>
+            <div class="scr my" data-s="face" hidden id="my"></div>
+            <div class="scr" data-s="net" hidden id="net"></div>
+            <div class="dt" id="dt" hidden></div>
+            <div class="dim" id="dim"></div>
+            <div class="fs" id="fs" role="group" aria-label="가격 필터">
+              <h5>가격</h5><output id="fsv"></output>
+              <div class="dual" id="dual"><input type="range" id="lo" min="10000" max="200000" step="5000" value="10000" aria-label="최저 가격"><input type="range" id="hi" min="10000" max="200000" step="5000" value="200000" aria-label="최고 가격"></div>
+              <button class="wide" id="fsok"></button>
+            </div>
+            <div class="tb" id="tb" role="group" aria-label="샘플 앱 화면"></div>
           </div>
-        </div>
-        <h1>
-          <span class="h1-sub">커머스 앱 6년, 출시부터 운영까지</span>
-          <span class="swift-word">오래 유지될 구조</span>를 먼저 고민하는<br>
-          iOS 개발자입니다.
-        </h1>
-        <p class="lead">
-          Qoo10 통합 앱을 운영 중단 없이 Swift 비중 5%에서 98%로 전환했고, 신규 쇼핑 앱 3종 출시를 맡았습니다.
-          <span class="lead-line"><b class="lead-strong">사용자가 매일 쓰는 앱을 고치면서도 깨뜨리지 않는 일 — 그게 제가 가장 잘하는 일</b>입니다.</span>
-        </p>
-        <p class="lead-note">Android · Flutter 앱 출시·운영 경험도 함께 갖고 있습니다.</p>
-        <!-- PDF 전용 소개: 화면에는 숨김 -->
-        <div class="print-only print-intro" aria-hidden="true">
-          <b>오래 유지될 구조를 먼저 고민하는 7년 차 iOS 개발자</b>
-          <p>대규모 커머스 앱(Qoo10 통합 앱)을 운영 중단 없이 Swift 비중 5%에서 98%로 전환했고, Tuist 기반 모듈화와 Clean Architecture 설계에 참여해 신규 쇼핑 앱 3종 출시를 맡아 온 iOS 개발자입니다.</p>
-          <p>LocalAuthentication과 Keychain Access Group 기반 생체인증 로그인·자사 앱 간 토큰 공유를 설계·구현하고, async/await·Combine 도입과 Flutter 개발 가이드 문서화로 팀의 유지보수성과 생산성을 높여 왔습니다.</p>
-          <p>Android·Flutter 앱 출시·운영 경험까지 함께 보유하고 있으며, 당장의 구현보다 오래 유지될 구조와 안정적인 운영을 우선해 맡은 서비스를 출시부터 운영까지 책임져 왔습니다.</p>
+          <div class="app-w" id="appB" hidden></div>
+          <div class="sb" aria-hidden="true"><span id="clock2">9:41</span><svg viewBox="0 0 52 16" fill="currentColor"><rect y="9" width="3.500" height="5" rx="1"/><rect x="5" y="6.500" width="3.500" height="7.500" rx="1"/><rect x="10" y="4" width="3.500" height="10" rx="1"/><rect x="15" y="1.500" width="3.500" height="12.500" rx="1"/><rect x="24.500" y="2" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="26.500" y="4" width="17" height="8" rx="2.200"/></svg></div>
+          <div class="di" id="di" aria-hidden="true"></div>
+          <div class="tap" id="tap"></div>
         </div>
       </div>
-
-    </div>
-    <div class="meta">
-      <span><b>큐텐테크놀로지</b> 2019.05 – 2025.04</span>
-      <span><b>Maplay</b> 개인 서비스 개발·운영 2025.08 – 현재</span>
-      <span><b>신한대학교</b> 컴퓨터공학과 학사 2012.03 – 2018.02</span>
-      <span><a href="mailto:jie88min@naver.com">jie88min@naver.com</a></span>
-    </div>
-
-
-    <div class="story">
-      <div class="story-col">
-        <div class="story-k">지금까지</div>
-        <b>한 회사에서 6년, 여러 서비스를 출시부터 운영까지 책임졌습니다</b>
-        <p>여러 서비스를 맡으며 제가 작성한 코드가 2년 뒤, 4년 뒤 어떤 부담이 되는지까지 직접 겪었습니다. 짧게 거쳐 가서는 알기 어려운 레거시의 맥락과 운영의 무게를 알고, 그래서 <strong>당장의 구현보다 2년 뒤의 유지보수를 먼저 생각</strong>합니다.</p>
+      <div class="sim-a">
+        <div class="seg" id="scene" role="group" aria-label="기능 선택"></div>
+        <div class="what"><h3 id="wT"></h3><p id="wP"></p><p class="try" id="wY"></p></div>
+        <div id="knob"></div>
       </div>
-      <div class="story-col">
-        <div class="story-k">앞으로</div>
-        <b>이제는 더 넓은 문제를 풀고 싶습니다</b>
-        <p>커머스 앱이 겪는 거의 모든 단계를 지나온 경험을 바탕으로, <strong>더 다양한 도메인</strong>에서 새로운 사용자와 문제를 만나고 싶습니다. 도메인이 달라져도 빠르게 맥락을 익히고, 맡은 서비스는 <strong>출시부터 운영까지 끝까지 책임지겠습니다</strong>.</p>
+      <div class="sim-c">
+        <div class="xc">
+          <div class="xc-h"><span id="file"></span><div class="seg" id="lang" role="group" aria-label="코드 언어"></div></div>
+          <pre id="src" tabindex="0" aria-label="예시 코드"></pre>
+          <div class="con" id="con" role="log" aria-label="실행 기록"></div>
+        </div>
+        <div class="act"><button class="pill" id="more">실제로 한 일 보기</button><span class="note">샘플 앱과 코드는 이 페이지용 예시입니다.<br>상품, 환율, 순위도 실제 데이터가 아닙니다.</span></div>
       </div>
     </div>
-
-    <div class="sec-title hero-skills-title" id="skills">Skills</div>
-    <h2 class="sec-head">기술</h2>
-    <div class="card hero-skills">
-      <div class="skills">
-        <div class="k">언어 · UI</div>
-        <div>Swift<span class="lv">주력</span> · Objective-C · UIKit · SwiftUI · Auto Layout · SnapKit</div>
-        <div class="k">비동기 · 구조</div>
-        <div>async/await · Combine · MVVM · Clean Architecture · Tuist 모듈화</div>
-        <div class="k">보안 · 인증</div>
-        <div>LocalAuthentication (Face ID / Touch ID) · Keychain Access Group · AES256</div>
-        <div class="k">앱 기능</div>
-        <div>APNs 푸시 · 딥링크 / Universal Link · WKWebView ↔ 네이티브 브리지</div>
-        <div class="k">빌드 · 배포</div>
-        <div>SPM · CocoaPods · Fastlane · App Store Connect · Firebase Crashlytics</div>
-        <div class="k">Android · Flutter</div>
-        <div>Flutter<span class="lv">운영·릴리즈 경험</span> · Dart · Android (Java)<span class="lv">실무·개인 앱 출시</span> · Google Play Console</div>
-        <div class="k">AI 활용</div>
-        <div>Claude Code · Codex<span class="lv">에이전트 작업 규칙 문서화 · PR 단위 리뷰·검증</span></div>
-        <div class="k">협업 도구</div>
-        <div>Git · Jira · Zeplin · Figma</div>
-      </div>
-    </div>
-
   </div>
+</section>
 
-  <!-- FIT -->
-  <section id="fit">
-    <div class="sec-title">What I bring</div>
-    <h2 class="sec-head">강점</h2>
-    <div class="fit">
-      <div class="card">
-        <div class="ic ic-kw" title="Objective-C 코드를 Swift로 단계적 전환 (Swift 비중 5% → 98%)">ObjC → Swift</div>
-        <h3>대규모 레거시 점진적 마이그레이션</h3>
-        <p>Objective-C·XIB 기반 코드베이스를 기능 단위로 분리해 Swift 비중을 5%에서 98%로 전환했습니다. ObjC↔Swift 혼용 구간의 호출 인터페이스를 유지하고 단계별 회귀 QA를 거쳐, 기능 개발과 병행하면서 화면부터 공통 모듈까지 순차 배포했습니다.</p>
-      </div>
-      <div class="card">
-        <div class="ic ic-kw" title="Tuist 모듈화 + Clean Architecture로 여러 앱이 공통 기능을 나눠 쓰는 구조">Tuist · Clean Architecture</div>
-        <h3>멀티 앱 모듈 아키텍처</h3>
-        <p>Tuist 모듈화와 Clean Architecture로 쇼핑 앱 3종이 공통 기능을 나눠 쓰는 구조 설계에 참여해 빌드 시간 25% 단축에 기여했습니다. 개인 서비스 Maplay의 iOS 앱도 25개 모듈로 설계했습니다.</p>
-      </div>
-      <div class="card">
-        <div class="ic ic-kw" title="인증 예외 흐름, 트래픽 급증, 외부 API 장애 대응">인증 · 캐시 · 재시도</div>
-        <h3>장애·예외 대응 설계</h3>
-        <p>생체인증 로그인은 실패·취소·미등록·미지원 흐름을 시나리오별로 검증했고, 던파OFF에서는 트래픽 급증 시 캐시 선노출과 재시도 UX를 적용했습니다. Maplay는 외부 API 장애 상황의 응답 시간을 4.0초에서 0.15초로 단축했습니다.</p>
-      </div>
-      <div class="card">
-        <div class="ic ic-kw" title="Claude Code · Codex 활용, 작업 규칙 문서화와 테스트·CI 검증">Claude Code · Codex</div>
-        <h3>AI 에이전트 활용과 검증</h3>
-        <p>Claude Code·Codex를 활용해 Maplay의 웹·서버와 iOS·Android 앱을 혼자 개발하고 있습니다. 작업 규칙과 아키텍처 문서를 직접 관리하고, PR 단위 리뷰와 테스트·CI·벤치마크로 결과를 검증합니다.</p>
-      </div>
+<section class="band" id="swift" data-tab="1">
+  <div class="in">
+    <h2>운영하면서 바꾼 Objective-C 앱</h2>
+    <p class="lede">Qoo10 통합 앱의 Swift 비중입니다. 서비스를 계속 운영하면서 화면부터 공통 모듈까지 <b>기능 단위로 나눠 순서대로 전환</b>했습니다.</p>
+    <p class="fromto"><s>5%</s><svg class="ico" role="img" aria-label="에서"><use href="#i-arrow"/></svg><span>98%</span></p>
+    <ul class="points">
+      <li><b>작게 나눠서 옮기기</b>이미지검색은 ViewController, SubView, Cell 단위로 쪼개 영향 범위를 줄였습니다.</li>
+      <li><b>섞여 있어도 안전하게</b>두 언어가 함께 쓰이는 구간은 기존 호출 관계를 유지했습니다.</li>
+      <li><b>전환할 때마다 확인</b>회귀 QA로 기존 동작을 확인하고, 단계별로 따로 배포했습니다.</li>
+    </ul>
+    <div class="act"><button class="pill go" data-open="s-swift">전환 과정 자세히</button></div>
+  </div>
+</section>
+
+<section class="band gray" id="modules" data-tab="1">
+  <div class="in mod">
+    <div>
+      <h2>앱이 커져도 나눠서 관리합니다</h2>
+      <p class="lede">쇼핑 앱 3종을 만들 때 공통 기능을 나눠 쓰는 <b>Tuist 모듈화와 Clean Architecture 설계</b>에 참여했습니다. 개인 서비스 Maplay의 iOS 앱도 25개 모듈로 나눠 설계했습니다.</p>
+      <div class="kv"><div><strong>25%</strong><span>모듈화에 참여한 쇼핑 앱<br>3종의 빌드 시간 단축</span></div><div><strong>480+</strong><span>Maplay iOS 앱의<br>Swift Testing 테스트</span></div></div>
+      <div class="act"><button class="pill" data-open="s-three">쇼핑 앱 3종 자세히</button></div>
     </div>
-  </section>
-
-  <!-- CAREER -->
-  <section id="career">
-    <div class="sec-title">Experience</div>
-    <h2 class="sec-head" data-total="6년 6개월">경력</h2>
-
-    <div class="card">
-      <div class="company">
-        <h3>큐텐테크놀로지 <span class="role"><span class="sep">· </span>Senior iOS Developer</span></h3>
-        <span class="when">2019.05 – 2025.04 · 6년</span>
+    <div>
+      <div class="stack" id="stack" role="group" aria-label="Maplay iOS 앱의 25개 모듈">
+        <button class="lay" aria-pressed="false" style="--lc:light-dark(#121214,#f5f5f7);--lt:light-dark(#fff,#121214)" data-say="앱의 시작점입니다. 필요한 기능 모듈을 모아 하나의 앱으로 만듭니다."><span>App</span></button>
+        <button class="lay" aria-pressed="true" style="--lc:#1259e0;--lt:#fff;--lb:#6ba3ff;--n:9" data-say="화면과 기능을 18개 모듈로 나눴습니다. 계층을 눌러 역할을 확인해 보세요."><span>Feature <em>18개</em></span><div id="feat"></div></button>
+        <button class="lay" aria-pressed="false" style="--lc:light-dark(#dce6fb,#1c2c52);--lt:light-dark(#14234a,#e4ecff);--lb:light-dark(#fff,#33477a);--n:3" data-say="규칙(Domain)과 데이터 처리(Data)를 화면에서 분리합니다. API 클라이언트는 OpenAPI 명세에서 생성합니다."><span>공통 계층</span><div><i>Domain</i><i>Data</i><i>Core 등</i></div></button>
       </div>
-      <p class="company-desc">Qoo10 통합 앱을 비롯한 자사 커머스 iOS 앱의 기능 개발·운영·App Store 배포를 재직 기간 내내 담당했고, 그 과정에서 <b>신규 기능 출시 주기를 평균 20% 단축</b>했습니다. 아래는 그중 주도적으로 맡은 작업입니다.</p>
-
-      <!-- 1. Swift migration -->
-      <div class="case">
-        <div class="case-top">
-          <h4><span class="badge">대표</span>Qoo10 통합 앱 Objective-C → Swift 전환 · 주요 기능 개발</h4>
-          <span class="when">2019.05 – 2023.08</span>
-        </div>
-        <div class="result"><b>Swift 비중 5% → 98%</b> · 운영 중단 없이 로그인·통합검색·이미지검색 등 핵심 화면과 공통 모듈을 전환</div>
-        <dl class="grid2">
-          <dt>배경</dt>
-          <dd>수년간 쌓인 Objective-C 코드와 공통 로직이 대부분이었고, 입사 당시 Swift 비중은 5%였습니다. 서비스는 계속 운영해야 했고 서버 API 변경도 동시에 들어오고 있었습니다.</dd>
-          <dt>Swift 전환</dt>
-          <dd><ul>
-            <li>로그인, 통합검색·필터, 카테고리·브랜드, 이미지검색, 공유, 화면 이동, 이미지 로딩을 <b>기능 단위로 나눠</b> 순차 전환</li>
-            <li>이미지검색 화면은 ViewController → SubView → Cell 단위로 쪼개 영향 범위를 줄이며 이관</li>
-            <li>XIB 화면을 Auto Layout·SnapKit 코드 UI로 교체</li>
-            <li>앱 전역에서 쓰이는 <code>MobileAPICommon</code>, <code>WebViewOptionManager</code>, <code>PriceUtil</code>, <code>BarManager</code>를 정리해 Swift로 이전</li>
-            <li>ObjC↔Swift 혼용 구간의 기존 호출 관계를 유지하고, 전환마다 회귀 QA로 기존 기능 동작을 확인</li>
-          </ul></dd>
-          <dt>기능 개발</dt>
-          <dd><ul>
-            <li>메인 상품 전시, 검색 결과, 카테고리, 상품 필터·가격 범위 UI 등 쇼핑 화면 개발 및 개선</li>
-            <li>이미지 검색·크롭 기능과 상품 공유 화면을 개선하고, 관련 데이터 처리와 공통 매니저 구현</li>
-            <li>국가별 상품 전시·카테고리 UI 개선, Facebook·Google·Apple 로그인 등 외부 SDK 기반 인증 기능 개발</li>
-            <li>iPad 지원 앱 개발 참여</li>
-            <li>정기 앱 업데이트와 통합 테스트, WebView 연동 및 UI·API 관련 이슈 대응</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd>운영 중인 서비스의 기능을 유지하면서 코드 구조와 유지보수성을 개선했습니다. 화면 → 공통 모듈 순으로 단계적으로 전환해, 각 단계를 독립적으로 배포할 수 있었습니다.</dd>
-        </dl>
-        <div class="tags"><span>Swift</span><span>Objective-C</span><span>UIKit</span><span>SnapKit</span><span>Auto Layout</span><span>REST API</span><span>WKWebView</span><span>Sign in with Apple</span><span>Facebook · Google SDK</span></div>
-      </div>
-
-      <!-- 2. New apps -->
-      <div class="case">
-        <div class="case-top">
-          <h4>쇼핑 앱 3종 전환 · 출시</h4>
-          <span class="when">2024.03 – 2024.10</span>
-        </div>
-        <div class="result"><b>위메프 플러스 · 인팍쇼핑 · 위시플러스 출시 · 빌드 시간 25% 단축</b> · 6인 팀에서 WebView와 앱 전환 로직 담당</div>
-        <dl class="grid2">
-          <dt>배경</dt>
-          <dd>신규 커머스 서비스 3개를 빠르게 출시하면서, 기존 앱의 동작은 유지하고 공통 기능은 재사용해야 했습니다.</dd>
-          <dt>주요 업무</dt>
-          <dd><ul>
-            <li>인팍쇼핑: 기존 WebView의 생명주기·Delegate 동작을 분석하고, 프로토타입을 거쳐 <b>전용 WebView 개발</b></li>
-            <li>위시플러스: 앱 전환에 따른 로그인 처리, 배송 국가 로직, UI 수정</li>
-            <li>Tuist 모듈화와 Clean Architecture <b>구조 설계 참여</b>, async/await·Combine 기반 비동기·상태 관리 적용</li>
-            <li>기존 서비스 핵심 기능이 신규 앱에서 동일하게 동작하는지 전환 QA 진행</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd>쇼핑 앱 3종을 출시했습니다. Tuist 도입·모듈화에 참여해 빌드 시간을 25% 단축하고 유지보수성을 높였으며, 전용 WebView를 개발하고 전환 QA를 맡아 기존 서비스 기능과의 호환성을 확보했습니다.</dd>
-        </dl>
-        <div class="tags"><span>Tuist</span><span>Combine</span><span>async/await</span><span>Clean Architecture</span><span>WKWebView</span></div>
-      </div>
-
-      <!-- 3. Launcher -->
-      <div class="case">
-        <div class="case-top">
-          <h4>Qoo10 통합 앱 런처 SwiftUI 재구현</h4>
-          <span class="when">2024</span>
-        </div>
-        <dl class="grid2" style="margin-top:12px">
-          <dt>주요 업무</dt>
-          <dd><ul>
-            <li>Objective-C 앱 런처를 <b>SwiftUI로 재구현</b>하고 초기 화면 디자인 개선</li>
-          </ul></dd>
-        </dl>
-        <div class="tags"><span>SwiftUI</span><span>Objective-C</span></div>
-      </div>
-
-      <!-- 4. Biometric -->
-      <div class="case">
-        <div class="case-top">
-          <h4>생체인증 로그인 · 자사 앱 간 로그인 공유</h4>
-          <span class="when">1차 2020.06 · 2차 2023.06 – 2024.02</span>
-        </div>
-        <div class="result"><b>자사 앱 2개 적용</b> · 한 앱에서 로그인하면 다른 앱에서 토큰 재사용</div>
-        <dl class="grid2">
-          <dt>배경</dt>
-          <dd>반복 로그인으로 인한 이탈을 줄이면서, 자사 앱 사이의 인증 상태를 안전하게 연계해야 했습니다.</dd>
-          <dt>주요 업무</dt>
-          <dd><ul>
-            <li>1차: Qoo10 앱에 생체인증 로그인 인터페이스 정의·구현</li>
-            <li>2차: LocalAuthentication 기반 Face ID·Touch ID를 기존 로그인 시스템에 연동</li>
-            <li><b>Keychain Access Group</b>으로 앱 간 저장소를 공유하고, 로그인 토큰은 AES256으로 한 번 더 암호화해 저장</li>
-            <li>인증 실패·사용자 취소·생체인증 미등록·기기 미지원 등 예외 흐름을 시나리오별로 검증</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd>자사 앱 2개에 생체인증 로그인을 적용하고, 한 번 로그인하면 다른 자사 앱에서도 토큰을 재사용하는 구조를 마련해 반복 로그인을 줄였습니다.</dd>
-        </dl>
-        <div class="tags"><span>LocalAuthentication</span><span>Keychain</span><span>AES256</span><span>Swift</span><span>Objective-C</span></div>
-      </div>
-
-      <!-- 5. Flutter -->
-      <div class="case">
-        <div class="case-top">
-          <h4>티몬파트너센터 Flutter 앱 개발 · 릴리즈 전담</h4>
-          <span class="when">2024.03 – 2024.10</span>
-        </div>
-        <div class="result"><b>iOS·Android 양대 스토어 릴리즈 전담 · AML 기능 도입</b> · 8개월간 Flutter 판매자 앱의 기능 개발·유지보수와 배포 담당</div>
-        <dl class="grid2">
-          <dt>주요 업무</dt>
-          <dd><ul>
-            <li>8개월간 Flutter 기반 판매자 앱의 iOS·Android 유지보수와 양대 스토어 릴리즈 전담</li>
-            <li>자금세탁방지(AML) 정책에 따라 파트너 상태별 로그인 차단·강제 로그아웃 적용</li>
-            <li>QA 후 릴리즈 브랜치 생성 → 빌드 검증 → App Store Connect·Google Play Console 배포</li>
-            <li>Xcode 업데이트 후 발생한 iOS 빌드 오류와 Flutter·Firebase SDK 호환성 문제 해결</li>
-            <li>레거시 코드를 분석해 최신 지원 코드로 마이그레이션</li>
-            <li>Flutter 가이드 문서를 작성해 팀 내 Flutter 개발 가능 인원 확대</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd>신규 쇼핑 앱 출시와 같은 기간에 판매자 앱의 양대 스토어 릴리즈를 맡아 이어갔고, 가이드 문서로 팀에서 Flutter를 다룰 수 있는 인원을 늘렸습니다.</dd>
-</dl>
-        <div class="tags"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>App Store Connect</span><span>Google Play Console</span></div>
-      </div>
-
-      <!-- 6. Operation -->
-      <div class="case">
-        <div class="case-top">
-          <h4>커머스 iOS 앱 운영 · 유지보수</h4>
-          <span class="when">2019.05 – 2024.10</span>
-        </div>
-        <dl class="grid2" style="margin-top:12px">
-          <dt>주요 업무</dt>
-          <dd><ul>
-            <li>Qoo10·QuuBe 앱 통합: 통합 검색, 그룹 카테고리, 공동구매, 공유 화면 병합 (2019.11 – 2019.12)</li>
-            <li>웹뷰·네이티브 인터페이스 개발: 국가·통화·언어 동기화, 이미지 자르기·저장·공유</li>
-            <li>앱 업데이트 없이 런처 아이콘을 변경하는 기능 개발</li>
-          </ul></dd>
-        </dl>
-        <div class="tags"><span>WKWebView</span><span>Swift</span><span>Objective-C</span></div>
-      </div>
+      <p class="say" id="say" role="status">화면과 기능을 18개 모듈로 나눴습니다. 계층을 눌러 역할을 확인해 보세요.</p>
     </div>
+  </div>
+</section>
 
-    <div class="card compact">
-      <div class="company">
-        <h3>슈퍼 갈 땐 슈퍼맨 <span class="role"><span class="sep">· </span>Android · iOS Developer</span></h3>
-        <span class="when">2018.03 – 2018.08 · 6개월</span>
+<section class="band may" id="maplay" data-tab="2">
+  <div class="in">
+    <div class="may-h">
+      <div>
+        <h2>지금 만들고 있는 앱, Maplay</h2>
+        <p class="lede">메이플스토리 캐릭터 검색·분석 서비스입니다. 기획부터 운영까지 혼자 하고 있고, 웹에서 조회된 캐릭터가 <b>10만</b>을 넘었습니다. iOS 앱은 <b>SwiftUI와 Swift 6</b>로 개발하고 있으며 아직 스토어 출시 전입니다.</p>
+        <div class="act"><a class="pill" href="https://maplay.gg/" target="_blank" rel="noopener">maplay.gg 열기</a><button class="pill" data-open="s-maplay">자세히</button></div>
       </div>
-      <div class="result"><b>Android·iOS 양 플랫폼 개발</b> · 관리자 페이지는 백엔드부터 프론트엔드까지 직접 구현</div>
-      <p class="company-desc">O2O 플랫폼 서비스에서 Android 개발로 모바일 개발을 시작했고, 서비스를 운영하며 iOS를 독학해 양 플랫폼을 함께 맡았습니다.</p>
-      <dl class="grid2" style="margin-top:12px">
-        <dt>주요 업무</dt>
-        <dd><ul>
-          <li>Android·iOS 앱 개발 및 유지보수</li>
-          <li>Spring 기반 관리자 전용 페이지 개발 (백엔드 · 프론트엔드 · REST API)</li>
-        </ul></dd>
-      </dl>
-      <div class="tags"><span>Android</span><span>iOS</span><span>Java</span><span>Spring</span><span>REST API</span></div>
+      <img src="img/maplay-char.jpg" alt="Maplay 웹의 캐릭터 프로필 화면" width="1100" height="739">
     </div>
-  </section>
+    <ul class="sys">
+      <li><figure class="g1" aria-hidden="true"><div class="w-home"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure><b>홈 화면 위젯</b><p>WidgetKit</p></li>
+      <li><figure class="g2" aria-hidden="true"><div class="w-lock"><strong>9:41</strong><span><i></i><i></i></span></div></figure><b>잠금 화면 위젯</b><p>WidgetKit</p></li>
+      <li><figure class="g3" aria-hidden="true"><span class="bub"><svg class="ico"><use href="#i-wave"/></svg>캐릭터 보여줘</span></figure><b>Siri와 단축어</b><p>App Intents</p></li>
+      <li><figure class="g2" aria-hidden="true"><span class="bub"><svg class="ico"><use href="#i-find"/></svg>캐릭터 검색</span></figure><b>아이폰 검색</b><p>Spotlight</p></li>
+      <li><figure class="g3" aria-hidden="true"><div class="menu"><span>검색 <svg class="ico"><use href="#i-find"/></svg></span><span>내 캐릭터 <svg class="ico"><use href="#i-cube"/></svg></span></div></figure><b>아이콘 길게 누르기</b><p>Quick Actions</p></li>
+      <li><figure class="g1" aria-hidden="true"><span class="bub"><svg class="ico"><use href="#i-link"/></svg>maplay.gg</span></figure><b>링크로 앱 열기</b><p>Universal Link</p></li>
+    </ul>
+    <p class="note" style="margin-top:18px">연동한 iOS 기능을 그림으로 표현했습니다. 실제 앱 화면은 아닙니다.</p>
+  </div>
+</section>
 
-  <!-- SIDE -->
-  <section id="side">
-    <div class="sec-title">Side Projects</div>
-    <h2 class="sec-head">사이드 프로젝트</h2>
-
-    <div class="card">
-      <div class="case-top">
-        <h4 style="font-size:19px"><span class="badge">운영 중</span>Maplay</h4>
-        <span class="when">2025.08 – 현재 · 개인 서비스</span>
+<section class="band" id="apps" data-tab="2">
+  <div class="in">
+    <h2>출시하고 운영한 앱</h2>
+    <div class="dnf">
+      <div>
+        <h3>던파OFF</h3>
+        <strong>45만+</strong>
+        <p>웹과 앱을 합친 월간 사용자 수입니다. 던전앤파이터 캐릭터 정보·순위 서비스를 3인 팀 리드로 4년 반 동안 운영했고, iOS 앱을 Swift로 개발했습니다.</p>
+        <button class="pill" data-open="s-dnf">자세히</button>
       </div>
-      <div class="result"><b>maplay.gg 운영 중 · 조회 캐릭터 10만+</b> · 넥슨 Open API 약 40종을 연동하고, 외부 장애에도 화면을 유지하는 구조 구현</div>
-      <p class="company-desc">퇴사 후 메이플스토리 캐릭터 검색·분석 서비스 <a href="https://maplay.gg/" target="_blank" rel="noopener">Maplay</a>를 기획부터 설계·개발·운영 배포까지 직접 진행하고 있습니다. 웹 서비스에 이어 <b>iOS·Android 앱</b>을 개발하고 있습니다(스토어 출시 전).</p>
-      <div class="web-shots">
-        <figure><img src="img/maplay-home.jpg" alt="Maplay 홈 화면: 캐릭터 검색과 실시간 인기 조회 캐릭터" width="1100" height="739" loading="lazy"><figcaption>홈 · 검색</figcaption></figure>
-        <figure><img src="img/maplay-char.jpg" alt="Maplay 캐릭터 프로필 화면: 명성 환산값과 착용 장비" width="1100" height="739" loading="lazy"><figcaption>캐릭터 프로필</figcaption></figure>
-        <figure><img src="img/maplay-stats.jpg" alt="Maplay 인구 통계 화면: 월드별 접속 계정" width="1100" height="739" loading="lazy"><figcaption>인구 통계</figcaption></figure>
-      </div>
-      <dl class="grid2" style="margin-top:12px">
-        <dt>iOS 앱</dt>
-        <dd><ul>
-          <li><b>SwiftUI · Swift 6</b> 네이티브 앱을 Tuist로 App · Feature 18개 · Domain · Data · Core 등 <b>25개 모듈</b>로 나누고, Clean Architecture 계층으로 구성 (iOS 17+)</li>
-          <li>웹과 함께 쓰는 OpenAPI 명세에서 <b>Swift OpenAPI Generator</b>로 API 클라이언트를 생성해 서버 응답 스펙과 앱 타입을 동기화</li>
-          <li>네트워크 단절 시 마지막 응답과 수신 시각을 표시하는 <b>오프라인 대응</b>, 서버 설정 기반 강제 업데이트 구현</li>
-          <li>WidgetKit 홈·잠금 화면 위젯, App Intents(단축어·Siri), Spotlight, Quick Actions, Universal Link 연동</li>
-          <li>Swift Testing으로 테스트 480개+ 작성</li>
-        </ul></dd>
-        <dt>Android 앱</dt>
-        <dd><ul>
-          <li>iOS와 같은 화면·계층 구조를 <b>Flutter</b>(Riverpod 3 · go_router · dio)로 구현하고, 두 앱의 타입·메서드 네이밍을 통일해 함께 유지보수</li>
-          <li>pub 워크스페이스 5개 패키지(app · domain · data · api_client · design_system)로 나누고, 계층 의존 검사 스크립트와 테스트 800개+로 구조 유지</li>
-        </ul></dd>
-        <dt>웹 · 서버</dt>
-        <dd><ul>
-          <li>NestJS 백엔드와 Next.js 프론트엔드·관리자 페이지를 pnpm 모노레포로 구성하고 PostgreSQL 연동</li>
-          <li>타임아웃·재시도·레이트 리밋·서킷 브레이커·캐시 폴백으로 외부 API 장애에 대응 — 점검 상황 재현 테스트에서 프로필 응답 <b>4.0초 → 0.15초</b>로 단축</li>
-          <li>CPU 계산을 Worker Thread 풀로 격리하고, HTTP 전송 방식과 응답 압축을 바꿔 CPU·저장 용량 절감</li>
-          <li>부하 테스트로 병목을 찾아 최초 조회 시 캐릭터당 메인 스레드 점유 시간을 <b>111ms → 49ms</b>로 단축</li>
-          <li>GitHub Actions CI(lint·테스트·빌드·audit)와 Docker Compose 배포·롤백 구성, 테스트 1,500개+ 작성</li>
-          <li>AI 코딩 에이전트(Claude Code · Codex)를 활용하되, 작업 규칙과 아키텍처 문서를 직접 관리하고 테스트·CI·벤치마크로 결과 검증</li>
-        </ul></dd>
-      </dl>
-      <div class="tags"><span>Swift</span><span>SwiftUI</span><span>Tuist</span><span>WidgetKit</span><span>App Intents</span><span>Flutter</span><span>Riverpod</span><span>TypeScript</span><span>NestJS</span><span>Next.js</span><span>PostgreSQL</span><span>Docker Compose</span><span>GitHub Actions</span></div>
+      <div class="shots"><img src="img/dnfoff-home.png" alt="던파OFF 홈 화면" width="246" height="438" loading="lazy"><img src="img/dnfoff-detail.png" alt="던파OFF 캐릭터 상세 화면" width="246" height="438" loading="lazy"><img src="img/dnfoff-chat.png" alt="던파OFF 채팅 화면" width="246" height="438" loading="lazy"></div>
     </div>
+    <ul class="rows">
+      <li><span class="row-i c-sky"><svg class="ico"><use href="#i-bag"/></svg></span><div><b>Qoo10 통합 앱</b><p>Swift 전환, 쇼핑 화면, 이미지검색</p></div><button class="pill" data-open="s-swift" aria-label="Qoo10 통합 앱 보기">보기</button></li>
+      <li><span class="row-i c-blue"><svg class="ico"><use href="#i-three"/></svg></span><div><b>쇼핑 앱 3종</b><p>위메프 플러스, 인팍쇼핑, 위시플러스</p></div><button class="pill" data-open="s-three" aria-label="쇼핑 앱 3종 보기">보기</button></li>
+      <li><span class="row-i c-teal"><svg class="ico"><use href="#i-shop"/></svg></span><div><b>티몬파트너센터</b><p>Flutter 판매자 앱, 양대 스토어 배포</p></div><button class="pill" data-open="s-tmon" aria-label="티몬파트너센터 보기">보기</button></li>
+      <li><span class="row-i c-ink"><svg class="ico"><use href="#i-wrench"/></svg></span><div><b>커머스 앱 운영</b><p>앱 통합, 웹뷰 연동, SwiftUI 런처</p></div><button class="pill" data-open="s-ops" aria-label="커머스 앱 운영 보기">보기</button></li>
+      <li><span class="row-i c-green"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>초기 Android 앱 4종</b><p>기획부터 스토어 출시까지 직접</p></div><button class="pill" data-open="s-android" aria-label="초기 Android 앱 4종 보기">보기</button></li>
+      <li><span class="row-i c-violet"><svg class="ico"><use href="#i-cube"/></svg></span><div><b>Maplay</b><p>웹 운영 중, iOS·Android 앱 개발 중</p></div><button class="pill" data-open="s-maplay" aria-label="Maplay 보기">보기</button></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="card">
-      <div class="case-top">
-        <h4 style="font-size:19px"><span class="badge">웹·앱 합산 MAU 45만+</span>던파OFF</h4>
-        <span class="when">2019.02 – 2023.09 · 서비스 종료</span>
-      </div>
-      <p class="company-desc" style="margin-top:6px">게임 ‘던전앤파이터’ 캐릭터 정보·순위 조회 서비스 (Web · iOS · Android). <b>3인 팀 리드</b>로 iOS 앱을 <b>Swift 네이티브</b>로 개발하고, iOS·Android 스토어 배포와 서버 개선, 팀 일정·우선순위 조율을 맡았습니다.</p>
-
-      <div class="showcase">
-        <div>
-          <p>게임을 하다가 “이 정보를 한눈에 볼 수 있으면 좋겠다”는 생각에서 직접 만들기 시작해, 4년 반 동안 운영하며 <b>웹·앱 합산 MAU 45만+</b> 서비스로 키웠습니다. 트래픽·장애 문제를 직접 겪으며 배운 것을 회사 업무에도 적용했습니다.</p>
-          <h3 style="margin-top:18px;font-size:15px">네트워크가 흔들려도 앱은 흔들리지 않게 — 화면 상태 설계</h3>
-          <p>이벤트 시점 트래픽 급증, 순위 조회 실패, 외부 API 호출 한도 초과를 겪으며, 요청 결과를 사용자가 이해할 수 있는 화면 상태로 연결했습니다.</p>
-        </div>
-        <div class="sc-shots">
-          <figure><img src="img/dnfoff-home.png" alt="던파OFF 홈 화면: 캐릭터 검색과 통합게시판" width="246" height="438" loading="lazy"><figcaption>홈 · 검색</figcaption></figure>
-          <figure><img src="img/dnfoff-detail.png" alt="던파OFF 캐릭터 상세 화면: 장비와 능력치" width="246" height="438" loading="lazy"><figcaption>캐릭터 상세</figcaption></figure>
-          <figure><img src="img/dnfoff-chat.png" alt="던파OFF 채팅방 화면" width="246" height="438" loading="lazy"><figcaption>채팅</figcaption></figure>
-        </div>
-      </div>
-      <div class="table-scroll">
-        <table class="states">
-          <thead><tr><th>상황</th><th>앱에서 한 처리</th><th>서버 쪽 대응</th></tr></thead>
-          <tbody>
-            <tr><td>요청 폭주로 응답 지연</td><td>캐시된 데이터를 먼저 보여주고 로딩 상태를 별도 표시</td><td>부하 구간 분석, 처리 용량 확장</td></tr>
-            <tr><td>순위 조회 실패</td><td>실패를 빈 화면이 아닌 오류 상태로 노출, 재시도 제공</td><td>조회 병목 분석, DB 쿼리 튜닝</td></tr>
-            <tr><td>외부 API 한도 초과</td><td>“최신 조회 실패”와 “기존 데이터 표시”를 분리, 안내 + 재시도</td><td>API 호출·데이터 처리 구조 조정</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="tags"><span>Swift</span><span>iOS</span><span>Android</span><span>Cache</span><span>Error / Retry UX</span><span>Spring</span><span>MariaDB</span></div>
-    </div>
-
-    <div class="card no-print">
-      <div class="case-top">
-        <h4 style="font-size:19px">초기 Android 앱 4종</h4>
-        <span class="when">2017.06 – 2018.01 · Play Store 출시 · 서비스 종료</span>
-      </div>
-      <p class="company-desc" style="margin-top:6px">iOS를 시작하기 전, Java·Android로 기획부터 스토어 출시까지 직접 해 본 프로젝트입니다.</p>
-      <ul class="timeline" style="margin-top:8px">
-        <li><span class="when">2017.11 · 1인</span><span><b>스킬나무 for Maple</b> — XML 기반 로컬 DB로 대량 데이터를 서버 없이 관리하고, 게시판·팁과 Firebase Realtime Database 실시간 채팅을 구현. 실시간 데이터용 Spring · MariaDB 서버도 직접 구성</span></li>
-        <li><span class="when">2017.12 – 2018.01 · 2인</span><span><b>공기어때</b> — 에어코리아 OpenAPI 기반 실시간 대기질 조회 앱의 Android 담당. GPS·GeoCoder 현재 위치 표시, 지역별 홈 화면 위젯, 카카오 링크 공유 구현</span></li>
-        <li><span class="when">2018.01 · 1인</span><span><b>Pay-Pay</b> — 모임별 사용 금액·인원·계좌를 정리하는 정산 앱. 복불복 게임과 화면 캡처 공유 기능 구현</span></li>
-        <li><span class="when">2017.06 – 2017.07 · 1인</span><span><b>전기요금 지킴이</b> — 전력 사용량을 기록해 목표 요금 대비 사용량을 그래프로 보여주고 절약 팁을 제공</span></li>
+<section class="band gray" id="career" data-tab="3">
+  <div class="in two">
+    <div>
+      <h2>경력</h2>
+      <ul class="set">
+        <li><div class="d"><b>Maplay</b><span>2025.08 – 현재</span></div><p>개인 서비스 기획·개발·운영</p></li>
+        <li><div class="d"><b>큐텐테크놀로지</b><span>2019.05 – 2025.04</span></div><p>Senior iOS Developer. 자사 커머스 iOS 앱의 개발·운영·배포를 맡아 신규 기능 출시 주기를 평균 20% 단축했습니다.</p></li>
+        <li><div class="d"><b>던파OFF</b><span>2019.02 – 2023.09</span></div><p>사이드 프로젝트. 3인 팀 리드</p></li>
+        <li><div class="d"><b>슈퍼 갈 땐 슈퍼맨</b><span>2018.03 – 2018.08</span></div><p>Android · iOS Developer. 두 플랫폼의 앱과 Spring 관리자 페이지를 개발했습니다.</p></li>
+        <li><div class="d"><b>신한대학교</b><span>2012.03 – 2018.02</span></div><p>컴퓨터공학과 학사</p></li>
       </ul>
-      <div class="tags"><span>Android</span><span>Java</span><span>Firebase</span><span>Spring</span><span>MariaDB</span></div>
+      <div class="act"><a class="pill go" href="resume.pdf" download="김지민_iOS_이력서.pdf">이력서 PDF 받기</a></div>
     </div>
-  </section>
-
-  <!-- 학력: PDF 전용 (화면에서는 상단 메타 줄에 표시) -->
-  <section id="edu" class="print-only" aria-hidden="true">
-    <h2 class="sec-head">학력</h2>
-    <div class="company">
-      <h3>신한대학교 <span class="role"><span class="sep">· </span>컴퓨터공학과 학사</span></h3>
-      <span class="when">2012.03 – 2018.02</span>
+    <div>
+      <h2>기술</h2>
+      <ul class="set">
+        <li><b>언어와 UI</b><p>Swift, SwiftUI, UIKit, Objective-C, Auto Layout, SnapKit</p></li>
+        <li><b>비동기와 구조</b><p>async/await, Combine, MVVM, Clean Architecture, Tuist 모듈화</p></li>
+        <li><b>보안과 인증</b><p>LocalAuthentication, Keychain Access Group, AES256</p></li>
+        <li><b>앱 기능</b><p>APNs 푸시, 딥링크, Universal Link, WKWebView와 네이티브 브리지</p></li>
+        <li><b>빌드와 배포</b><p>SPM, CocoaPods, Fastlane, App Store Connect, Firebase Crashlytics</p></li>
+        <li><b>Android와 Flutter</b><p>Flutter, Dart, Java, Google Play Console</p></li>
+        <li><b>AI와 협업 도구</b><p>Claude Code, Codex, Git, Jira, Zeplin, Figma</p></li>
+      </ul>
     </div>
-  </section>
-
+  </div>
+</section>
 </main>
 
-<footer>
-  <div>함께 일할 팀을 찾고 있습니다.</div>
-  <a class="cta" href="mailto:jie88min@naver.com">jie88min@naver.com</a>
+<footer class="band end" id="contact" data-tab="4">
+  <div class="in">
+    <h2>함께 일할 팀을 찾고 있습니다</h2>
+    <p>커머스 앱을 6년 동안 만들고 운영했습니다. 이제 더 다양한 도메인에서 새로운 사용자와 문제를 만나고 싶습니다. 맡은 서비스는 출시부터 운영까지 책임지겠습니다.</p>
+    <a class="mail" href="mailto:jie88min@naver.com">jie88min@naver.com</a>
+  </div>
 </footer>
 
+<nav class="tabs" id="tabs" aria-label="페이지 이동">
+  <a href="#home" aria-current="true"><svg class="ico"><use href="#i-home"/></svg>홈</a>
+  <a href="#demo"><svg class="ico"><use href="#i-tap"/></svg>데모</a>
+  <a href="#maplay"><svg class="ico"><use href="#i-apps"/></svg>앱</a>
+  <a href="#career"><svg class="ico"><use href="#i-case"/></svg>경력</a>
+  <a href="#contact"><svg class="ico"><use href="#i-mail"/></svg>연락</a>
+</nav>
+
+<!-- 상세 시트 -->
+<dialog class="sheet" id="s-swift" data-t="Qoo10 통합 앱 Swift 전환"><section>
+  <p>큐텐테크놀로지, 2019.05 – 2023.08</p>
+  <p class="big" style="margin-top:10px">Swift 비중 5%에서 98%로. 운영 중단 없이 핵심 화면과 공통 모듈을 전환했습니다.</p>
+  <h4>배경</h4><p>수년간 쌓인 Objective-C 코드와 공통 로직이 대부분이었습니다. 서비스는 계속 운영해야 했고 서버 API 변경도 동시에 들어오고 있었습니다.</p>
+  <h4>Swift 전환</h4><ul>
+    <li>로그인, 통합검색·필터, 카테고리·브랜드, 이미지검색, 공유, 화면 이동, 이미지 로딩을 <b>기능 단위로 나눠</b> 순차 전환</li>
+    <li>이미지검색 화면은 ViewController, SubView, Cell 단위로 쪼개 이관</li>
+    <li>XIB 화면을 Auto Layout·SnapKit 코드 UI로 교체</li>
+    <li>앱 전역에서 쓰이는 <code>MobileAPICommon</code>, <code>WebViewOptionManager</code>, <code>PriceUtil</code>, <code>BarManager</code>를 정리해 이전</li>
+    <li>기존 호출 관계를 유지하고, 전환마다 회귀 QA로 동작 확인</li></ul>
+  <h4>기능 개발</h4><ul>
+    <li>메인 상품 전시, 검색 결과, 카테고리, 상품 필터·가격 범위 등 쇼핑 화면</li>
+    <li>이미지 검색·크롭과 상품 공유 화면 개선</li>
+    <li>Facebook·Google·Apple 로그인 등 외부 SDK 기반 인증</li>
+    <li>국가별 상품 전시·카테고리 UI, iPad 지원 앱 개발 참여</li></ul>
+  <p class="tech">Swift, Objective-C, UIKit, SnapKit, Auto Layout, REST API, WKWebView, Sign in with Apple</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-face" data-t="생체인증과 앱 간 로그인 공유"><section>
+  <p>큐텐테크놀로지, 1차 2020.06 / 2차 2023.06 – 2024.02</p>
+  <p class="big" style="margin-top:10px">자사 앱 2개에 적용했습니다. 한 앱에서 로그인하면 다른 앱에서 토큰을 재사용합니다.</p>
+  <h4>배경</h4><p>반복 로그인으로 인한 이탈을 줄이면서, 자사 앱 사이의 인증 상태를 안전하게 연결해야 했습니다.</p>
+  <h4>한 일</h4><ul>
+    <li>1차: Qoo10 앱에 생체인증 로그인 인터페이스 정의·구현</li>
+    <li>2차: LocalAuthentication 기반 Face ID·Touch ID를 기존 로그인 시스템에 연동</li>
+    <li><b>Keychain Access Group</b>으로 앱 간 저장소를 공유하고, 토큰은 AES256으로 한 번 더 암호화해 저장</li>
+    <li>인증 실패, 사용자 취소, 생체인증 미등록, 기기 미지원을 시나리오별로 검증</li></ul>
+  <p class="tech">LocalAuthentication, Keychain, AES256, Swift, Objective-C</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-three" data-t="쇼핑 앱 3종 전환과 출시"><section>
+  <p>큐텐테크놀로지, 2024.03 – 2024.10</p>
+  <p class="big" style="margin-top:10px">위메프 플러스, 인팍쇼핑, 위시플러스를 출시했습니다. 6인 팀에서 WebView와 앱 전환 로직을 맡았습니다.</p>
+  <h4>배경</h4><p>신규 커머스 서비스 3개를 빠르게 출시하면서, 기존 앱의 동작은 유지하고 공통 기능은 재사용해야 했습니다.</p>
+  <h4>한 일</h4><ul>
+    <li>인팍쇼핑: 기존 WebView의 생명주기·Delegate 동작을 분석하고 프로토타입을 거쳐 <b>전용 WebView 개발</b></li>
+    <li>위시플러스: 앱 전환에 따른 로그인 처리, 배송 국가 로직, UI 수정</li>
+    <li>Tuist 모듈화와 Clean Architecture <b>구조 설계 참여</b>, async/await·Combine 적용</li>
+    <li>기존 핵심 기능이 신규 앱에서 똑같이 동작하는지 전환 QA 진행</li></ul>
+  <h4>결과</h4><p>Tuist 도입·모듈화에 참여해 빌드 시간을 25% 단축했습니다.</p>
+  <p class="tech">Tuist, Combine, async/await, Clean Architecture, WKWebView</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-maplay" data-t="Maplay"><section>
+  <p>개인 서비스, 2025.08 – 현재</p>
+  <p class="big" style="margin-top:10px">웹은 maplay.gg에서 운영 중이고, iOS와 Android 앱은 스토어 출시 전입니다.</p>
+  <div class="pics"><img src="img/maplay-home.jpg" alt="Maplay 웹 홈 화면" width="1100" height="739" loading="lazy"><img src="img/maplay-stats.jpg" alt="Maplay 웹 인구 통계 화면" width="1100" height="739" loading="lazy"></div>
+  <h4>iOS 앱</h4><ul>
+    <li><b>SwiftUI · Swift 6</b> 앱을 Tuist로 25개 모듈로 나누고 Clean Architecture 계층으로 구성 (iOS 17+)</li>
+    <li>웹과 함께 쓰는 OpenAPI 명세에서 <b>Swift OpenAPI Generator</b>로 API 클라이언트 생성</li>
+    <li>네트워크가 끊기면 마지막 응답과 받은 시각을 표시, 서버 설정 기반 강제 업데이트</li>
+    <li>Swift Testing으로 테스트 480개 이상 작성</li></ul>
+  <h4>Android 앱</h4><ul>
+    <li>iOS와 같은 화면·계층 구조를 <b>Flutter</b>로 구현하고, 두 앱의 이름 규칙을 통일해 함께 유지보수</li>
+    <li>5개 패키지로 나누고, 계층 의존 검사 스크립트와 테스트 800개 이상으로 구조 유지</li></ul>
+  <h4>웹과 서버</h4><ul>
+    <li>넥슨 Open API 약 40종 연동. 외부 API 점검 상황을 재현한 테스트에서 프로필 응답을 <b>4.0초에서 0.15초</b>로 단축</li>
+    <li>최초 조회 시 캐릭터당 메인 스레드 점유 시간을 <b>111ms에서 49ms</b>로 단축</li>
+    <li>GitHub Actions CI, Docker Compose 배포·롤백, 테스트 1,500개 이상</li></ul>
+  <h4>AI 에이전트 활용</h4><p>Claude Code와 Codex를 쓰되, 작업 규칙과 아키텍처 문서를 직접 관리하고 PR 단위 리뷰와 테스트·CI·벤치마크로 결과를 검증합니다.</p>
+  <p class="tech">Swift, SwiftUI, Tuist, WidgetKit, App Intents, Flutter, Riverpod, TypeScript, NestJS, Next.js, PostgreSQL</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-dnf" data-t="던파OFF"><section>
+  <p>사이드 프로젝트, 2019.02 – 2023.09, 서비스 종료</p>
+  <p class="big" style="margin-top:10px">웹·앱 합산 월간 사용자 45만 이상. 3인 팀 리드로 4년 반 동안 운영했습니다.</p>
+  <h4>맡은 일</h4><p>iOS 앱을 Swift 네이티브로 개발하고, iOS·Android 스토어 배포와 서버 개선, 팀 일정·우선순위 조율을 맡았습니다.</p>
+  <h4>요청이 몰려 응답이 늦을 때</h4><ul><li>앱: 저장된 데이터를 먼저 보여주고 로딩 상태를 따로 표시</li><li>서버: 부하 구간 분석, 처리 용량 확장</li></ul>
+  <h4>순위 조회에 실패했을 때</h4><ul><li>앱: 빈 화면이 아닌 오류 상태로 알리고 재시도 제공</li><li>서버: 조회 병목 분석, DB 쿼리 튜닝</li></ul>
+  <h4>외부 API 한도를 넘었을 때</h4><ul><li>앱: 최신 조회 실패와 기존 데이터 표시를 분리하고 안내와 재시도 제공</li><li>서버: API 호출·데이터 처리 구조 조정</li></ul>
+  <p class="tech">Swift, iOS, Android, Spring, MariaDB</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-tmon" data-t="티몬파트너센터"><section>
+  <p>큐텐테크놀로지, 2024.03 – 2024.10</p>
+  <p class="big" style="margin-top:10px">Flutter 판매자 앱의 개발과 iOS·Android 양대 스토어 릴리즈를 8개월간 전담했습니다.</p>
+  <h4>한 일</h4><ul>
+    <li>자금세탁방지(AML) 정책에 따라 파트너 상태별 로그인 차단·강제 로그아웃 적용</li>
+    <li>릴리즈 브랜치 생성, 빌드 검증, App Store Connect·Google Play Console 배포</li>
+    <li>Xcode 업데이트 후 생긴 iOS 빌드 오류와 Flutter·Firebase SDK 호환성 문제 해결</li>
+    <li>레거시 코드를 최신 지원 코드로 마이그레이션</li>
+    <li>Flutter 가이드 문서를 써서 팀 내 Flutter 개발 가능 인원 확대</li></ul>
+  <p class="tech">Flutter, Dart, Firebase, App Store Connect, Google Play Console</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-ops" data-t="커머스 iOS 앱 운영"><section>
+  <p>큐텐테크놀로지, 2019.05 – 2024.10</p>
+  <h4>앱 통합</h4><p>Qoo10·QuuBe 앱의 통합 검색, 그룹 카테고리, 공동구매, 공유 화면을 병합했습니다. (2019.11 – 2019.12)</p>
+  <h4>웹뷰와 네이티브 연동</h4><p>국가·통화·언어 동기화, 이미지 자르기·저장·공유 인터페이스를 개발했습니다.</p>
+  <h4>앱 아이콘 변경</h4><p>앱 업데이트 없이 런처 아이콘을 바꾸는 기능을 개발했습니다.</p>
+  <h4>런처 SwiftUI 재구현 (2024)</h4><p>Objective-C로 된 Qoo10 통합 앱 런처를 SwiftUI로 다시 만들고 초기 화면 디자인을 개선했습니다.</p>
+  <p class="tech">WKWebView, Swift, SwiftUI, Objective-C</p>
+</section></dialog>
+
+<dialog class="sheet" id="s-android" data-t="초기 Android 앱 4종"><section>
+  <p>2017.06 – 2018.01, Play Store 출시, 서비스 종료</p>
+  <p class="big" style="margin-top:10px">iOS를 시작하기 전, 기획부터 스토어 출시까지 직접 해 본 프로젝트입니다.</p>
+  <h4>스킬나무 for Maple</h4><p>1인, 2017.11. 대량 데이터를 서버 없이 XML 기반 로컬 DB로 관리하고, Firebase 실시간 채팅을 구현했습니다.</p>
+  <h4>공기어때</h4><p>2인, 2017.12 – 2018.01. 에어코리아 OpenAPI 기반 대기질 앱입니다. 현재 위치 표시, 지역별 홈 화면 위젯, 카카오 링크 공유를 구현했습니다.</p>
+  <h4>Pay-Pay</h4><p>1인, 2018.01. 모임별 사용 금액·인원·계좌를 정리하는 정산 앱입니다.</p>
+  <h4>전기요금 지킴이</h4><p>1인, 2017.06 – 2017.07. 목표 요금 대비 전력 사용량을 그래프로 보여줍니다.</p>
+  <p class="tech">Android, Java, Firebase, Spring, MariaDB</p>
+</section></dialog>
+
 <script>
-  document.getElementById('themeBtn').addEventListener('click', function () {
-    var root = document.documentElement;
-    var dark = root.getAttribute('data-theme') === 'dark';
-    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
-    try { localStorage.setItem('jimin-theme', dark ? 'light' : 'dark'); } catch (e) {}
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+  const openSheet = id => { const d = $(id); d.showModal(); d.querySelector('section').scrollTop = 0; };
+
+  /* 테마 */
+  $('theme').onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('jimin-theme', root.dataset.theme); } catch (e) {}
+  };
+
+  /* 상태 막대 시계 */
+  const tick = () => { const d = new Date(); $('clock').textContent = $('clock2').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  tick(); setInterval(tick, 10000);
+
+  $('dots').innerHTML = '<i></i>'.repeat(25);
+  $('feat').innerHTML = '<i></i>'.repeat(18);
+
+  /* 하나만 선택되는 버튼 묶음 */
+  const segment = (box, names, pick, first = 0) => {
+    box.innerHTML = names.map((n, i) => `<button type="button" aria-pressed="${i === first}">${n}</button>`).join('');
+    const set = i => [...box.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    [...box.children].forEach((b, i) => b.onclick = () => { set(i); pick(i); });
+    return set;
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const EASE = 'cubic-bezier(.32,.72,0,1)';
+  const time = n => calm.matches ? 0 : n;
+
+  /* 예시 코드. hot은 [Swift 줄, Objective-C 줄] (1부터) */
+  const CODE = {
+    filter: { file: 'ProductList',
+      swift: `func apply(_ filter: PriceFilter) {
+  let items = products.filter {
+    filter.range.contains($0.price)
+  }
+
+  var snapshot = Snapshot()
+  snapshot.appendSections([.main])
+  snapshot.appendItems(items)
+  dataSource.apply(snapshot)
+}`,
+      objc: `- (void)applyFilter:(PriceFilter *)filter {
+  NSMutableArray *items = [NSMutableArray array];
+
+  for (Product *product in self.products) {
+    if (product.price >= filter.min &&
+        product.price <= filter.max) {
+      [items addObject:product];
+    }
+  }
+
+  self.items = items;
+  [self.collectionView reloadData];
+}`, hot: [[2, 3, 4, 9], [4, 5, 6, 7, 12]] },
+    search: { file: 'ProductSearch',
+      swift: `$keyword
+  .debounce(for: 0.3, scheduler: RunLoop.main)
+  .removeDuplicates()
+  .sink { [weak self] keyword in
+    self?.search(keyword)
+  }
+  .store(in: &cancellables)`,
+      objc: `- (void)textDidChange:(UITextField *)field {
+  [NSObject cancelPreviousPerformRequestsWithTarget:self];
+
+  [self performSelector:@selector(search:)
+             withObject:field.text
+             afterDelay:0.3];
+}`, hot: [[2, 3, 5], [2, 4, 5, 6]] },
+    detail: { file: 'ProductDetail',
+      swift: `NavigationLink(value: product) {
+  ProductCard(product)
+    .matchedTransitionSource(
+      id: product.id, in: namespace)
+}
+.navigationDestination(for: Product.self) { item in
+  ProductDetail(item)
+    .navigationTransition(
+      .zoom(sourceID: item.id, in: namespace))
+}`,
+      objc: `- (void)collectionView:(UICollectionView *)view
+    didSelectItemAtIndexPath:(NSIndexPath *)path {
+  Product *product = self.items[path.item];
+
+  DetailViewController *detail =
+    [[DetailViewController alloc]
+      initWithProduct:product];
+
+  [self.navigationController
+    pushViewController:detail
+              animated:YES];
+}`, hot: [[7, 8, 9], [5, 6, 7, 9, 10, 11]] },
+    price: { file: 'PriceFormat',
+      swift: `extension Decimal {
+  func price(in code: String) -> String {
+    formatted(.currency(code: code))
+  }
+}
+
+Text(product.price.price(in: currency))
+  .contentTransition(.numericText())
+  .animation(.snappy, value: currency)`,
+      objc: `+ (NSString *)price:(NSDecimalNumber *)value
+               code:(NSString *)code {
+  NSNumberFormatter *formatter =
+    [[NSNumberFormatter alloc] init];
+
+  formatter.numberStyle =
+    NSNumberFormatterCurrencyStyle;
+  formatter.currencyCode = code;
+
+  return [formatter stringFromNumber:value];
+}`, hot: [[3, 8, 9], [6, 7, 8, 10]] },
+    cart: { file: 'CartButton',
+      swift: `Button("장바구니에 담기") {
+  withAnimation(.bouncy) {
+    cart.add(product)
+  }
+}
+.sensoryFeedback(.success, trigger: cart.count)`,
+      objc: `- (void)addToCart {
+  [self.cart addProduct:self.product];
+  [self updateBadge];
+
+  UINotificationFeedbackGenerator *haptic =
+    [[UINotificationFeedbackGenerator alloc] init];
+  [haptic notificationOccurred:
+    UINotificationFeedbackTypeSuccess];
+}`, hot: [[2, 3, 6], [2, 3, 7, 8]] },
+    crop: { file: 'ImageSearch',
+      swift: `func search(_ image: CGImage, crop: CGRect) async {
+  guard let part = image.cropping(to: crop)
+  else { return }
+
+  do {
+    items = try await api.search(image: part)
+  } catch {
+    message = error.localizedDescription
+  }
+}`,
+      objc: `- (void)search:(CGImageRef)image crop:(CGRect)crop {
+  CGImageRef ref =
+    CGImageCreateWithImageInRect(image, crop);
+  UIImage *part = [UIImage imageWithCGImage:ref];
+  CGImageRelease(ref);
+
+  [self.api searchImage:part
+    completion:^(NSArray *items, NSError *error) {
+    dispatch_async(dispatch_get_main_queue(), ^{
+      if (error) { [self showError:error]; return; }
+      self.items = items;
+      [self.collectionView reloadData];
+    });
+  }];
+}`, hot: [[2, 6], [2, 3, 4, 7]] },
+    login: { file: 'BiometricLogin',
+      swift: `func login() async throws {
+  let context = LAContext()
+  var error: NSError?
+
+  guard context.canEvaluatePolicy(policy, error: &error)
+  else { throw LoginError(error) }
+
+  try await context.evaluatePolicy(
+    policy, localizedReason: "로그인")
+
+  try tokenStore.save(token)
+}`,
+      objc: `- (void)login {
+  LAContext *context = [[LAContext alloc] init];
+  NSError *error = nil;
+
+  if (![context canEvaluatePolicy:policy error:&error]) {
+    [self showError:error];
+    return;
+  }
+
+  [context evaluatePolicy:policy localizedReason:@"로그인"
+    reply:^(BOOL success, NSError *error) {
+    if (!success) { [self showError:error]; return; }
+    [self.tokenStore save:self.token];
+  }];
+}`, hot: [[8, 9], [10, 11]] },
+    share: { file: 'TokenStore',
+      swift: `func load() -> Data? {
+  let query: [CFString: Any] = [
+    kSecClass: kSecClassGenericPassword,
+    kSecAttrAccount: "token",
+    kSecAttrAccessGroup: sharedGroup,
+    kSecReturnData: true
+  ]
+
+  var item: CFTypeRef?
+  SecItemCopyMatching(query as CFDictionary, &item)
+  return (item as? Data).flatMap(decrypt)
+}`,
+      objc: `- (NSData *)load {
+  NSDictionary *query = @{
+    (id)kSecClass: (id)kSecClassGenericPassword,
+    (id)kSecAttrAccount: @"token",
+    (id)kSecAttrAccessGroup: self.sharedGroup,
+    (id)kSecReturnData: @YES
+  };
+
+  CFTypeRef item = NULL;
+  SecItemCopyMatching(
+    (__bridge CFDictionaryRef)query, &item);
+  return [self decrypt:CFBridgingRelease(item)];
+}`, hot: [[5, 10, 11], [5, 10, 11, 12]] },
+    load: { file: 'RankingModel',
+      swift: `func load() async {
+  state = .loading(cache.ranking)
+
+  do {
+    let ranking = try await api.ranking()
+    cache.ranking = ranking
+    state = .loaded(ranking)
+  } catch APIError.rateLimited {
+    state = .stale(cache.ranking)
+  } catch {
+    state = .failed
+  }
+}`,
+      objc: `- (void)load {
+  [self showLoading:self.cache.ranking];
+
+  [self.api ranking:^(NSArray *items, NSError *error) {
+    if (!error) {
+      self.cache.ranking = items;
+      [self showRanking:items];
+    } else if (error.code == APIErrorRateLimited) {
+      [self showStale:self.cache.ranking];
+    } else {
+      [self showFailure];
+    }
+  }];
+}`, hot: [[2], [2]] },
+  };
+  const WORDS = 'func|let|var|guard|else|return|do|catch|try|await|async|throws|throw|for|in|if|extension|self|weak|as|nil|true|void|id|BOOL|YES|NULL|__bridge';
+  const TOKEN = new RegExp(`(@?"[^"]*")|\\b(${WORDS})\\b|\\b([A-Z]\\w+)|\\b(\\d[\\d.]*)\\b`, 'g');
+  const color = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(TOKEN, (m, s, k, y, n) => `<span class="${s ? 's' : k ? 'k' : y ? 't' : 'n'}">${m}</span>`);
+  let lang = 0, codeKey = 'filter', codeHot = null;
+  const code = (key, hot = CODE[key].hot) => {
+    codeKey = key; codeHot = hot;
+    const c = CODE[key];
+    $('file').textContent = c.file + (lang ? '.m' : '.swift');
+    $('src').innerHTML = '<code>' + (lang ? c.objc : c.swift).split('\n').map((l, i) => `<span class="ln${hot[lang].includes(i + 1) ? ' hot' : ''}">${color(l) || ' '}</span>`).join('') + '</code>';
+    $('src').scrollTop = Math.max(0, (Math.max(...hot[lang], 0) - 13) * 22);
+  };
+  segment($('lang'), ['Swift', 'Objective-C'], i => { lang = i; code(codeKey, codeHot); });
+  const say = t => { const p = document.createElement('p'); p.textContent = t; $('con').append(p); while ($('con').children.length > 3) $('con').firstChild.remove(); };
+
+  /* 다이내믹 아일랜드 */
+  let diTimer;
+  const island = (cls = '', html = '', ms = 0) => {
+    clearTimeout(diTimer); $('di').className = 'di ' + cls; $('di').innerHTML = html;
+    if (ms) diTimer = setTimeout(island, ms);
+  };
+
+  /* 쇼핑 */
+  const ITEMS = [
+    ['라운지 체어', '리빙', 189000, 'chair', '#3f7de0', '#dfe9fa'], ['스니커즈', '패션', 79000, 'shoe', '#e2574c', '#fae3df'],
+    ['플로어 램프', '리빙', 49000, 'lamp', '#f3c14b', '#fbf0d3'], ['헤드폰', '디지털', 129000, 'head', '#5566c9', '#e3e6f8'],
+    ['캔버스 토트백', '패션', 32000, 'bag', '#e9b44c', '#f9edd4'], ['머그컵', '리빙', 14000, 'mug', '#4aa58b', '#dcf0ea'],
+    ['벽시계', '리빙', 38000, 'clock', '#2b4a8c', '#dfe5f2'], ['테이블 화분', '리빙', 24000, 'plant', '#d98b62', '#f6e6dc'],
+    ['러닝화', '패션', 94000, 'shoe', '#2f73d9', '#dde9fa'], ['데일리 토트백', '패션', 36000, 'bag', '#7b8fb8', '#e6eaf3'],
+    ['무선 헤드폰', '디지털', 159000, 'head', '#d98577', '#f8e6e2'], ['패브릭 체어', '리빙', 149000, 'chair', '#6ba377', '#e0efe3'],
+    ['스탠드 조명', '리빙', 58000, 'lamp', '#8fb1e6', '#e2ebf9'], ['원목 벽시계', '리빙', 42000, 'clock', '#a9764a', '#f1e6db'], ['대형 화분', '리빙', 46000, 'plant', '#5f7fb5', '#e2e9f4'],
+    ['독서용 체어', '리빙', 169000, 'chair', '#c98b4e', '#f5e8da'], ['무드 조명', '리빙', 64000, 'lamp', '#e58f7b', '#fae6e1'], ['미니 벽시계', '리빙', 28000, 'clock', '#4aa58b', '#dcf0ea'], ['미니 화분', '리빙', 18000, 'plant', '#6e7787', '#e8eaee'], ['가죽 토트백', '패션', 118000, 'bag', '#a05c3c', '#f2e2da'],
+  ].map(([name, cat, won, art, c, b], id) => ({ id, name, cat, won, art, c, b }));
+  const RATE = { KRW: 1, USD: 1 / 1400, JPY: 1 / 9.4, SGD: 1 / 1050 };
+  let money = 'KRW', bag = 0;
+  const price = won => new Intl.NumberFormat('ko-KR', { style: 'currency', currency: money }).format(won * RATE[money]);
+  const art = p => `<svg viewBox="0 0 100 100" style="--c:${p.c}" aria-hidden="true"><use href="#p-${p.art}"/></svg>`;
+  const card = p => `<button type="button" class="pc" data-id="${p.id}" style="--b:${p.b}"><span class="pa">${art(p)}</span>${p.name}<b data-won="${p.won}">${price(p.won)}</b></button>`;
+  $('pg').innerHTML = ITEMS.map(card).join('') + '<p class="none" hidden>조건에 맞는 상품이 없습니다.</p>';
+  const cards = [...$('pg').querySelectorAll('.pc')];
+  let cat = '전체';
+  const lo = $('lo'), hi = $('hi');
+  const relist = () => {
+    const was = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
+    const q = $('q').value.trim(); let n = 0;
+    cards.forEach((c, i) => { const p = ITEMS[i]; c.hidden = !((cat === '전체' || p.cat === cat) && p.won >= +lo.value && p.won <= +hi.value && p.name.includes(q)); n += !c.hidden; });
+    $('pg').lastChild.hidden = n > 0;
+    cards.forEach(c => {
+      if (c.hidden) return;
+      const a = was.get(c), b = c.getBoundingClientRect();
+      if (!a) c.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: time(380), easing: EASE });
+      else if (a.left !== b.left || a.top !== b.top) c.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: time(480), easing: EASE });
+    });
+    return n;
+  };
+  const cats = ['전체', '패션', '리빙', '디지털'];
+  segment($('chips'), cats, i => { cat = cats[i]; const n = relist(); code('filter'); say(`카테고리 "${cat}" 상품 ${n}개`); });
+  $('chips').insertAdjacentHTML('beforeend', '<button type="button" class="fl" aria-expanded="false">가격</button>');
+  const fl = $('chips').lastChild;
+  const rangeUi = n => {
+    $('fsv').textContent = `${price(+lo.value)} – ${price(+hi.value)}`; $('fsok').textContent = `상품 ${n}개 보기`;
+    const at = v => `calc(17px + (100% - 34px) * ${(v - 10000) / 190000})`;
+    $('dual').style.setProperty('--l', at(lo.value)); $('dual').style.setProperty('--r', at(hi.value));
+    lo.setAttribute('aria-valuetext', price(+lo.value)); hi.setAttribute('aria-valuetext', price(+hi.value));
+  };
+  const filterSheet = on => { $('appA').classList.toggle('f-on', on); fl.setAttribute('aria-expanded', on); };
+  fl.onclick = () => { filterSheet(true); code('filter'); say('가격 필터를 열었습니다'); };
+  $('dim').onclick = () => filterSheet(false);
+  $('fsok').onclick = () => { filterSheet(false); fl.focus({ preventScroll: true }); };
+  $('fs').onkeydown = e => { if (e.key === 'Escape') $('fsok').click(); };
+  lo.oninput = () => { if (+lo.value > +hi.value - 10000) lo.value = +hi.value - 10000; ranged(); };
+  hi.oninput = () => { if (+hi.value < +lo.value + 10000) hi.value = +lo.value + 10000; ranged(); };
+  const ranged = () => { const n = relist(); rangeUi(n); if (codeKey !== 'filter') code('filter'); };
+  lo.onchange = hi.onchange = () => say(`가격 ${price(+lo.value)} – ${price(+hi.value)} 상품 ${relist()}개`);
+  rangeUi(ITEMS.length);
+  let typing;
+  $('q').oninput = () => { code('search'); clearTimeout(typing); typing = setTimeout(() => say(`"${$('q').value}" 검색 결과 ${relist()}개`), 300); };
+  $('cur').onclick = () => {
+    const all = Object.keys(RATE); money = all[(all.indexOf(money) + 1) % all.length];
+    $('cur').textContent = money;
+    $('appA').querySelectorAll('[data-won]').forEach((b, i) => { b.textContent = price(+b.dataset.won); b.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: time(360), delay: calm.matches ? 0 : Math.min(i, 8) * 28, easing: EASE, fill: 'backwards' }); });
+    rangeUi(relist()); code('price'); say(`통화 ${money} (예시 환율)`);
+  };
+
+  /* 상품 상세: 카드가 그대로 커지고, 왼쪽 끝에서 밀면 돌아간다 */
+  const dt = $('dt'); let from = null;
+  const shrunk = () => {
+    const W = $('appA').getBoundingClientRect(), r = from.getBoundingClientRect(), k = r.width / W.width || .3;
+    return { transform: `translate(${r.left - W.left}px,${r.top - W.top}px) scale(${k})`, clipPath: `inset(0 0 ${Math.max(0, dt.offsetHeight - r.height / k)}px 0 round ${20 / k}px)` };
+  };
+  const FULL = { transform: 'none', clipPath: 'inset(0 0 0px 0 round 0px)' };
+  const openItem = (el, focus) => {
+    const p = ITEMS[el.dataset.id]; from = el.querySelector('.pa');
+    dt.innerHTML = `<div class="edge"></div><button type="button" class="back" aria-label="목록으로">${ico('back')}</button><span class="pa" style="--b:${p.b};background:${p.b}">${art(p)}</span><div class="tx"><h4>${p.name}</h4><b data-won="${p.won}">${price(p.won)}</b><p>왼쪽 끝을 잡고 오른쪽으로 밀면 목록으로 돌아갑니다.</p><button type="button" class="wide">장바구니에 담기</button></div>`;
+    dt.style.cssText = ''; dt.hidden = false;
+    dt.animate([shrunk(), FULL], { duration: time(520), easing: EASE });
+    code('detail'); say(`${p.name} 상세를 열었습니다`);
+    const back = dt.querySelector('.back'); if (focus) back.focus({ preventScroll: true });
+    back.onclick = e => closeItem(!e.detail);
+    dt.querySelector('.wide').onclick = () => {
+      bag++; $('cart').innerHTML = `${ico('bag')}<b>${bag}</b>`; $('cart').setAttribute('aria-label', `장바구니 ${bag}개`);
+      island('msg-on', `<p>${art(p)}장바구니에 담았습니다</p>`, 1700); code('cart'); say(`장바구니 ${bag}개`);
+    };
+    const edge = dt.querySelector('.edge'); let x0 = null, dx = 0;
+    edge.onpointerdown = e => { x0 = e.clientX; dx = 0; edge.setPointerCapture(e.pointerId); };
+    edge.onpointermove = e => { if (x0 === null) return; dx = Math.max(0, e.clientX - x0); const k = 1 - Math.min(dx / 1100, .24); dt.style.cssText = `transform:translate(${dx * .8}px,${dx * .16}px) scale(${k});clip-path:inset(0 0 0px 0 round ${Math.min(44, dx)}px)`; };
+    edge.onpointerup = edge.onpointercancel = () => {
+      if (x0 === null) return; x0 = null;
+      if (dx > 64) return closeItem();
+      const now = { transform: dt.style.transform || 'none', clipPath: dt.style.clipPath || FULL.clipPath }; dt.style.cssText = '';
+      dt.animate([now, FULL], { duration: time(320), easing: EASE });
+    };
+  };
+  const closeItem = focus => {
+    if (dt.hidden) return;
+    const now = { transform: dt.style.transform || 'none', clipPath: dt.style.clipPath || FULL.clipPath }, el = from;
+    const a = dt.animate([now, shrunk()], { duration: time(430), easing: EASE, fill: 'forwards' });
+    a.onfinish = () => { a.cancel(); dt.hidden = true; dt.style.cssText = ''; if (focus) el.closest('.pc')?.focus({ preventScroll: true }); };
+    say('목록으로 돌아왔습니다');
+  };
+  $('appA').addEventListener('click', e => { const el = e.target.closest('.pc'); if (el) openItem(el, !e.detail && !ghost); });
+
+  /* 사진으로 찾기: 영역과 가장 많이 겹치는 물건을 찾는다 (300×236 좌표) */
+  const THINGS = [['lamp', '조명', 23, 84, 76, 126], ['chair', '의자', 102, 112, 96, 100], ['clock', '벽시계', 121, 21, 54, 54], ['plant', '화분', 225, 16, 56, 72], ['bag', '가방', 214, 152, 66, 68]];
+  let box = [102, 112, 96, 100], scan = 0;
+  const crop = $('crop');
+  const place = () => { const [x, y, w, h] = box; crop.style.cssText = `left:${x / 3}%;top:${y / 2.36}%;width:${w / 3}%;height:${h / 2.36}%`; };
+  const lookup = async quiet => {
+    const me = ++scan, [x, y, w, h] = box;
+    const best = THINGS.map(t => { const iw = Math.max(0, Math.min(x + w, t[2] + t[4]) - Math.max(x, t[2])), ih = Math.max(0, Math.min(y + h, t[3] + t[5]) - Math.max(y, t[3])); return [iw * ih / (w * h + t[4] * t[5] - iw * ih), t]; }).sort((a, b) => b[0] - a[0])[0];
+    if (!quiet) { crop.classList.remove('scan'); void crop.offsetWidth; crop.classList.add('scan'); code('crop'); say(`영역 ${Math.round(w)}×${Math.round(h)} 검색`); await wait(700); if (me !== scan) return; crop.classList.remove('scan'); }
+    const hit = best[0] > .12 && best[1];
+    $('hitT').textContent = hit ? `${hit[1]}와 비슷한 상품`.replace('조명와', '조명과').replace('화분와', '화분과').replace('가방와', '가방과') : '찾은 상품이 없습니다';
+    const same = hit ? ITEMS.filter(p => p.art === hit[0]) : [];
+    $('hit').innerHTML = same.map(card).join('') || '<p class="none">물건 쪽으로 사각형을 옮겨 보세요.</p>';
+    if (quiet) return;
+    [...$('hit').children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: time(420), delay: calm.matches ? 0 : i * 60, easing: EASE, fill: 'backwards' }));
+    say(hit ? `${hit[1]} 상품 ${same.length}개를 찾았습니다` : '일치하는 상품이 없습니다');
+  };
+  const clampBox = ([x, y, w, h]) => { w = Math.min(300, Math.max(44, w)); h = Math.min(236, Math.max(44, h)); return [Math.min(300 - w, Math.max(0, x)), Math.min(236 - h, Math.max(0, y)), w, h]; };
+  let grab0 = null;
+  crop.onpointerdown = e => { crop.classList.remove('fly'); grab0 = { x: e.clientX, y: e.clientY, box: [...box], n: [...crop.children].indexOf(e.target), moved: false }; crop.setPointerCapture(e.pointerId); };
+  crop.onpointermove = e => {
+    if (!grab0) return;
+    const k = 300 / $('photo').clientWidth, dx = (e.clientX - grab0.x) * k, dy = (e.clientY - grab0.y) * k; let [x, y, w, h] = grab0.box;
+    if (Math.abs(dx) + Math.abs(dy) > 3) grab0.moved = true;
+    if (grab0.n < 0) { x += dx; y += dy; }
+    else {
+      const R = x + w, B = y + h;
+      if (grab0.n % 2) w = Math.min(300, R + dx) - x; else { x = Math.max(0, Math.min(R - 44, x + dx)); w = R - x; }
+      if (grab0.n > 1) h = Math.min(236, B + dy) - y; else { y = Math.max(0, Math.min(B - 44, y + dy)); h = B - y; }
+    }
+    box = clampBox([x, y, w, h]); place();
+  };
+  crop.onpointerup = crop.onpointercancel = () => { if (grab0?.moved) { lookup(); setTimeout(() => { grab0 = null; }); } else grab0 = null; };
+  crop.onkeydown = e => {
+    const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!d) return;
+    e.preventDefault(); box = clampBox([box[0] + d[0], box[1] + d[1], box[2], box[3]]); place(); clearTimeout(typing); typing = setTimeout(lookup, 350);
+  };
+  $('photo').onclick = e => {
+    if (grab0) return;
+    const r = $('photo').getBoundingClientRect(), x = (e.clientX - r.left) * 300 / r.width, y = (e.clientY - r.top) * 300 / r.width;
+    const t = THINGS.find(t => x > t[2] && x < t[2] + t[4] && y > t[3] && y < t[3] + t[5]); if (!t) return;
+    crop.classList.add('fly'); box = t.slice(2); place(); lookup();
+  };
+  place(); lookup(true);
+
+  /* Face ID 로그인과 앱 전환 */
+  const FAILS = [null, ['authenticationFailed', '얼굴이 일치하지 않았습니다'], ['userCancel', '사용자가 취소했습니다'], ['biometryNotEnrolled', '등록된 얼굴이 없습니다'], ['biometryNotAvailable', '생체인증을 쓸 수 없는 기기입니다']];
+  let faceCase = 0, turn = 0;
+  const my = $('my'), appA = $('appA'), appB = $('appB');
+  const loginView = err => {
+    my.innerHTML = `<h4>앱 A</h4><div class="id"><span class="av c-blue">${ico('face')}</span><h5>로그인이 필요합니다</h5>${err ? `<p>${err[1]}</p><code>${err[0]}</code>` : '<p>Face ID로 빠르게 로그인하세요.</p>'}</div><button type="button" class="wide">Face ID로 로그인</button>`;
+    my.querySelector('.wide').onclick = login;
+  };
+  const resetFace = () => { turn++; island(); appB.hidden = true; appA.style.cssText = ''; loginView(); };
+  const login = async () => {
+    const me = ++turn, live = () => me === turn, err = FAILS[faceCase], early = faceCase > 2;
+    my.querySelector('.wide').disabled = true;
+    if (early) { code('login', [[5, 6], [5, 6, 7]]); island('face-on no-on', ico('face').replace('ico"', 'ico no"'), 1100); say(`canEvaluatePolicy 실패: ${err[0]}`); loginView(err); return; }
+    code('login'); say('얼굴을 확인하고 있습니다'); island('face-on', ico('face').replace('ico"', 'ico look"'));
+    await wait(1300); if (!live()) return;
+    if (err) { code('login', [[8, 9], [12]]); island('face-on no-on', ico('face').replace('ico"', 'ico no"'), 1100); say(`evaluatePolicy 실패: ${err[0]}`); loginView(err); return; }
+    code('login', [[11], [13]]); island('face-on', ico('check').replace('ico"', 'ico ok"'), 1000); say('인증 성공. 토큰을 암호화해 저장했습니다');
+    my.innerHTML = `<h4>앱 A</h4><div class="id"><span class="av c-blue">${ico('check')}</span><h5>로그인했습니다</h5><p>이제 같은 회사의 다른 앱을 열어 보세요.</p></div><button type="button" class="wide">앱 B 열기</button>`;
+    my.querySelector('.wide').onclick = toB;
+  };
+  const slide = (el, a, b) => el.animate([a, b], { duration: time(620), easing: EASE, fill: 'forwards' });
+  const HERE = { transform: 'none' }, LEFT = { transform: 'translateX(-108%) scale(.9)' }, RIGHT = { transform: 'translateX(108%) scale(.9)' };
+  const toB = async () => {
+    const me = ++turn;
+    appB.innerHTML = `<div class="scr my"><h4>앱 B</h4><div class="id"><span class="av c-green">${ico('key')}</span><h5>바로 시작합니다</h5><p>앱 A가 저장한 토큰을 읽어<br>로그인 화면을 건너뛰었습니다.</p></div><button type="button" class="wide lo">처음부터 다시 해 보기</button></div>`;
+    appB.hidden = false; slide(appA, HERE, LEFT); slide(appB, RIGHT, HERE); code('share'); say('공유 Keychain에서 토큰을 읽었습니다');
+    appB.querySelector('.wide').onclick = async () => { const a = slide(appA, LEFT, HERE), b = slide(appB, HERE, RIGHT); loginView(); say('로그아웃한 상태로 돌아왔습니다'); await b.finished; [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel()); appB.hidden = true; };
+  };
+  loginView();
+
+  /* 순위: 상황에 따라 다른 화면 */
+  const tone = ['c-sky', 'c-blue', 'c-green', 'c-violet', 'c-teal', 'c-ink', 'c-sky'];
+  const rows = `<ul class="rk">${tone.map((c, i) => `<li>${i + 1}<i class="${c}"></i>캐릭터 ${'ABCDEFG'[i]}<span>Lv.${100 - i}</span></li>`).join('')}</ul>`;
+  let netCase = 0, netRun = 0;
+  const netView = (body, busy) => {
+    $('net').innerHTML = `<div class="pull"><div class="ptr"><i class="spin"></i></div><div class="hd"><h4>순위</h4>${busy ? '<i class="spin"></i>' : `<button type="button" class="rf" aria-label="새로고침">${ico('redo')}</button>`}</div></div>${body}`;
+    $('net').querySelectorAll('.rf, .wide').forEach(b => b.onclick = () => load(true));
+    const pull = $('net').querySelector('.pull'), ptr = pull.firstChild; let y0 = null, d = 0;
+    pull.onpointerdown = e => { if (busy || e.target.closest('button')) return; y0 = e.clientY; d = 0; pull.setPointerCapture(e.pointerId); };
+    pull.onpointermove = e => { if (y0 === null) return; d = Math.min(92, Math.max(0, e.clientY - y0) * .6); ptr.style.height = d + 'px'; };
+    pull.onpointerup = pull.onpointercancel = () => { if (y0 === null) return; y0 = null; if (d > 42) load(true); else ptr.style.height = 0; };
+  };
+  const load = async keep => {
+    const me = ++netRun; code('load'); say('저장된 순위를 먼저 표시합니다');
+    netView('<p class="msg">저장된 순위를 먼저 보여주고 있습니다.</p>' + rows, true);
+    if (keep) $('net').tabIndex = -1, ghost || $('net').focus({ preventScroll: true });
+    await wait([800, 3200, 1100, 1100][netCase]); if (me !== netRun) return;
+    if (netCase < 2) { code('load', [[5, 6, 7], [5, 6, 7]]); say(netCase ? '3.2초 만에 응답을 받았습니다' : '최신 순위를 받았습니다'); netView('<p class="msg">방금 업데이트했습니다. 여기를 당겨 새로고침하세요.</p>' + rows); }
+    else if (netCase === 2) { code('load', [[10, 11], [10, 11]]); say('요청 실패'); netView(`<div class="err">${ico('wifi')}<h5>순위를 불러오지 못했습니다</h5><p class="msg">잠시 후 다시 시도해 주세요.</p></div><button type="button" class="wide lo">다시 시도</button>`); }
+    else { code('load', [[8, 9], [8, 9]]); say('API 한도 초과. 이전 순위를 유지합니다'); netView('<p class="msg warn">최신 순위를 불러오지 못해 이전 순위를 보여드립니다.</p><div class="old">' + rows + '</div>'); }
+  };
+
+  /* 기능 전환 */
+  const SCENES = [
+    { s: 'shop', n: '쇼핑', i: 'bag', t: '상품 전시와 가격 필터', p: 'Qoo10 통합 앱에서 상품 전시, 검색 결과, 가격 범위 필터 화면을 개발하고 국가별 화면을 개선했습니다.', y: '상품을 누른 뒤 왼쪽 끝에서 밀어 돌아와 보세요. 가격 필터와 통화도 바뀝니다.', open: 's-swift', code: 'filter' },
+    { s: 'image', n: '사진 검색', i: 'crop', t: '이미지 검색과 크롭', p: 'Qoo10 통합 앱의 이미지 검색·크롭 기능을 개선하고, 화면을 작은 단위로 쪼개 Swift로 옮겼습니다.', y: '사각형을 끌거나 모서리를 당겨 다른 물건에 맞춰 보세요.', open: 's-swift', code: 'crop' },
+    { s: 'face', n: 'Face ID', i: 'face', t: '한 번 로그인하면 다른 앱에서도', p: '기존 로그인에 Face ID를 연결하고, 암호화한 토큰을 Keychain Access Group으로 자사 앱 2개가 함께 쓰게 했습니다.', y: '로그인한 뒤 앱 B를 열어 보세요. 실패하는 상황도 고를 수 있습니다.', open: 's-face', code: 'login', knob: ['성공', '실패', '취소', '미등록', '미지원'], turn: i => { faceCase = i; [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel()); resetFace(); code('login'); } },
+    { s: 'net', n: '장애 대응', i: 'rank', t: '네트워크가 흔들려도 앱은 그대로', p: '던파OFF에서 트래픽 급증과 외부 API 한도 초과를 겪으며, 요청 결과마다 보여줄 화면을 나눴습니다.', y: '상황을 고르고, 순위 제목을 아래로 당겨 새로고침해 보세요.', open: 's-dnf', code: 'load', knob: ['정상', '지연', '실패', '한도 초과'], turn: i => { netCase = i; $('con').innerHTML = ''; load(); } },
+  ];
+  let ghost = false;
+  const go = i => {
+    const c = SCENES[i];
+    document.querySelectorAll('#appA > .scr').forEach(e => e.hidden = e.dataset.s !== c.s);
+    dt.hidden = true; dt.style.cssText = ''; filterSheet(false); netRun++;
+    [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel()); faceCase = netCase = 0; resetFace();
+    setScene(i); setTb(i);
+    $('wT').textContent = c.t; $('wP').textContent = c.p; $('wY').textContent = c.y; $('more').onclick = () => openSheet(c.open);
+    $('knob').innerHTML = ''; if (c.knob) { const k = document.createElement('div'); k.className = 'seg'; k.setAttribute('role', 'group'); k.setAttribute('aria-label', '상황 선택'); $('knob').append(k); segment(k, c.knob, c.turn); }
+    $('con').innerHTML = ''; code(c.code); say(`${c.n} 화면을 열었습니다`);
+    if (c.s === 'net') load();
+  };
+  const setScene = segment($('scene'), SCENES.map(c => c.n), go);
+  const setTb = segment($('tb'), SCENES.map(c => ico(c.i) + c.n), go);
+  go(0);
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { stop(); go(+a.dataset.go); }));
+
+  /* 처음 보일 때 한 번 스스로 움직여 보인다. 사용자가 만지면 멈춘다 */
+  let touched = calm.matches;
+  const stop = () => { touched = true; $('tap').style.opacity = 0; };
+  document.querySelector('.sim').addEventListener('pointerdown', stop, true); document.querySelector('.sim').addEventListener('keydown', stop, true);
+  const press = async el => {
+    if (touched || !el) return;
+    const d = $('dev').getBoundingClientRect(), r = el.getBoundingClientRect(), t = $('tap');
+    t.style.left = r.left - d.left + r.width / 2 + 'px'; t.style.top = r.top - d.top + r.height / 2 + 'px'; t.style.opacity = 1;
+    await wait(800); if (touched) return; t.style.scale = .75; await wait(140); t.style.scale = 1; if (touched) return;
+    ghost = true; el.click(); ghost = false;
+  };
+  const tour = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return; tour.disconnect(); await wait(500);
+    await press(cards[1]); await wait(1300); await press(dt.querySelector('.wide')); await wait(1500); await press(dt.querySelector('.back')); await wait(800); await press($('cur')); await wait(900);
+    $('tap').style.opacity = 0;
+  }, { threshold: .55 });
+  tour.observe($('dev'));
+
+  /* 모듈 계층 */
+  const layers = [...$('stack').children];
+  layers.forEach(b => b.onclick = () => { layers.forEach(x => x.setAttribute('aria-pressed', x === b)); $('say').textContent = b.dataset.say; });
+
+  /* 탭 바: 화면 가운데에 있는 구역을 표시. 끝까지 내리면 연락 */
+  const tabs = [...$('tabs').children];
+  const spots = [$('home'), ...document.querySelectorAll('[data-tab]')];
+  let now = -1, due = 0;
+  const mark = () => {
+    due = 0;
+    const end = scrollY + innerHeight >= root.scrollHeight - 4;
+    const at = end ? spots.at(-1) : spots.filter(s => s.getBoundingClientRect().top <= innerHeight / 2).at(-1);
+    const n = +(at?.dataset.tab || 0);
+    if (n === now) return;
+    now = n;
+    $('tabs').style.setProperty('--i', n);
+    tabs.forEach((t, i) => i === n ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+  };
+  const queue = () => { due ||= requestAnimationFrame(mark); };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); mark();
+
+  /* 시트: 바깥을 누르거나 손잡이를 끌어내리면 닫힌다 */
+  document.querySelectorAll('.sheet').forEach(d => {
+    d.setAttribute('aria-labelledby', d.id + '-t');
+    d.insertAdjacentHTML('afterbegin', `<div class="grab"><div><h3 id="${d.id}-t">${d.dataset.t}</h3><button type="button" aria-label="닫기">${ico('x')}</button></div></div>`);
+    d.querySelector('section').tabIndex = 0;
+    const grab = d.firstElementChild;
+    grab.querySelector('button').onclick = () => d.close();
+    d.onclick = e => { if (e.target === d) d.close(); };
+    d.onclose = () => { d.classList.remove('drag'); d.style.removeProperty('--y'); };
+    let from = null, y = 0;
+    grab.onpointerdown = e => { if (e.target.closest('button')) return; from = e.clientY; y = 0; grab.setPointerCapture(e.pointerId); d.classList.add('drag'); };
+    grab.onpointermove = e => { if (from === null) return; y = Math.max(0, e.clientY - from); d.style.setProperty('--y', y + 'px'); };
+    grab.onpointerup = grab.onpointercancel = () => { if (from === null) return; from = null; d.classList.remove('drag'); if (y > 110) d.close(); else d.style.removeProperty('--y'); };
   });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openSheet(b.dataset.open));
+}
 </script>
 </body>
 </html>
