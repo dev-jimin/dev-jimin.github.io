@@ -143,9 +143,8 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .tabs svg { width: 23px; height: 23px; }
 
 /* ── 시뮬레이터 ── */
-.sim { display: grid; grid-template: "p a" auto "p c" auto / 324px minmax(0, 1fr); gap: 14px clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(28px, 3.4vw, 44px); }
-.sim-a { grid-area: a; align-self: end; } .sim-c { grid-area: c; align-self: start; }
-.dev { grid-area: p; width: 324px; max-width: 100%; margin: 0 auto; }
+.sim { display: grid; grid-template-columns: 324px minmax(0, 1fr); gap: 22px clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(28px, 3.4vw, 44px); }
+.dev { width: 324px; max-width: 100%; margin: 0 auto; }
 .dev .in-s { height: 100%; border-radius: 47px; overflow: hidden; position: relative; background: #000; isolation: isolate; }
 .app-w { position: absolute; inset: 0; background: var(--bg); overflow: hidden; border-radius: 47px; }
 .sb { position: absolute; z-index: 9; inset: 0 0 auto; height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 6px 26px 0; font-size: 14px; font-weight: 700; pointer-events: none; }
@@ -153,73 +152,27 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .di { position: absolute; z-index: 10; top: 10px; left: 50%; translate: -50% 0; width: 94px; height: 27px; border-radius: 30px; background: #000; color: #fff; overflow: hidden; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; transition: width .6s var(--spring), height .6s var(--spring), border-radius .4s; pointer-events: none; }
 .di > * { grid-area: 1 / 1; animation: in-di .35s .08s both; }
 @keyframes in-di { from { opacity: 0; scale: .7; } }
-.di.msg-on { width: 236px; height: 52px; } .di.face-on { width: 96px; height: 96px; border-radius: 32px; }
-.di p { display: flex; gap: 10px; align-items: center; white-space: nowrap; } .di p svg { width: 30px; height: 30px; }
+.di.face-on { width: 96px; height: 96px; border-radius: 32px; }
 .di .ico { width: 46px; height: 46px; } .di .ok { color: #5ee087; } .di .no { color: #ff8a84; }
 .di .look { animation: scan .7s ease-in-out infinite alternate; }
 .di.no-on { animation: shake .45s; }
 @keyframes scan { to { opacity: .4; } }
 @keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
-.scr { position: absolute; inset: 0 0 66px; padding: 50px 16px 14px; overflow-y: auto; scrollbar-width: none; }
+.scr { position: absolute; inset: 0; padding: 50px 16px 34px; overflow-y: auto; scrollbar-width: none; }
 .scr::-webkit-scrollbar { display: none; }
 .scr h4 { font-size: 27px; letter-spacing: -.045em; line-height: 1.2; }
-.tb { position: absolute; z-index: 5; inset: auto 0 0; height: 66px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 6px 14px; border-top: .5px solid var(--line); background: var(--bg); }
-.tb button { display: grid; justify-items: center; align-content: center; gap: 1px; font-size: 11px; font-weight: 600; color: var(--sub); }
-.tb svg { width: 23px; height: 23px; } .tb [aria-pressed=true] { color: var(--tint-ink); }
 .dev .in-s::after { content: ""; position: absolute; z-index: 11; left: 50%; bottom: 6px; translate: -50% 0; width: 108px; height: 4px; border-radius: 9px; background: light-dark(#000, #fff); pointer-events: none; }
 
 .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.hd div { display: flex; align-items: center; gap: 6px; }
-.cur { min-height: 34px; padding: 0 12px; border-radius: 99px; background: var(--fill); font-size: 13px; font-weight: 700; color: var(--tint-ink); }
-.cart { position: relative; width: 34px; height: 34px; display: grid; place-items: center; }
-.cart b { position: absolute; top: -1px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: #e0242c; color: #fff; font-size: 11px; line-height: 18px; text-align: center; padding: 0 4px; }
-.find { display: flex; align-items: center; gap: 6px; background: var(--fill); border-radius: 12px; padding: 0 10px; height: 38px; margin: 10px 0; color: var(--sub); }
-.find svg { width: 17px; height: 17px; } .find input { flex: 1; border: 0; background: none; font: 500 16px/1 inherit; font-family: inherit; color: var(--ink); height: 100%; outline: 0; }
-.find:focus-within { box-shadow: 0 0 0 2px var(--tint-ink); }
-.chips { display: flex; gap: 6px; margin-bottom: 12px; } .chips button { min-height: 34px; padding: 0 11px; border-radius: 99px; font-size: 13px; font-weight: 600; background: var(--fill); white-space: nowrap; }
-.chips [aria-pressed=true] { background: var(--ink); color: var(--bg); } .chips .fl { margin-left: auto; color: var(--tint-ink); }
-.pg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
-.pc { display: block; width: 100%; text-align: left; font-size: 13.5px; line-height: 1.4; } .pc[hidden] { display: none; }
-.pa { display: block; aspect-ratio: 1; border-radius: 20px; background: var(--b); padding: 13%; margin-bottom: 7px; transition: scale .4s var(--spring); } .pc:active .pa { scale: .95; }
-.pa svg { width: 100%; height: 100%; } .pc b { display: block; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.none { grid-column: 1 / -1; text-align: center; color: var(--sub); padding: 40px 0; font-size: 14.5px; }
-
-.dt { position: absolute; z-index: 7; inset: 0; background: var(--bg); transform-origin: 0 0; overflow: hidden; }
-.dt .pa { border-radius: 0; margin: 0; } .dt .pa:active { scale: 1; }
-.dt .tx { padding: 18px 20px; } .dt h4 { font-size: 22px; letter-spacing: -.035em; line-height: 1.3; } .dt .tx > b { font-size: 20px; } .dt .tx p { color: var(--sub); font-size: 14px; margin: 6px 0 16px; line-height: 1.5; }
-.dt .back { position: absolute; z-index: 2; top: 50px; left: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgb(255 255 255 / .82); color: #111; display: grid; place-items: center; box-shadow: 0 3px 12px rgb(0 0 0 / .14); }
-.dt .edge { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 34px; touch-action: none; cursor: grab; }
 .wide { display: flex; width: 100%; min-height: 50px; border-radius: 16px; background: var(--tint-ink); color: light-dark(#fff, #04153a); font-weight: 700; font-size: 16px; align-items: center; justify-content: center; gap: 8px; transition: scale .4s var(--spring); } .wide:active { scale: .97; }
 .wide.lo { background: var(--fill); color: var(--ink); }
 
-.dim { position: absolute; z-index: 7; inset: 0; background: rgb(0 0 0 / .36); opacity: 0; pointer-events: none; transition: opacity .35s; }
-.fs { position: absolute; z-index: 8; inset: auto 6px 6px; border-radius: 34px 34px 42px 42px; background: var(--card); padding: 22px 20px 24px; translate: 0 calc(100% + 12px); visibility: hidden; transition: translate .5s var(--settle), visibility .5s; }
-.f-on .dim { opacity: 1; pointer-events: auto; } .f-on .fs { translate: 0 0; visibility: visible; }
-.fs h5 { font-size: 18px; } .fs output { display: block; font-size: 14.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
-.dual { position: relative; height: 44px; margin: 8px 0 12px; }
-.dual::before { content: ""; position: absolute; inset: 19px 0; border-radius: 9px; background: linear-gradient(90deg, var(--fill) var(--l), var(--tint) var(--l), var(--tint) var(--r), var(--fill) var(--r)); }
-.dual input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 44px; background: none; pointer-events: none; }
-.dual input::-webkit-slider-runnable-track { background: none; } .dual input::-moz-range-track { background: none; }
-.dual input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 34px; height: 26px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .15), 0 4px 12px rgb(0 0 0 / .28); cursor: grab; }
-.dual input::-moz-range-thumb { pointer-events: auto; width: 34px; height: 26px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .15), 0 4px 12px rgb(0 0 0 / .28); }
-
-.photo { position: relative; margin: 12px -16px 14px; overflow: hidden; background: #dbe6f2; cursor: pointer; } .photo > svg { width: 100%; height: auto; }
-.crop { position: absolute; border: 2px solid #fff; border-radius: 14px; box-shadow: 0 0 0 999px rgb(8 14 30 / .5); touch-action: none; cursor: move; overflow: visible; }
-.crop.fly { transition: left .5s var(--settle), top .5s var(--settle), width .5s var(--settle), height .5s var(--settle); }
-.crop i { position: absolute; width: 34px; height: 34px; touch-action: none; } .crop i::after { content: ""; position: absolute; inset: 9px; border: 0 solid #fff; }
-.crop i:nth-child(1) { left: -13px; top: -13px; cursor: nwse-resize; } .crop i:nth-child(1)::after { border-width: 5px 0 0 5px; border-radius: 9px 0 0; }
-.crop i:nth-child(2) { right: -13px; top: -13px; cursor: nesw-resize; } .crop i:nth-child(2)::after { border-width: 5px 5px 0 0; border-radius: 0 9px 0 0; }
-.crop i:nth-child(3) { left: -13px; bottom: -13px; cursor: nesw-resize; } .crop i:nth-child(3)::after { border-width: 0 0 5px 5px; border-radius: 0 0 0 9px; }
-.crop i:nth-child(4) { right: -13px; bottom: -13px; cursor: nwse-resize; } .crop i:nth-child(4)::after { border-width: 0 5px 5px 0; border-radius: 0 0 9px; }
-.crop.scan::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #7db8ff; box-shadow: 0 0 16px 5px #5aa2ff; animation: beam .7s ease-in-out; }
-@keyframes beam { to { top: 100%; } }
-.hit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; } .hit .pa { border-radius: 16px; } .hit .pc { font-size: 12.5px; } .hit .pc b { font-size: 13px; }
 .scr h5 { font-size: 16px; letter-spacing: -.02em; }
 
 .my { display: flex; flex-direction: column; } .my .wide { margin-top: 10px; } .my .id { margin: auto 0; text-align: center; } .my .id p { color: var(--sub); font-size: 14.5px; margin-top: 6px; }
 .av { width: 84px; height: 84px; border-radius: 26px; margin: 0 auto 16px; display: grid; place-items: center; color: #fff; font-size: 27px; }
 .my .id code { display: block; margin-top: 10px; font: 600 13px var(--mono); color: var(--bad); }
-#appB { background: light-dark(#eaf7ef, #0c2115); } #appB .scr { inset: 0; padding-bottom: 34px; }
+#appB { background: light-dark(#eaf7ef, #0c2115); }
 
 .pull { touch-action: none; cursor: grab; margin: -50px -16px 0; padding: 50px 16px 0; user-select: none; -webkit-user-select: none; }
 .pull .ptr { height: 0; display: grid; place-items: center; overflow: hidden; } .pull .hd { min-height: 34px; }
@@ -231,21 +184,21 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 .rk li { display: grid; grid-template-columns: 18px 38px 1fr auto; gap: 11px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 650; font-size: 15px; } .rk li:first-child { border: 0; }
 .rk i { height: 38px; border-radius: 12px; } .rk span { color: var(--sub); font-weight: 500; font-size: 13px; } .old { opacity: .6; }
 .err { text-align: center; padding-top: 90px; display: grid; justify-items: center; gap: 8px; } .err svg { width: 46px; height: 46px; color: var(--bad); }
-.tap { position: absolute; z-index: 12; width: 38px; height: 38px; margin: -19px; border-radius: 50%; background: rgb(20 40 90 / .34); border: 2px solid rgb(255 255 255 / .8); pointer-events: none; opacity: 0; transition: left .7s var(--settle), top .7s var(--settle), opacity .25s, scale .15s; }
 
-/* 편집기 */
+/* 선택 버튼과 코드 상자 */
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border-radius: 14px; background: var(--fill); }
 .seg button { min-height: 42px; border-radius: 11px; font-size: 14.5px; font-weight: 600; color: var(--sub); white-space: nowrap; transition: background .25s; }
 .seg button[aria-pressed=true] { background: light-dark(#fff, #5c5c63); color: var(--ink); box-shadow: 0 2px 7px rgb(0 0 0 / .13); }
-.what { margin: 22px 0 16px; } .what p { color: var(--sub); margin-top: 6px; } .what .try { color: var(--tint-ink); font-weight: 650; }
+.what { margin: 22px 0 18px; } .what ul { margin-top: 12px; display: grid; gap: 7px; } .what li { color: var(--sub); padding-left: 17px; position: relative; }
+.what li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--tint); } .what .where { margin-top: 14px; font-weight: 650; }
+.more-h { margin-top: clamp(44px, 5vw, 68px); } .more-h + .points { margin-top: 20px; }
+.con { min-height: 1.6em; margin-top: 12px; font-size: 14.5px; color: var(--sub); }
 .xc { border-radius: 22px; overflow: hidden; background: #1b1d24; color: #e6e7ec; }
 .xc-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 10px 9px 20px; background: #262932; font-size: 14px; font-weight: 600; color: #c3c5d0; }
-.xc-h .seg { background: #15171d; width: 212px; flex: none; } .xc-h .seg button { min-height: 38px; font-size: 13.5px; color: #b3b6c2; } .xc-h .seg [aria-pressed=true] { background: #454a59; color: #fff; }
 .xc pre { font: 500 13.5px/1.62 var(--mono); letter-spacing: 0; padding: 14px 0; overflow-x: auto; height: 332px; counter-reset: n; } .xc pre code { font: inherit; display: block; width: max-content; min-width: 100%; }
 .ln { display: block; padding: 0 20px 0 52px; position: relative; border-left: 3px solid transparent; white-space: pre; transition: background .3s; } .ln::before { counter-increment: n; content: counter(n); position: absolute; left: 0; width: 34px; text-align: right; color: #747988; font-size: 12px; }
 .ln.hot { background: rgb(74 140 255 / .22); border-color: #5ea3ff; }
 .ln .k { color: #ff8fc4; } .ln .t { color: #8fd6ea; } .ln .s { color: #ff9d8a; } .ln .n { color: #d9c97c; }
-.con { border-top: 1px solid #343845; padding: 11px 20px; height: 82px; font: 500 13px/1.55 var(--mono); letter-spacing: 0; color: #aeb2c0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; } .con p:last-child { color: #fff; }
 
 /* ── Swift 전환 ── */
 .fromto { font-size: clamp(68px, 13.6vw, 176px); line-height: 1; font-weight: 850; letter-spacing: -.07em; color: var(--tint-ink); display: flex; align-items: center; gap: .16em; margin-top: clamp(24px, 3vw, 40px); white-space: nowrap; }
@@ -320,11 +273,13 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 /* ── 경력 · 기술 ── */
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); }
 .set { background: var(--card); border-radius: 26px; padding: 4px 22px; margin-top: 24px; }
+#career .set { background: var(--group); }
 .set li { padding: 16px 0; border-top: 1px solid var(--line); } .set li:first-child { border: 0; }
 .set b { font-weight: 680; } .set p { color: var(--sub); font-size: 15px; }
 .set .d { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 14px; } .set .d span { color: var(--sub); font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .end { background: linear-gradient(100deg, #0a2a7d, #0d3fb3 55%, #1c62e4); color: #fff; padding-bottom: 150px; }
 .end p { max-width: 36em; margin-top: 18px; font-size: 17px; } .end :focus-visible { outline-color: #fff; }
+.end .pill { color: #fff; background: rgb(5 24 84 / .55); }
 .end .mail { display: inline-block; padding-block: 6px; margin-top: 34px; font-size: clamp(25px, 5vw, 62px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; overflow-wrap: normal; }
 
 /* ── 시트 ── */
@@ -356,7 +311,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   h1 { font-size: min(11.6vw, 72px); }
   .hero-g, .mod, .may-h, .fix, .two, .rows, .dnf { grid-template-columns: minmax(0, 1fr); }
   .hero-g { gap: 48px; }
-  .sim { grid-template: "a" auto "p" auto "c" auto / minmax(0, 1fr); gap: 22px; } .what { margin-bottom: 0; } #knob { margin-top: 14px; } .points { grid-template-columns: minmax(0, 1fr); }
+  .sim { grid-template-columns: minmax(0, 1fr); gap: 0; } .sim-t { display: contents; } .con { margin-bottom: 14px; } .dev { order: 1; } .sim .act { order: 2; } .points { grid-template-columns: minmax(0, 1fr); }
   .har { grid-template-columns: minmax(0, 1fr); } .sys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ios { grid-template-columns: repeat(5, 212px); gap: 20px; margin-inline: calc(-1 * max(5vw, 18px)); padding: 6px max(5vw, 18px) 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(5vw, 18px); scrollbar-width: none; }
   .ios::-webkit-scrollbar { display: none; } .ios li { scroll-snap-align: start; }
@@ -364,7 +319,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 }
 @media (max-width: 560px) {
   .seg button { font-size: 13.5px; letter-spacing: -.03em; }
-  .xc-h { padding-left: 14px; } .xc-h .seg { width: 180px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; }
+  .xc-h { padding-left: 14px; } .xc pre { font-size: 12.5px; } .ln { padding-left: 42px; } .ln::before { width: 28px; }
   .shots { gap: 10px; padding-inline: 14px; height: 262px; } .shots img { width: 31%; border-radius: 16px; box-shadow: 0 0 0 4px #0a0b0c; } .shots img:nth-child(1) { margin-top: 26px; } .shots img:nth-child(3) { margin-top: 52px; }
   .sys { gap: 10px; } .sys li { padding: 10px 10px 16px; border-radius: 24px; } .sys b, .sys p { padding-inline: 5px; } .sys b { font-size: 16px; } .sys p { font-size: 14px; }
   .bub { padding: 10px 12px; font-size: 13px; }
@@ -385,7 +340,6 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 12.500V6a1.700 1.700 0 0 1 3.400 0v5l4.600.9a2.500 2.500 0 0 1 2 2.700l-.4 3a4 4 0 0 1-4 3.400h-2.200a4 4 0 0 1-3.200-1.600L5.500 14.600a1.600 1.600 0 0 1 2.500-2zM5.800 8.500a5 5 0 1 1 9.800 0"/></symbol>
   <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.600" height="6.600" rx="2"/><rect x="13.400" y="4" width="6.600" height="6.600" rx="2"/><rect x="4" y="13.400" width="6.600" height="6.600" rx="2"/><rect x="13.400" y="13.400" width="6.600" height="6.600" rx="2"/></symbol>
   <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.500" y="7.500" width="17" height="12" rx="2.600"/><path d="M9 7.500V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v1.500M3.500 12.500h17"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2.600"/><path d="m4.500 7.500 7.500 6 7.500-6"/></symbol>
@@ -402,22 +356,11 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 11v8.500h14V11M3.500 9 5.500 4.500h13l2 4.500a2.800 2.800 0 0 1-5.600.3 2.900 2.900 0 0 1-5.800 0A2.800 2.800 0 0 1 3.500 9zM10 19.500V15h4v4.500"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="3" width="11" height="18" rx="2.800"/><path d="M10.800 18h2.400"/></symbol>
   <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M19.800 7.200a5 5 0 0 1-6.600 6.200l-5.700 5.700a1.900 1.900 0 0 1-2.700-2.700l5.700-5.700a5 5 0 0 1 6.300-6.500L13.800 7.200l3 3z"/></symbol>
-  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.500 15.500 4.500 4.500"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
   <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol>
-  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M4 9V6.500A2.500 2.500 0 0 1 6.500 4H9M15 4h2.500A2.500 2.500 0 0 1 20 6.500V9M20 15v2.500a2.500 2.500 0 0 1-2.500 2.500H15M9 20H6.500A2.500 2.500 0 0 1 4 17.500V15"/><circle cx="12" cy="12" r="3.200"/></symbol>
   <symbol id="i-rank" viewBox="0 0 24 24"><path d="M5 20v-7h4v7M10 20V5h4v15M15 20V10h4v10M3.500 20h17"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.200-5.100M19.500 4v4h-4"/></symbol>
-  <symbol id="p-lamp" viewBox="0 0 100 100"><path d="M50 34v50" stroke="#6b5a4a" stroke-width="3.500"/><ellipse cx="50" cy="87" rx="17" ry="4.500" fill="#54463a"/><path d="M36 12h28l10 26H26z" fill="var(--c)"/><path d="M57 12h7l10 26H61z" opacity=".12"/><path d="M36 12h6l-6 26H26z" fill="#fff" opacity=".28"/></symbol>
-  <symbol id="p-chair" viewBox="0 0 100 100"><path d="m27 85 6-22M73 85l-6-22" stroke="#6b4b32" stroke-width="4.500" stroke-linecap="round"/><path d="M24 28c0-9 6-14 14-14h24c8 0 14 5 14 14v28H24z" fill="var(--c)"/><path d="M62 14c8 0 14 5 14 14v28H65V28c0-6-1-10-3-14z" opacity=".13"/><rect x="17" y="45" width="66" height="21" rx="9" fill="var(--c)"/><path d="M17 57h66a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9z" opacity=".16"/><rect x="25" y="43" width="50" height="8" rx="4" fill="#fff" opacity=".28"/></symbol>
-  <symbol id="p-bag" viewBox="0 0 100 100"><path d="M36 42V28a14 14 0 0 1 28 0v14" fill="none" stroke="#5a4632" stroke-width="4.500"/><path d="M22 36h56l5 44a6 6 0 0 1-6 7H23a6 6 0 0 1-6-7z" fill="var(--c)"/><path d="M67 36h11l5 44a6 6 0 0 1-6 7h-8z" opacity=".12"/><rect x="39" y="55" width="20" height="12" rx="2.500" fill="#fff" opacity=".6"/></symbol>
-  <symbol id="p-mug" viewBox="0 0 100 100"><path d="M66 43h7a12 12 0 0 1 0 24h-8" fill="none" stroke="var(--c)" stroke-width="7"/><path d="M22 32h48v38a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z" fill="var(--c)"/><path d="M58 32h12v38a14 14 0 0 1-14 14h-5c6-4 7-9 7-14z" opacity=".13"/><ellipse cx="46" cy="32" rx="24" ry="6.500" fill="#fff" opacity=".7"/><ellipse cx="46" cy="33" rx="19" ry="4.300" fill="#5b3a25"/></symbol>
-  <symbol id="p-head" viewBox="0 0 100 100"><path d="M23 60V48a27 27 0 0 1 54 0v12" fill="none" stroke="var(--c)" stroke-width="8"/><rect x="30" y="55" width="9" height="28" rx="4.500" fill="#23252c"/><rect x="61" y="55" width="9" height="28" rx="4.500" fill="#23252c"/><rect x="13" y="53" width="20" height="32" rx="10" fill="var(--c)"/><rect x="67" y="53" width="20" height="32" rx="10" fill="var(--c)"/><rect x="77" y="53" width="10" height="32" rx="5" opacity=".14"/></symbol>
-  <symbol id="p-shoe" viewBox="0 0 100 100"><path d="M11 68c0-13 4-28 8-31 5 5 13 5 18-1l23 19c8 6 27 4 29 15v3H11z" fill="var(--c)"/><path d="M11 68c0-13 4-28 8-31 2 2 4 3 7 3-3 8-4 20-4 30z" opacity=".14"/><path d="M9 69h80c4 0 4 12-4 12H16c-5 0-7-5-7-12z" fill="#fff"/><path d="M9 75h81c0 3-1 6-5 6H16c-4 0-6-3-7-6z" fill="#c9ced8"/><path d="m41 42-6 7M48 48l-6 7M55 53l-6 7" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></symbol>
-  <symbol id="p-plant" viewBox="0 0 100 100"><path d="M50 64C48 42 38 30 20 28c2 21 13 32 30 36z" fill="#3c8f5a"/><path d="M50 64c2-27 14-39 31-39-2 23-14 35-31 39z" fill="#57ad74"/><path d="M50 64C43 43 45 23 52 9c8 15 8 36-2 55z" fill="#2f7a4a"/><path d="M31 60h38l-5 26a4 4 0 0 1-4 3H40a4 4 0 0 1-4-3z" fill="var(--c)"/><path d="M59 60h10l-5 26a4 4 0 0 1-4 3h-5z" opacity=".13"/></symbol>
-  <symbol id="p-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="37" fill="var(--c)"/><circle cx="50" cy="50" r="29.500" fill="#fff"/><path d="M50 32v18l12 8" fill="none" stroke="#20242e" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 23v4M50 73v4M23 50h4M73 50h4" stroke="#8b92a3" stroke-width="3"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.500 4.500 12.300 10l5.700 1.900-5.700 1.900-1.800 5.700-1.800-5.700L3 11.900 8.700 10zM18.500 3.500v4M16.500 5.500h4"/></symbol>
 </svg>
 
@@ -436,6 +379,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
     <div class="top">
       <b>김지민</b>
       <div>
+        <a class="pill glass" href="https://github.com/dev-jimin" target="_blank" rel="noopener">GitHub</a>
         <a class="pill glass" href="resume.pdf" download="김지민_iOS_이력서.pdf">이력서 PDF</a>
         <button class="pill glass round" id="theme" aria-label="밝은 화면과 어두운 화면 전환"><svg class="ico"><use href="#i-theme"/></svg></button>
       </div>
@@ -444,7 +388,7 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
       <div>
         <h1>커머스 앱 6년,<br>출시부터 운영까지</h1>
         <p class="hero-p">7년 차 iOS 개발자 김지민입니다. Qoo10 통합 앱의 Swift 비중을 5%에서 98%로 올렸고, 쇼핑 앱 3종 출시를 맡았습니다. 지금은 Claude Code와 Codex를 활용해 Maplay의 웹·서버와 iOS·Android 앱을 혼자 개발하고 있습니다.</p>
-        <div class="hero-b"><a class="pill solid" href="#demo">직접 만져 보기</a><a class="pill glass" href="mailto:jie77min@gmail.com">메일 보내기</a></div>
+        <div class="hero-b"><a class="pill solid" href="#maplay">Maplay iOS 앱 보기</a><a class="pill glass" href="mailto:jie77min@gmail.com">메일 보내기</a></div>
       </div>
       <nav class="phone" aria-label="프로젝트 바로가기">
         <div class="screen">
@@ -453,8 +397,8 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
           <div class="home">
             <a class="wid m" href="#swift" style="--d:0"><p><strong>98%</strong><small>Qoo10 통합 앱<br>Swift 비중</small></p><span class="bar"><i></i></span></a>
             <a class="wid s" href="#modules" style="--d:2"><small>Maplay iOS</small><strong>25</strong><span class="dots" id="dots" aria-hidden="true"></span><small>모듈</small></a>
-            <a class="app" href="#demo" data-go="2" style="--d:3"><span class="c-green"><svg class="ico"><use href="#i-face"/></svg></span>Face ID</a>
-            <a class="app" href="#demo" data-go="3" style="--d:4"><span class="c-blue"><svg class="ico"><use href="#i-wifi"/></svg></span>장애 대응</a>
+            <a class="app" href="#demo" data-go="0" style="--d:3"><span class="c-green"><svg class="ico"><use href="#i-face"/></svg></span>Face ID</a>
+            <a class="app" href="#demo" data-go="1" style="--d:4"><span class="c-blue"><svg class="ico"><use href="#i-wifi"/></svg></span>장애 대응</a>
             <a class="app" href="#maplay" style="--d:5"><span class="c-violet"><svg class="ico"><use href="#i-cube"/></svg></span>Maplay</a>
             <a class="app" href="#ai" style="--d:6"><span class="c-sky"><svg class="ico"><use href="#i-spark"/></svg></span>AI 활용</a>
             <a class="wid s t" href="#apps" style="--d:7"><small>던파OFF</small><strong>45만+</strong><small>웹·앱 월간 사용자</small></a>
@@ -473,66 +417,6 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
 </header>
 
 <main>
-<section class="band gray" id="demo" data-tab="1">
-  <div class="in">
-    <h2>맡았던 기능을 직접 써 보세요</h2>
-    <p class="lede">실제로 개발했던 기능을 작은 샘플 앱으로 다시 만들었습니다. 폰에서 누르고 끌면 <b>그 동작을 처리하는 코드</b>가 함께 움직입니다.</p>
-    <div class="sim">
-      <div class="phone dev" role="group" aria-label="샘플 앱">
-        <div class="in-s" id="dev">
-          <div class="app-w" id="appA">
-            <div class="scr" data-s="shop">
-              <div class="hd"><h4>쇼핑</h4><div><button class="cur" id="cur" aria-label="통화 바꾸기">KRW</button><span class="cart" role="img" id="cart" aria-label="장바구니 0개"><svg class="ico"><use href="#i-bag"/></svg></span></div></div>
-              <label class="find"><svg class="ico"><use href="#i-find"/></svg><input id="q" type="text" placeholder="상품 검색" aria-label="상품 검색" autocomplete="off" enterkeyhint="search"></label>
-              <div class="chips" id="chips"></div>
-              <div class="pg" id="pg"></div>
-            </div>
-            <div class="scr" data-s="image" hidden>
-              <h4>사진으로 찾기</h4>
-              <div class="photo" id="photo">
-                <svg viewBox="0 0 300 236" role="img" aria-label="조명, 의자, 벽시계, 화분, 가방이 있는 방">
-                  <rect width="300" height="236" fill="#dbe6f2"/><path d="M186 0h114v236H186z" fill="#cfdceb"/><rect y="190" width="300" height="46" fill="#c39d74"/><path d="M0 190h300v7H0z" fill="#a98359"/><ellipse cx="152" cy="212" rx="92" ry="13" fill="#eef2f8"/><rect x="216" y="85" width="80" height="6" rx="2" fill="#a98359"/>
-                  <use href="#p-lamp" x="-14" y="70" width="150" height="150" style="--c:#f3c14b"/><use href="#p-clock" x="118" y="18" width="60" height="60" style="--c:#2b4a8c"/><use href="#p-chair" x="86" y="100" width="128" height="128" style="--c:#3f7de0"/><use href="#p-plant" x="212" y="14" width="80" height="80" style="--c:#e8e1d6"/><use href="#p-bag" x="206" y="146" width="80" height="80" style="--c:#e9b44c"/>
-                </svg>
-                <div class="crop" id="crop" tabindex="0" role="group" aria-label="찾을 영역. 방향키로 옮길 수 있습니다"><i></i><i></i><i></i><i></i></div>
-              </div>
-              <h5 id="hitT">비슷한 상품</h5>
-              <div class="hit" id="hit"></div>
-            </div>
-            <div class="scr my" data-s="face" hidden id="my"></div>
-            <div class="scr" data-s="net" hidden id="net"></div>
-            <div class="dt" id="dt" hidden></div>
-            <div class="dim" id="dim"></div>
-            <div class="fs" id="fs" role="group" aria-label="가격 필터">
-              <h5>가격</h5><output id="fsv"></output>
-              <div class="dual" id="dual"><input type="range" id="lo" min="10000" max="200000" step="5000" value="10000" aria-label="최저 가격"><input type="range" id="hi" min="10000" max="200000" step="5000" value="200000" aria-label="최고 가격"></div>
-              <button class="wide" id="fsok"></button>
-            </div>
-            <div class="tb" id="tb" role="group" aria-label="샘플 앱 화면"></div>
-          </div>
-          <div class="app-w" id="appB" hidden></div>
-          <div class="sb" aria-hidden="true"><span id="clock2">9:41</span><svg viewBox="0 0 52 16" fill="currentColor"><rect y="9" width="3.500" height="5" rx="1"/><rect x="5" y="6.500" width="3.500" height="7.500" rx="1"/><rect x="10" y="4" width="3.500" height="10" rx="1"/><rect x="15" y="1.500" width="3.500" height="12.500" rx="1"/><rect x="24.500" y="2" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="26.500" y="4" width="17" height="8" rx="2.200"/></svg></div>
-          <div class="di" id="di" aria-hidden="true"></div>
-          <div class="tap" id="tap"></div>
-        </div>
-      </div>
-      <div class="sim-a">
-        <div class="seg" id="scene" role="group" aria-label="기능 선택"></div>
-        <div class="what"><h3 id="wT"></h3><p id="wP"></p><p class="try" id="wY"></p></div>
-        <div id="knob"></div>
-      </div>
-      <div class="sim-c">
-        <div class="xc">
-          <div class="xc-h"><span id="file"></span><div class="seg" id="lang" role="group" aria-label="코드 언어"></div></div>
-          <pre id="src" tabindex="0" aria-label="예시 코드"></pre>
-          <div class="con" id="con" role="log" aria-label="실행 기록"></div>
-        </div>
-        <div class="act"><button class="pill" id="more">실제로 한 일 보기</button><span class="note">샘플 앱과 코드는 이 페이지용 예시입니다.<br>상품, 환율, 순위도 실제 데이터가 아닙니다.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="swift" data-tab="1">
   <div class="in">
     <h2>운영하면서 바꾼 Objective-C 앱</h2>
@@ -646,7 +530,44 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   </div>
 </section>
 
-<section class="band gray" id="career" data-tab="3">
+<section class="band gray" id="demo" data-tab="2">
+  <div class="in">
+    <h2>공개할 수 없는 기능은 이렇게 재현했습니다</h2>
+    <p class="lede">맡았던 기능 중 두 가지만 골랐습니다. 회사 앱에 넣은 Face ID 로그인과, 지금은 종료한 던파OFF의 장애 대응입니다. 상황을 고르면 <b>앱이 어떻게 반응하는지</b> 볼 수 있습니다.</p>
+    <div class="sim">
+      <div class="phone dev" role="group" aria-label="재현한 앱 화면">
+        <div class="in-s" id="dev">
+          <div class="app-w" id="appA">
+            <div class="scr my" data-s="face" id="my"></div>
+            <div class="scr" data-s="net" hidden id="net"></div>
+          </div>
+          <div class="app-w" id="appB" hidden></div>
+          <div class="sb" aria-hidden="true"><span id="clock2">9:41</span><svg viewBox="0 0 52 16" fill="currentColor"><rect y="9" width="3.500" height="5" rx="1"/><rect x="5" y="6.500" width="3.500" height="7.500" rx="1"/><rect x="10" y="4" width="3.500" height="10" rx="1"/><rect x="15" y="1.500" width="3.500" height="12.500" rx="1"/><rect x="24.500" y="2" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="26.500" y="4" width="17" height="8" rx="2.200"/></svg></div>
+          <div class="di" id="di" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="sim-t">
+        <div class="seg" id="scene" role="group" aria-label="기능 선택"></div>
+        <div class="what"><h3 id="wT"></h3><ul id="wL"></ul><p class="where" id="wR"></p></div>
+        <div id="knob"></div>
+        <p class="con" id="con" role="status"></p>
+        <div class="act"><button class="pill" id="more">실제로 한 일 자세히</button><span class="note">동작을 보여주려고 웹으로 다시 만든 화면입니다.<br>순위는 실제 데이터가 아닙니다.</span></div>
+      </div>
+    </div>
+    <h3 class="more-h">이 밖에 큐텐에서 맡은 기능</h3>
+    <ul class="points">
+      <li><b>쇼핑 화면</b>상품 전시, 검색 결과, 카테고리, 가격 범위 필터</li>
+      <li><b>이미지 검색</b>이미지 검색·크롭과 상품 공유 화면 개선</li>
+      <li><b>외부 계정 로그인</b>Facebook, Google, Apple 로그인</li>
+      <li><b>웹뷰와 네이티브 연동</b>국가·통화·언어 동기화, 이미지 저장·공유</li>
+      <li><b>인팍쇼핑 전용 WebView</b>기존 동작을 분석하고 프로토타입을 거쳐 개발</li>
+      <li><b>SwiftUI 런처</b>Objective-C 런처를 SwiftUI로 다시 구현</li>
+    </ul>
+    <div class="act"><button class="pill" data-open="s-swift">Qoo10 통합 앱 자세히</button><button class="pill" data-open="s-ops">커머스 앱 운영 자세히</button></div>
+  </div>
+</section>
+
+<section class="band" id="career" data-tab="3">
   <div class="in two">
     <div>
       <h2>경력</h2>
@@ -681,12 +602,13 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
     <h2>함께 일할 팀을 찾고 있습니다</h2>
     <p>커머스 앱을 6년 동안 만들고 운영했습니다. 이제 더 다양한 도메인에서 새로운 사용자와 문제를 만나고 싶습니다. 맡은 서비스는 출시부터 운영까지 책임지겠습니다.</p>
     <a class="mail" href="mailto:jie77min@gmail.com">jie77min@gmail.com</a>
+    <div class="act"><a class="pill glass" href="https://github.com/dev-jimin" target="_blank" rel="noopener">GitHub 보기</a></div>
   </div>
 </footer>
 
 <nav class="tabs" id="tabs" aria-label="페이지 이동">
   <a href="#home" aria-current="true"><svg class="ico"><use href="#i-home"/></svg>홈</a>
-  <a href="#demo"><svg class="ico"><use href="#i-tap"/></svg>데모</a>
+  <a href="#swift"><svg class="ico"><use href="#i-rank"/></svg>성과</a>
   <a href="#maplay"><svg class="ico"><use href="#i-apps"/></svg>앱</a>
   <a href="#career"><svg class="ico"><use href="#i-case"/></svg>경력</a>
   <a href="#contact"><svg class="ico"><use href="#i-mail"/></svg>연락</a>
@@ -831,229 +753,10 @@ h1 { font-size: clamp(34px, 5.7vw, 78px); white-space: nowrap; line-height: 1.06
   const EASE = 'cubic-bezier(.32,.72,0,1)';
   const time = n => calm.matches ? 0 : n;
 
-  /* 예시 코드. hot은 [Swift 줄, Objective-C 줄] (1부터) */
-  const CODE = {
-    filter: { file: 'ProductList',
-      swift: `func apply(_ filter: PriceFilter) {
-  let items = products.filter {
-    filter.range.contains($0.price)
-  }
-
-  var snapshot = Snapshot()
-  snapshot.appendSections([.main])
-  snapshot.appendItems(items)
-  dataSource.apply(snapshot)
-}`,
-      objc: `- (void)applyFilter:(PriceFilter *)filter {
-  NSMutableArray *items = [NSMutableArray array];
-
-  for (Product *product in self.products) {
-    if (product.price >= filter.min &&
-        product.price <= filter.max) {
-      [items addObject:product];
-    }
-  }
-
-  self.items = items;
-  [self.collectionView reloadData];
-}`, hot: [[2, 3, 4, 9], [4, 5, 6, 7, 12]] },
-    search: { file: 'ProductSearch',
-      swift: `$keyword
-  .debounce(for: 0.3, scheduler: RunLoop.main)
-  .removeDuplicates()
-  .sink { [weak self] keyword in
-    self?.search(keyword)
-  }
-  .store(in: &cancellables)`,
-      objc: `- (void)textDidChange:(UITextField *)field {
-  [NSObject cancelPreviousPerformRequestsWithTarget:self];
-
-  [self performSelector:@selector(search:)
-             withObject:field.text
-             afterDelay:0.3];
-}`, hot: [[2, 3, 5], [2, 4, 5, 6]] },
-    detail: { file: 'ProductDetail',
-      swift: `NavigationLink(value: product) {
-  ProductCard(product)
-    .matchedTransitionSource(
-      id: product.id, in: namespace)
-}
-.navigationDestination(for: Product.self) { item in
-  ProductDetail(item)
-    .navigationTransition(
-      .zoom(sourceID: item.id, in: namespace))
-}`,
-      objc: `- (void)collectionView:(UICollectionView *)view
-    didSelectItemAtIndexPath:(NSIndexPath *)path {
-  Product *product = self.items[path.item];
-
-  DetailViewController *detail =
-    [[DetailViewController alloc]
-      initWithProduct:product];
-
-  [self.navigationController
-    pushViewController:detail
-              animated:YES];
-}`, hot: [[7, 8, 9], [5, 6, 7, 9, 10, 11]] },
-    price: { file: 'PriceFormat',
-      swift: `extension Decimal {
-  func price(in code: String) -> String {
-    formatted(.currency(code: code))
-  }
-}
-
-Text(product.price.price(in: currency))
-  .contentTransition(.numericText())
-  .animation(.snappy, value: currency)`,
-      objc: `+ (NSString *)price:(NSDecimalNumber *)value
-               code:(NSString *)code {
-  NSNumberFormatter *formatter =
-    [[NSNumberFormatter alloc] init];
-
-  formatter.numberStyle =
-    NSNumberFormatterCurrencyStyle;
-  formatter.currencyCode = code;
-
-  return [formatter stringFromNumber:value];
-}`, hot: [[3, 8, 9], [6, 7, 8, 10]] },
-    cart: { file: 'CartButton',
-      swift: `Button("장바구니에 담기") {
-  withAnimation(.bouncy) {
-    cart.add(product)
-  }
-}
-.sensoryFeedback(.success, trigger: cart.count)`,
-      objc: `- (void)addToCart {
-  [self.cart addProduct:self.product];
-  [self updateBadge];
-
-  UINotificationFeedbackGenerator *haptic =
-    [[UINotificationFeedbackGenerator alloc] init];
-  [haptic notificationOccurred:
-    UINotificationFeedbackTypeSuccess];
-}`, hot: [[2, 3, 6], [2, 3, 7, 8]] },
-    crop: { file: 'ImageSearch',
-      swift: `func search(_ image: CGImage, crop: CGRect) async {
-  guard let part = image.cropping(to: crop)
-  else { return }
-
-  do {
-    items = try await api.search(image: part)
-  } catch {
-    message = error.localizedDescription
-  }
-}`,
-      objc: `- (void)search:(CGImageRef)image crop:(CGRect)crop {
-  CGImageRef ref =
-    CGImageCreateWithImageInRect(image, crop);
-  UIImage *part = [UIImage imageWithCGImage:ref];
-  CGImageRelease(ref);
-
-  [self.api searchImage:part
-    completion:^(NSArray *items, NSError *error) {
-    dispatch_async(dispatch_get_main_queue(), ^{
-      if (error) { [self showError:error]; return; }
-      self.items = items;
-      [self.collectionView reloadData];
-    });
-  }];
-}`, hot: [[2, 6], [2, 3, 4, 7]] },
-    login: { file: 'BiometricLogin',
-      swift: `func login() async throws {
-  let context = LAContext()
-  var error: NSError?
-
-  guard context.canEvaluatePolicy(policy, error: &error)
-  else { throw LoginError(error) }
-
-  try await context.evaluatePolicy(
-    policy, localizedReason: "로그인")
-
-  try tokenStore.save(token)
-}`,
-      objc: `- (void)login {
-  LAContext *context = [[LAContext alloc] init];
-  NSError *error = nil;
-
-  if (![context canEvaluatePolicy:policy error:&error]) {
-    [self showError:error];
-    return;
-  }
-
-  [context evaluatePolicy:policy localizedReason:@"로그인"
-    reply:^(BOOL success, NSError *error) {
-    if (!success) { [self showError:error]; return; }
-    [self.tokenStore save:self.token];
-  }];
-}`, hot: [[8, 9], [10, 11]] },
-    share: { file: 'TokenStore',
-      swift: `func load() -> Data? {
-  let query: [CFString: Any] = [
-    kSecClass: kSecClassGenericPassword,
-    kSecAttrAccount: "token",
-    kSecAttrAccessGroup: sharedGroup,
-    kSecReturnData: true
-  ]
-
-  var item: CFTypeRef?
-  SecItemCopyMatching(query as CFDictionary, &item)
-  return (item as? Data).flatMap(decrypt)
-}`,
-      objc: `- (NSData *)load {
-  NSDictionary *query = @{
-    (id)kSecClass: (id)kSecClassGenericPassword,
-    (id)kSecAttrAccount: @"token",
-    (id)kSecAttrAccessGroup: self.sharedGroup,
-    (id)kSecReturnData: @YES
-  };
-
-  CFTypeRef item = NULL;
-  SecItemCopyMatching(
-    (__bridge CFDictionaryRef)query, &item);
-  return [self decrypt:CFBridgingRelease(item)];
-}`, hot: [[5, 10, 11], [5, 10, 11, 12]] },
-    load: { file: 'RankingModel',
-      swift: `func load() async {
-  state = .loading(cache.ranking)
-
-  do {
-    let ranking = try await api.ranking()
-    cache.ranking = ranking
-    state = .loaded(ranking)
-  } catch APIError.rateLimited {
-    state = .stale(cache.ranking)
-  } catch {
-    state = .failed
-  }
-}`,
-      objc: `- (void)load {
-  [self showLoading:self.cache.ranking];
-
-  [self.api ranking:^(NSArray *items, NSError *error) {
-    if (!error) {
-      self.cache.ranking = items;
-      [self showRanking:items];
-    } else if (error.code == APIErrorRateLimited) {
-      [self showStale:self.cache.ranking];
-    } else {
-      [self showFailure];
-    }
-  }];
-}`, hot: [[2], [2]] },
-  };
   const WORDS = 'import|final|class|struct|private|init|any|func|let|var|guard|else|return|do|catch|try|await|async|throws|throw|for|in|if|extension|self|weak|as|nil|true|void|id|BOOL|YES|NULL|__bridge';
   const TOKEN = new RegExp(`(@?"[^"]*")|\\b(${WORDS})\\b|\\b([A-Z]\\w+)|\\b(\\d[\\d.]*)\\b`, 'g');
   const color = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(TOKEN, (m, s, k, y, n) => `<span class="${s ? 's' : k ? 'k' : y ? 't' : 'n'}">${m}</span>`);
-  let lang = 0, codeKey = 'filter', codeHot = null;
-  const code = (key, hot = CODE[key].hot) => {
-    codeKey = key; codeHot = hot;
-    const c = CODE[key];
-    $('file').textContent = c.file + (lang ? '.m' : '.swift');
-    $('src').innerHTML = '<code>' + (lang ? c.objc : c.swift).split('\n').map((l, i) => `<span class="ln${hot[lang].includes(i + 1) ? ' hot' : ''}">${color(l) || ' '}</span>`).join('') + '</code>';
-    $('src').scrollTop = Math.max(0, (Math.max(...hot[lang], 0) - 13) * 22);
-  };
-  segment($('lang'), ['Swift', 'Objective-C'], i => { lang = i; code(codeKey, codeHot); });
-  const say = t => { const p = document.createElement('p'); p.textContent = t; $('con').append(p); while ($('con').children.length > 3) $('con').firstChild.remove(); };
+  const say = t => { $('con').textContent = t; };
 
   /* 다이내믹 아일랜드 */
   let diTimer;
@@ -1061,151 +764,6 @@ Text(product.price.price(in: currency))
     clearTimeout(diTimer); $('di').className = 'di ' + cls; $('di').innerHTML = html;
     if (ms) diTimer = setTimeout(island, ms);
   };
-
-  /* 쇼핑 */
-  const ITEMS = [
-    ['라운지 체어', '리빙', 189000, 'chair', '#3f7de0', '#dfe9fa'], ['스니커즈', '패션', 79000, 'shoe', '#e2574c', '#fae3df'],
-    ['플로어 램프', '리빙', 49000, 'lamp', '#f3c14b', '#fbf0d3'], ['헤드폰', '디지털', 129000, 'head', '#5566c9', '#e3e6f8'],
-    ['캔버스 토트백', '패션', 32000, 'bag', '#e9b44c', '#f9edd4'], ['머그컵', '리빙', 14000, 'mug', '#4aa58b', '#dcf0ea'],
-    ['벽시계', '리빙', 38000, 'clock', '#2b4a8c', '#dfe5f2'], ['테이블 화분', '리빙', 24000, 'plant', '#d98b62', '#f6e6dc'],
-    ['러닝화', '패션', 94000, 'shoe', '#2f73d9', '#dde9fa'], ['데일리 토트백', '패션', 36000, 'bag', '#7b8fb8', '#e6eaf3'],
-    ['무선 헤드폰', '디지털', 159000, 'head', '#d98577', '#f8e6e2'], ['패브릭 체어', '리빙', 149000, 'chair', '#6ba377', '#e0efe3'],
-    ['스탠드 조명', '리빙', 58000, 'lamp', '#8fb1e6', '#e2ebf9'], ['원목 벽시계', '리빙', 42000, 'clock', '#a9764a', '#f1e6db'], ['대형 화분', '리빙', 46000, 'plant', '#5f7fb5', '#e2e9f4'],
-    ['독서용 체어', '리빙', 169000, 'chair', '#c98b4e', '#f5e8da'], ['무드 조명', '리빙', 64000, 'lamp', '#e58f7b', '#fae6e1'], ['미니 벽시계', '리빙', 28000, 'clock', '#4aa58b', '#dcf0ea'], ['미니 화분', '리빙', 18000, 'plant', '#6e7787', '#e8eaee'], ['가죽 토트백', '패션', 118000, 'bag', '#a05c3c', '#f2e2da'],
-  ].map(([name, cat, won, art, c, b], id) => ({ id, name, cat, won, art, c, b }));
-  const RATE = { KRW: 1, USD: 1 / 1400, JPY: 1 / 9.4, SGD: 1 / 1050 };
-  let money = 'KRW', bag = 0;
-  const price = won => new Intl.NumberFormat('ko-KR', { style: 'currency', currency: money }).format(won * RATE[money]);
-  const art = p => `<svg viewBox="0 0 100 100" style="--c:${p.c}" aria-hidden="true"><use href="#p-${p.art}"/></svg>`;
-  const card = p => `<button type="button" class="pc" data-id="${p.id}" style="--b:${p.b}"><span class="pa">${art(p)}</span>${p.name}<b data-won="${p.won}">${price(p.won)}</b></button>`;
-  $('pg').innerHTML = ITEMS.map(card).join('') + '<p class="none" hidden>조건에 맞는 상품이 없습니다.</p>';
-  const cards = [...$('pg').querySelectorAll('.pc')];
-  let cat = '전체';
-  const lo = $('lo'), hi = $('hi');
-  const relist = () => {
-    const was = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
-    const q = $('q').value.trim(); let n = 0;
-    cards.forEach((c, i) => { const p = ITEMS[i]; c.hidden = !((cat === '전체' || p.cat === cat) && p.won >= +lo.value && p.won <= +hi.value && p.name.includes(q)); n += !c.hidden; });
-    $('pg').lastChild.hidden = n > 0;
-    cards.forEach(c => {
-      if (c.hidden) return;
-      const a = was.get(c), b = c.getBoundingClientRect();
-      if (!a) c.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: time(380), easing: EASE });
-      else if (a.left !== b.left || a.top !== b.top) c.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: time(480), easing: EASE });
-    });
-    return n;
-  };
-  const cats = ['전체', '패션', '리빙', '디지털'];
-  segment($('chips'), cats, i => { cat = cats[i]; const n = relist(); code('filter'); say(`카테고리 "${cat}" 상품 ${n}개`); });
-  $('chips').insertAdjacentHTML('beforeend', '<button type="button" class="fl" aria-expanded="false">가격</button>');
-  const fl = $('chips').lastChild;
-  const rangeUi = n => {
-    $('fsv').textContent = `${price(+lo.value)} – ${price(+hi.value)}`; $('fsok').textContent = `상품 ${n}개 보기`;
-    const at = v => `calc(17px + (100% - 34px) * ${(v - 10000) / 190000})`;
-    $('dual').style.setProperty('--l', at(lo.value)); $('dual').style.setProperty('--r', at(hi.value));
-    lo.setAttribute('aria-valuetext', price(+lo.value)); hi.setAttribute('aria-valuetext', price(+hi.value));
-  };
-  const filterSheet = on => { $('appA').classList.toggle('f-on', on); fl.setAttribute('aria-expanded', on); };
-  fl.onclick = () => { filterSheet(true); code('filter'); say('가격 필터를 열었습니다'); };
-  $('dim').onclick = () => filterSheet(false);
-  $('fsok').onclick = () => { filterSheet(false); fl.focus({ preventScroll: true }); };
-  $('fs').onkeydown = e => { if (e.key === 'Escape') $('fsok').click(); };
-  lo.oninput = () => { if (+lo.value > +hi.value - 10000) lo.value = +hi.value - 10000; ranged(); };
-  hi.oninput = () => { if (+hi.value < +lo.value + 10000) hi.value = +lo.value + 10000; ranged(); };
-  const ranged = () => { const n = relist(); rangeUi(n); if (codeKey !== 'filter') code('filter'); };
-  lo.onchange = hi.onchange = () => say(`가격 ${price(+lo.value)} – ${price(+hi.value)} 상품 ${relist()}개`);
-  rangeUi(ITEMS.length);
-  let typing;
-  $('q').oninput = () => { code('search'); clearTimeout(typing); typing = setTimeout(() => say(`"${$('q').value}" 검색 결과 ${relist()}개`), 300); };
-  $('cur').onclick = () => {
-    const all = Object.keys(RATE); money = all[(all.indexOf(money) + 1) % all.length];
-    $('cur').textContent = money;
-    $('appA').querySelectorAll('[data-won]').forEach((b, i) => { b.textContent = price(+b.dataset.won); b.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: time(360), delay: calm.matches ? 0 : Math.min(i, 8) * 28, easing: EASE, fill: 'backwards' }); });
-    rangeUi(relist()); code('price'); say(`통화 ${money} (예시 환율)`);
-  };
-
-  /* 상품 상세: 카드가 그대로 커지고, 왼쪽 끝에서 밀면 돌아간다 */
-  const dt = $('dt'); let from = null;
-  const shrunk = () => {
-    const W = $('appA').getBoundingClientRect(), r = from.getBoundingClientRect(), k = r.width / W.width || .3;
-    return { transform: `translate(${r.left - W.left}px,${r.top - W.top}px) scale(${k})`, clipPath: `inset(0 0 ${Math.max(0, dt.offsetHeight - r.height / k)}px 0 round ${20 / k}px)` };
-  };
-  const FULL = { transform: 'none', clipPath: 'inset(0 0 0px 0 round 0px)' };
-  const openItem = (el, focus) => {
-    const p = ITEMS[el.dataset.id]; from = el.querySelector('.pa');
-    dt.innerHTML = `<div class="edge"></div><button type="button" class="back" aria-label="목록으로">${ico('back')}</button><span class="pa" style="--b:${p.b};background:${p.b}">${art(p)}</span><div class="tx"><h4>${p.name}</h4><b data-won="${p.won}">${price(p.won)}</b><p>왼쪽 끝을 잡고 오른쪽으로 밀면 목록으로 돌아갑니다.</p><button type="button" class="wide">장바구니에 담기</button></div>`;
-    dt.style.cssText = ''; dt.hidden = false;
-    dt.animate([shrunk(), FULL], { duration: time(520), easing: EASE });
-    code('detail'); say(`${p.name} 상세를 열었습니다`);
-    const back = dt.querySelector('.back'); if (focus) back.focus({ preventScroll: true });
-    back.onclick = e => closeItem(!e.detail);
-    dt.querySelector('.wide').onclick = () => {
-      bag++; $('cart').innerHTML = `${ico('bag')}<b>${bag}</b>`; $('cart').setAttribute('aria-label', `장바구니 ${bag}개`);
-      island('msg-on', `<p>${art(p)}장바구니에 담았습니다</p>`, 1700); code('cart'); say(`장바구니 ${bag}개`);
-    };
-    const edge = dt.querySelector('.edge'); let x0 = null, dx = 0;
-    edge.onpointerdown = e => { x0 = e.clientX; dx = 0; edge.setPointerCapture(e.pointerId); };
-    edge.onpointermove = e => { if (x0 === null) return; dx = Math.max(0, e.clientX - x0); const k = 1 - Math.min(dx / 1100, .24); dt.style.cssText = `transform:translate(${dx * .8}px,${dx * .16}px) scale(${k});clip-path:inset(0 0 0px 0 round ${Math.min(44, dx)}px)`; };
-    edge.onpointerup = edge.onpointercancel = () => {
-      if (x0 === null) return; x0 = null;
-      if (dx > 64) return closeItem();
-      const now = { transform: dt.style.transform || 'none', clipPath: dt.style.clipPath || FULL.clipPath }; dt.style.cssText = '';
-      dt.animate([now, FULL], { duration: time(320), easing: EASE });
-    };
-  };
-  const closeItem = focus => {
-    if (dt.hidden) return;
-    const now = { transform: dt.style.transform || 'none', clipPath: dt.style.clipPath || FULL.clipPath }, el = from;
-    const a = dt.animate([now, shrunk()], { duration: time(430), easing: EASE, fill: 'forwards' });
-    a.onfinish = () => { a.cancel(); dt.hidden = true; dt.style.cssText = ''; if (focus) el.closest('.pc')?.focus({ preventScroll: true }); };
-    say('목록으로 돌아왔습니다');
-  };
-  $('appA').addEventListener('click', e => { const el = e.target.closest('.pc'); if (el) openItem(el, !e.detail && !ghost); });
-
-  /* 사진으로 찾기: 영역과 가장 많이 겹치는 물건을 찾는다 (300×236 좌표) */
-  const THINGS = [['lamp', '조명', 23, 84, 76, 126], ['chair', '의자', 102, 112, 96, 100], ['clock', '벽시계', 121, 21, 54, 54], ['plant', '화분', 225, 16, 56, 72], ['bag', '가방', 214, 152, 66, 68]];
-  let box = [102, 112, 96, 100], scan = 0;
-  const crop = $('crop');
-  const place = () => { const [x, y, w, h] = box; crop.style.cssText = `left:${x / 3}%;top:${y / 2.36}%;width:${w / 3}%;height:${h / 2.36}%`; };
-  const lookup = async quiet => {
-    const me = ++scan, [x, y, w, h] = box;
-    const best = THINGS.map(t => { const iw = Math.max(0, Math.min(x + w, t[2] + t[4]) - Math.max(x, t[2])), ih = Math.max(0, Math.min(y + h, t[3] + t[5]) - Math.max(y, t[3])); return [iw * ih / (w * h + t[4] * t[5] - iw * ih), t]; }).sort((a, b) => b[0] - a[0])[0];
-    if (!quiet) { crop.classList.remove('scan'); void crop.offsetWidth; crop.classList.add('scan'); code('crop'); say(`영역 ${Math.round(w)}×${Math.round(h)} 검색`); await wait(700); if (me !== scan) return; crop.classList.remove('scan'); }
-    const hit = best[0] > .12 && best[1];
-    $('hitT').textContent = hit ? `${hit[1]}와 비슷한 상품`.replace('조명와', '조명과').replace('화분와', '화분과').replace('가방와', '가방과') : '찾은 상품이 없습니다';
-    const same = hit ? ITEMS.filter(p => p.art === hit[0]) : [];
-    $('hit').innerHTML = same.map(card).join('') || '<p class="none">물건 쪽으로 사각형을 옮겨 보세요.</p>';
-    if (quiet) return;
-    [...$('hit').children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: time(420), delay: calm.matches ? 0 : i * 60, easing: EASE, fill: 'backwards' }));
-    say(hit ? `${hit[1]} 상품 ${same.length}개를 찾았습니다` : '일치하는 상품이 없습니다');
-  };
-  const clampBox = ([x, y, w, h]) => { w = Math.min(300, Math.max(44, w)); h = Math.min(236, Math.max(44, h)); return [Math.min(300 - w, Math.max(0, x)), Math.min(236 - h, Math.max(0, y)), w, h]; };
-  let grab0 = null;
-  crop.onpointerdown = e => { crop.classList.remove('fly'); grab0 = { x: e.clientX, y: e.clientY, box: [...box], n: [...crop.children].indexOf(e.target), moved: false }; crop.setPointerCapture(e.pointerId); };
-  crop.onpointermove = e => {
-    if (!grab0) return;
-    const k = 300 / $('photo').clientWidth, dx = (e.clientX - grab0.x) * k, dy = (e.clientY - grab0.y) * k; let [x, y, w, h] = grab0.box;
-    if (Math.abs(dx) + Math.abs(dy) > 3) grab0.moved = true;
-    if (grab0.n < 0) { x += dx; y += dy; }
-    else {
-      const R = x + w, B = y + h;
-      if (grab0.n % 2) w = Math.min(300, R + dx) - x; else { x = Math.max(0, Math.min(R - 44, x + dx)); w = R - x; }
-      if (grab0.n > 1) h = Math.min(236, B + dy) - y; else { y = Math.max(0, Math.min(B - 44, y + dy)); h = B - y; }
-    }
-    box = clampBox([x, y, w, h]); place();
-  };
-  crop.onpointerup = crop.onpointercancel = () => { if (grab0?.moved) { lookup(); setTimeout(() => { grab0 = null; }); } else grab0 = null; };
-  crop.onkeydown = e => {
-    const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!d) return;
-    e.preventDefault(); box = clampBox([box[0] + d[0], box[1] + d[1], box[2], box[3]]); place(); clearTimeout(typing); typing = setTimeout(lookup, 350);
-  };
-  $('photo').onclick = e => {
-    if (grab0) return;
-    const r = $('photo').getBoundingClientRect(), x = (e.clientX - r.left) * 300 / r.width, y = (e.clientY - r.top) * 300 / r.width;
-    const t = THINGS.find(t => x > t[2] && x < t[2] + t[4] && y > t[3] && y < t[3] + t[5]); if (!t) return;
-    crop.classList.add('fly'); box = t.slice(2); place(); lookup();
-  };
-  place(); lookup(true);
 
   /* Face ID 로그인과 앱 전환 */
   const FAILS = [null, ['authenticationFailed', '얼굴이 일치하지 않았습니다'], ['userCancel', '사용자가 취소했습니다'], ['biometryNotEnrolled', '등록된 얼굴이 없습니다'], ['biometryNotAvailable', '생체인증을 쓸 수 없는 기기입니다']];
@@ -1219,11 +777,11 @@ Text(product.price.price(in: currency))
   const login = async () => {
     const me = ++turn, live = () => me === turn, err = FAILS[faceCase], early = faceCase > 2;
     my.querySelector('.wide').disabled = true;
-    if (early) { code('login', [[5, 6], [5, 6, 7]]); island('face-on no-on', ico('face').replace('ico"', 'ico no"'), 1100); say(`canEvaluatePolicy 실패: ${err[0]}`); loginView(err); return; }
-    code('login'); say('얼굴을 확인하고 있습니다'); island('face-on', ico('face').replace('ico"', 'ico look"'));
+    if (early) { island('face-on no-on', ico('face').replace('ico"', 'ico no"'), 1100); say(`canEvaluatePolicy 실패: ${err[0]}`); loginView(err); return; }
+    say('얼굴을 확인하고 있습니다'); island('face-on', ico('face').replace('ico"', 'ico look"'));
     await wait(1300); if (!live()) return;
-    if (err) { code('login', [[8, 9], [12]]); island('face-on no-on', ico('face').replace('ico"', 'ico no"'), 1100); say(`evaluatePolicy 실패: ${err[0]}`); loginView(err); return; }
-    code('login', [[11], [13]]); island('face-on', ico('check').replace('ico"', 'ico ok"'), 1000); say('인증 성공. 토큰을 암호화해 저장했습니다');
+    if (err) { island('face-on no-on', ico('face').replace('ico"', 'ico no"'), 1100); say(`evaluatePolicy 실패: ${err[0]}`); loginView(err); return; }
+    island('face-on', ico('check').replace('ico"', 'ico ok"'), 1000); say('인증 성공. 토큰을 암호화해 저장했습니다');
     my.innerHTML = `<h4>앱 A</h4><div class="id"><span class="av c-blue">${ico('check')}</span><h5>로그인했습니다</h5><p>이제 같은 회사의 다른 앱을 열어 보세요.</p></div><button type="button" class="wide">앱 B 열기</button>`;
     my.querySelector('.wide').onclick = toB;
   };
@@ -1232,7 +790,7 @@ Text(product.price.price(in: currency))
   const toB = async () => {
     const me = ++turn;
     appB.innerHTML = `<div class="scr my"><h4>앱 B</h4><div class="id"><span class="av c-green">${ico('key')}</span><h5>바로 시작합니다</h5><p>앱 A가 저장한 토큰을 읽어<br>로그인 화면을 건너뛰었습니다.</p></div><button type="button" class="wide lo">처음부터 다시 해 보기</button></div>`;
-    appB.hidden = false; slide(appA, HERE, LEFT); slide(appB, RIGHT, HERE); code('share'); say('공유 Keychain에서 토큰을 읽었습니다');
+    appB.hidden = false; slide(appA, HERE, LEFT); slide(appB, RIGHT, HERE); say('공유 Keychain에서 토큰을 읽었습니다');
     appB.querySelector('.wide').onclick = async () => { const a = slide(appA, LEFT, HERE), b = slide(appB, HERE, RIGHT); loginView(); say('로그아웃한 상태로 돌아왔습니다'); await b.finished; [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel()); appB.hidden = true; };
   };
   loginView();
@@ -1250,56 +808,32 @@ Text(product.price.price(in: currency))
     pull.onpointerup = pull.onpointercancel = () => { if (y0 === null) return; y0 = null; if (d > 42) load(true); else ptr.style.height = 0; };
   };
   const load = async keep => {
-    const me = ++netRun; code('load'); say('저장된 순위를 먼저 표시합니다');
+    const me = ++netRun; say('저장된 순위를 먼저 표시합니다');
     netView('<p class="msg">저장된 순위를 먼저 보여주고 있습니다.</p>' + rows, true);
-    if (keep) $('net').tabIndex = -1, ghost || $('net').focus({ preventScroll: true });
+    if (keep) $('net').tabIndex = -1, $('net').focus({ preventScroll: true });
     await wait([800, 3200, 1100, 1100][netCase]); if (me !== netRun) return;
-    if (netCase < 2) { code('load', [[5, 6, 7], [5, 6, 7]]); say(netCase ? '3.2초 만에 응답을 받았습니다' : '최신 순위를 받았습니다'); netView('<p class="msg">방금 업데이트했습니다. 여기를 당겨 새로고침하세요.</p>' + rows); }
-    else if (netCase === 2) { code('load', [[10, 11], [10, 11]]); say('요청 실패'); netView(`<div class="err">${ico('wifi')}<h5>순위를 불러오지 못했습니다</h5><p class="msg">잠시 후 다시 시도해 주세요.</p></div><button type="button" class="wide lo">다시 시도</button>`); }
-    else { code('load', [[8, 9], [8, 9]]); say('API 한도 초과. 이전 순위를 유지합니다'); netView('<p class="msg warn">최신 순위를 불러오지 못해 이전 순위를 보여드립니다.</p><div class="old">' + rows + '</div>'); }
+    if (netCase < 2) { say(netCase ? '3.2초 만에 응답을 받았습니다' : '최신 순위를 받았습니다'); netView('<p class="msg">방금 업데이트했습니다. 여기를 당겨 새로고침하세요.</p>' + rows); }
+    else if (netCase === 2) { say('요청 실패'); netView(`<div class="err">${ico('wifi')}<h5>순위를 불러오지 못했습니다</h5><p class="msg">잠시 후 다시 시도해 주세요.</p></div><button type="button" class="wide lo">다시 시도</button>`); }
+    else { say('API 한도 초과. 이전 순위를 유지합니다'); netView('<p class="msg warn">최신 순위를 불러오지 못해 이전 순위를 보여드립니다.</p><div class="old">' + rows + '</div>'); }
   };
 
   /* 기능 전환 */
   const SCENES = [
-    { s: 'shop', n: '쇼핑', i: 'bag', t: '상품 전시와 가격 필터', p: 'Qoo10 통합 앱에서 상품 전시, 검색 결과, 가격 범위 필터 화면을 개발하고 국가별 화면을 개선했습니다.', y: '상품을 누른 뒤 왼쪽 끝에서 밀어 돌아와 보세요. 가격 필터와 통화도 바뀝니다.', open: 's-swift', code: 'filter' },
-    { s: 'image', n: '사진 검색', i: 'crop', t: '이미지 검색과 크롭', p: 'Qoo10 통합 앱의 이미지 검색·크롭 기능을 개선하고, 화면을 작은 단위로 쪼개 Swift로 옮겼습니다.', y: '사각형을 끌거나 모서리를 당겨 다른 물건에 맞춰 보세요.', open: 's-swift', code: 'crop' },
-    { s: 'face', n: 'Face ID', i: 'face', t: '한 번 로그인하면 다른 앱에서도', p: '기존 로그인에 Face ID를 연결하고, 암호화한 토큰을 Keychain Access Group으로 자사 앱 2개가 함께 쓰게 했습니다.', y: '로그인한 뒤 앱 B를 열어 보세요. 실패하는 상황도 고를 수 있습니다.', open: 's-face', code: 'login', knob: ['성공', '실패', '취소', '미등록', '미지원'], turn: i => { faceCase = i; [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel()); resetFace(); code('login'); } },
-    { s: 'net', n: '장애 대응', i: 'rank', t: '네트워크가 흔들려도 앱은 그대로', p: '던파OFF에서 트래픽 급증과 외부 API 한도 초과를 겪으며, 요청 결과마다 보여줄 화면을 나눴습니다.', y: '상황을 고르고, 순위 제목을 아래로 당겨 새로고침해 보세요.', open: 's-dnf', code: 'load', knob: ['정상', '지연', '실패', '한도 초과'], turn: i => { netCase = i; $('con').innerHTML = ''; load(); } },
+    { s: 'face', n: 'Face ID 로그인', t: '한 번 로그인하면 다른 앱에서도', l: ['기존 로그인 시스템에 Face ID·Touch ID를 연동했습니다.', 'AES256으로 암호화한 토큰을 Keychain Access Group으로 앱끼리 공유했습니다.', '실패, 취소, 미등록, 미지원 상황을 나눠 검증했습니다.'], r: '적용: 큐텐테크놀로지 자사 앱 2개', open: 's-face', knob: ['성공', '실패', '취소', '미등록', '미지원'], start: '로그인 버튼을 눌러 보세요.', turn: i => { faceCase = i; still(); resetFace(); say('로그인 버튼을 눌러 보세요.'); } },
+    { s: 'net', n: '장애 대응', t: '순위를 못 받아도 빈 화면은 없게', l: ['응답이 늦으면 저장된 데이터를 먼저 보여줬습니다.', '조회에 실패하면 오류를 알리고 다시 시도할 수 있게 했습니다.', '외부 API 한도를 넘으면 기존 데이터를 유지하고 안내했습니다.'], r: '적용: 던파OFF, 웹·앱 월간 사용자 45만+', open: 's-dnf', knob: ['정상', '지연', '실패', '한도 초과'], start: '', turn: i => { netCase = i; load(); } },
   ];
-  let ghost = false;
+  const still = () => [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel());
   const go = i => {
     const c = SCENES[i];
     document.querySelectorAll('#appA > .scr').forEach(e => e.hidden = e.dataset.s !== c.s);
-    dt.hidden = true; dt.style.cssText = ''; filterSheet(false); netRun++;
-    [...appA.getAnimations(), ...appB.getAnimations()].forEach(x => x.cancel()); faceCase = netCase = 0; resetFace();
-    setScene(i); setTb(i);
-    $('wT').textContent = c.t; $('wP').textContent = c.p; $('wY').textContent = c.y; $('more').onclick = () => openSheet(c.open);
-    $('knob').innerHTML = ''; if (c.knob) { const k = document.createElement('div'); k.className = 'seg'; k.setAttribute('role', 'group'); k.setAttribute('aria-label', '상황 선택'); $('knob').append(k); segment(k, c.knob, c.turn); }
-    $('con').innerHTML = ''; code(c.code); say(`${c.n} 화면을 열었습니다`);
-    if (c.s === 'net') load();
+    netRun++; still(); faceCase = netCase = 0; resetFace(); setScene(i);
+    $('wT').textContent = c.t; $('wL').innerHTML = c.l.map(x => `<li>${x}</li>`).join(''); $('wR').textContent = c.r; $('more').onclick = () => openSheet(c.open);
+    const k = document.createElement('div'); k.className = 'seg'; k.setAttribute('role', 'group'); k.setAttribute('aria-label', '상황 선택'); $('knob').replaceChildren(k); segment(k, c.knob, c.turn);
+    say(c.start); if (c.s === 'net') load();
   };
   const setScene = segment($('scene'), SCENES.map(c => c.n), go);
-  const setTb = segment($('tb'), SCENES.map(c => ico(c.i) + c.n), go);
   go(0);
-  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { stop(); go(+a.dataset.go); }));
-
-  /* 처음 보일 때 한 번 스스로 움직여 보인다. 사용자가 만지면 멈춘다 */
-  let touched = calm.matches;
-  const stop = () => { touched = true; $('tap').style.opacity = 0; };
-  document.querySelector('.sim').addEventListener('pointerdown', stop, true); document.querySelector('.sim').addEventListener('keydown', stop, true);
-  const press = async el => {
-    if (touched || !el) return;
-    const d = $('dev').getBoundingClientRect(), r = el.getBoundingClientRect(), t = $('tap');
-    t.style.left = r.left - d.left + r.width / 2 + 'px'; t.style.top = r.top - d.top + r.height / 2 + 'px'; t.style.opacity = 1;
-    await wait(800); if (touched) return; t.style.scale = .75; await wait(140); t.style.scale = 1; if (touched) return;
-    ghost = true; el.click(); ghost = false;
-  };
-  const tour = new IntersectionObserver(async ([e]) => {
-    if (!e.isIntersecting) return; tour.disconnect(); await wait(500);
-    await press(cards[1]); await wait(1300); await press(dt.querySelector('.wide')); await wait(1500); await press(dt.querySelector('.back')); await wait(800); await press($('cur')); await wait(900);
-    $('tap').style.opacity = 0;
-  }, { threshold: .55 });
-  tour.observe($('dev'));
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => go(+a.dataset.go)));
 
   /* 모듈 계층 */
   const layers = [...$('stack').children];
