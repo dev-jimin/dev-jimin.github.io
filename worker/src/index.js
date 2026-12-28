@@ -12,6 +12,11 @@ const MAX_RESUME = 20000;   // 이력서 본문 최대 글자 수
 const RESUME_TTL = 60 * 60 * 1000;
 
 let resume = { text: '', at: 0 };
+let quotaUntil = 0;   // 하루 무료 한도를 다 쓴 뒤 다시 열리는 시각. 그때까지는 AI를 부르지 않는다
+
+// Workers AI 무료 한도는 매일 00:00 UTC(한국 시간 오전 9시)에 다시 채워진다
+const nextReset = () => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); };
+const quotaReply = cors => json({ code: 'quota', resetAt: quotaUntil, error: '오늘 준비된 답변 횟수를 모두 썼습니다. 한국 시간 오전 9시에 다시 열립니다.' }, 429, cors);
 
 const htmlToText = html => html
   .replace(/<(style|script|svg|head)[\s\S]*?<\/\1>/gi, ' ')
@@ -82,12 +87,14 @@ export default {
 
     if (env.LIMIT) {
       const { success } = await env.LIMIT.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
-      if (!success) return json({ error: '질문이 너무 빠릅니다. 잠시 후 다시 시도해 주세요.' }, 429, cors);
+      if (!success) return json({ code: 'rate', error: '질문이 너무 빠릅니다. 1분쯤 뒤에 다시 시도해 주세요.' }, 429, cors);
     }
 
     let turns;
     try { turns = readMessages(await request.json()); } catch { turns = null; }
-    if (!turns) return json({ error: `질문을 읽지 못했습니다. ${MAX_QUESTION}자 이내로 다시 보내 주세요.` }, 400, cors);
+    if (!turns) return json({ code: 'bad', error: `질문을 읽지 못했습니다. ${MAX_QUESTION}자 이내로 다시 보내 주세요.` }, 400, cors);
+
+    if (Date.now() < quotaUntil) return quotaReply(cors);
 
     try {
       const text = await loadResume();
@@ -104,8 +111,12 @@ export default {
       if (!answer) throw new Error('empty answer');
       return json({ answer }, 200, cors);
     } catch (err) {
-      console.error(err);
-      return json({ error: `지금은 답변할 수 없습니다. 오늘 답변 한도를 다 썼을 수 있습니다. ${CONTACT} 로 문의해 주세요.` }, 503, cors);
+      // Workers AI 오류 번호: 3036 = 하루 무료 한도 소진, 3040 = 일시적 용량 부족, 3007·3008 = 시간 초과
+      const why = String(err?.message || err);
+      console.error('answer failed:', why);
+      if (/3036|daily free allocation|used up/i.test(why)) { quotaUntil = nextReset(); return quotaReply(cors); }
+      if (/3040|capacity|3007|3008|timeout/i.test(why)) return json({ code: 'busy', error: '지금 요청이 몰려 답변이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.' }, 503, cors);
+      return json({ code: 'error', error: `지금은 답변할 수 없습니다. 잠시 후 다시 시도하거나 ${CONTACT} 으로 문의해 주세요.` }, 503, cors);
     }
   },
 };

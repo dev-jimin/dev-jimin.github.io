@@ -492,7 +492,7 @@ h2.rv.on { animation-name: unveil; animation-duration: 1s; }
             <input id="chat-q" type="text" maxlength="300" required autocomplete="off" enterkeyhint="send" placeholder="무엇이든 물어보세요" aria-label="에이전트에게 질문 입력">
             <button type="submit" aria-label="질문 보내기"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </form>
-          <small class="agent-n">AI 호출 한도로 인해, 답변이 중지될 수 있습니다. 정확한 내용은 <a href="resume.html"><u>이력서</u></a>에서 확인해 주세요.</small>
+          <small class="agent-n">일일 AI 호출 한도로 인해 답변이 제한될 수 있습니다. 정확한 내용은 <a href="resume.html"><u>이력서</u></a>에서 확인해 주세요.</small>
         </div>
       </div>
       <div>
@@ -859,26 +859,40 @@ h2.rv.on { animation-name: unveil; animation-duration: 1s; }
     const log = $('chat-log'), form = $('chat-form'), q = $('chat-q'), asks = $('chat-asks'), turns = [];
     const say = (who, text) => { const li = document.createElement('li'); li.className = who; li.textContent = text; log.append(li); log.scrollTop = log.scrollHeight; return li; };
     const lock = on => form.querySelectorAll('input, button').forEach(el => el.disabled = on);
+    /* 하루 한도가 끝나면 다시 열리는 시각까지 입력을 닫는다. 새로고침해도 유지된다 */
+    let shut = 0;
+    const close = until => {
+      shut = until; lock(true); asks.remove(); q.value = ''; q.placeholder = '오늘 답변 한도가 끝났습니다';
+      $('ask').querySelector('.agent-n').innerHTML = '오늘 준비된 AI 답변 횟수를 모두 썼습니다. 한국 시간 오전 9시에 다시 열립니다. 그동안은 <a href="resume.html"><u>이력서</u></a>를 보시거나 <a href="mailto:jie77min@gmail.com"><u>메일</u></a>로 문의해 주세요.';
+      try { localStorage.setItem('agent-shut', until); } catch {}
+    };
+    try { const until = +localStorage.getItem('agent-shut'); if (until > Date.now()) close(until); } catch {}
     const ask = async text => {
       text = text.trim(); if (!text || q.disabled) return;
       asks.remove(); q.value = ''; lock(true);
       say('me', text); turns.push({ role: 'user', content: text });
       const li = say('ai wait', '답변을 쓰고 있습니다');
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 40000);
       try {
-        const res = await fetch(ASK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: turns.slice(-8) }) });
-        const data = await res.json();
-        if (!res.ok || !data.answer) throw { say: data.error };
+        const res = await fetch(ASK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: turns.slice(-8) }), signal: stop.signal });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.answer) throw { say: data.error || '지금은 답변할 수 없습니다. 잠시 후 다시 시도해 주세요.', code: data.code, until: data.resetAt };
         li.textContent = data.answer; turns.push({ role: 'assistant', content: data.answer });
       } catch (err) {
-        li.textContent = err.say || '지금은 답변할 수 없습니다. jie77min@gmail.com 으로 문의해 주세요.'; turns.pop();
+        /* 서버가 보낸 안내가 없으면 연결 실패나 시간 초과다. 실패한 질문은 입력창에 되돌려 다시 보내기 쉽게 한다 */
+        li.textContent = err.say || '연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.'; turns.pop();
+        if (err.code === 'quota') close(err.until || Date.now() + 3600e3); else q.value = text;
       }
-      li.className = 'ai'; log.scrollTop = log.scrollHeight; lock(false);
+      clearTimeout(timer);
+      li.className = 'ai'; log.scrollTop = log.scrollHeight;
+      if (shut) return;
+      lock(false);
       if (matchMedia('(hover: hover)').matches) q.focus();
     };
     form.onsubmit = e => { e.preventDefault(); ask(q.value); };
     asks.onclick = e => { const b = e.target.closest('button'); if (b) ask(b.textContent); };
     const hints = ['무엇이든 물어보세요', '예: Flutter 경험이 있나요?', '예: 장애 대응 경험이 있나요?', '예: 어떤 팀을 찾고 있나요?'];
-    let hint = 0; setInterval(() => { if (document.activeElement !== q) q.placeholder = hints[++hint % hints.length]; }, 3200);
+    let hint = 0; setInterval(() => { if (!shut && document.activeElement !== q) q.placeholder = hints[++hint % hints.length]; }, 3200);
   }
 
   /* 테마 */
